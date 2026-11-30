@@ -9,8 +9,8 @@ import { SkillBadge, ButtonCTA } from "../atoms";
 export default function Projects() {
   const { visibleItems, scroll, activeIndex } = useInfiniteCarousel(myProjects);
   const { handleTouchStart, handleTouchEnd } = useCarouselTouch(
-    () => scroll("right"),
     () => scroll("left"),
+    () => scroll("right"),
   );
 
   const activeProject = visibleItems.find(
@@ -22,7 +22,7 @@ export default function Projects() {
       <div className="flex min-h-screen flex-col justify-center py-20">
         {/* Heading */}
         <div className="mx-auto mb-15 w-full max-w-wrap px-6">
-          <div className="text-center">
+          <div className="text-center" translate="no">
             <h2 className="flex flex-col items-center justify-center gap-2 font-mono text-base text-off-white md:flex-row md:gap-4 md:text-lg">
               Here are a few
               <span className="font-display text-4xl leading-tight tracking-tighter text-melon md:text-6xl">
@@ -35,7 +35,10 @@ export default function Projects() {
 
         {/* Project title */}
         <div className="mb-6 h-8 text-center">
-          <h3 className="font-display text-3xl font-bold leading-none tracking-tight text-off-white md:text-2xl">
+          <h3
+            translate="no"
+            className="font-display text-3xl font-bold leading-none tracking-tight text-off-white md:text-2xl"
+          >
             {activeProject?.name}
           </h3>
         </div>
@@ -77,40 +80,54 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Active project tags */}
-        {activeProject && (
-          <div className="flex flex-col items-center gap-4">
-            {/* Active project caption */}
-            <p className="font-mono text-off-white text-[12px] max-w-md text-center px-6">
-              {activeProject.description}
-            </p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {activeProject.tags.map((tag) => (
-                <SkillBadge key={tag} label={tag} size="sm" variant="outline" />
-              ))}
-            </div>
-            {/* Active project urls */}
-            <div className="flex gap-3">
-              {activeProject.url && (
-                <ButtonCTA
-                  label="WEBSITE"
-                  href={activeProject.url}
-                  variant="primary"
-                />
-              )}
-              {activeProject.github && (
-                <ButtonCTA
-                  label="GITHUB"
-                  href={activeProject.github}
-                  variant="secondary"
-                />
-              )}
-            </div>
-          </div>
-        )}
+        {/* Active project details (stacked: height = tallest project) */}
+        <div className="grid">
+          {myProjects.map((project, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <div
+                key={project.id}
+                className={`col-start-1 row-start-1 flex flex-col items-center gap-4 ${isActive ? "visible" : "invisible"}`}
+              >
+                {/* Caption */}
+                <p className="font-mono text-off-white text-[12px] max-w-md text-center px-6">
+                  {project.description}
+                </p>
+                {/* Tags */}
+                <div className="flex flex-wrap justify-center gap-2">
+                  {project.tags.map((tag) => (
+                    <SkillBadge
+                      key={tag}
+                      label={tag}
+                      size="sm"
+                      variant="outline"
+                    />
+                  ))}
+                </div>
+                {/* Urls */}
+                <div className="flex gap-3">
+                  {project.url && (
+                    <ButtonCTA
+                      label="WEBSITE"
+                      href={project.url}
+                      variant="primary"
+                    />
+                  )}
+                  {project.github && (
+                    <ButtonCTA
+                      label="GITHUB"
+                      href={project.github}
+                      variant="secondary"
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
         {/* Dots indicator */}
-        <div className="flex  justify-center gap-3 mt-8">
+        <div className="flex justify-center gap-3 mt-8">
           {myProjects.map((project, index) => {
             const isActive = index === activeIndex;
             return (
@@ -118,16 +135,22 @@ export default function Projects() {
                 key={project.id}
                 onClick={() => {
                   if (index < activeIndex) {
-                    scroll("left"); // Avanti
+                    scroll("left"); // backwards
                   } else {
-                    scroll("right"); // Indietro
+                    scroll("right"); // forwards
                   }
                 }}
-                className={`h-2 w-2 rounded-full transition-all ${
-                  isActive ? "bg-melon w-8" : "bg-pink/40 hover:bg-pink/60"
-                }`}
+                className="group flex h-6 min-w-6 items-center justify-center"
                 aria-label={`Go to project ${index + 1}`}
-              />
+              >
+                <span
+                  className={`h-2 w-2 rounded-full transition-all ${
+                    isActive
+                      ? "bg-melon w-8"
+                      : "bg-pink/40 group-hover:bg-pink/60"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

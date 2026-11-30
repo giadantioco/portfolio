@@ -1,5 +1,35 @@
 import { AnimatedBg } from "@/components/AnimatedBg";
+import type { Metadata } from "next";
 import "./styles.css";
+import { Syne, DM_Mono } from "next/font/google";
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-syne",
+  display: "swap", // optional
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  variable: "--font-dm-mono",
+  display: "swap", // optional
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://giadaantioco.it"),
+  title: "Giada Antioco · Junior Frontend Developer",
+  description:
+    "Junior frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
+  openGraph: {
+    title: "Giada Antioco · Junior Frontend Developer",
+    description:
+      "Junior frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
+    url: "/",
+    type: "website",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -7,7 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      translate="no"
+      className={`${syne.variable} ${dmMono.variable}`}
+    >
       <body className="scroll-snap-type-y-mandatory antialiased">
         <AnimatedBg />
         <div className="relative z-10">{children}</div>
