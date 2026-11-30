@@ -21,6 +21,7 @@ export function AnimatedBg() {
         <Lottie
           ref={lottieRef}
           src="/animations/bg_animation.json"
+          className=""
           loop
           autoplay
           renderer="svg"

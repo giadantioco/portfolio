@@ -4,11 +4,13 @@ import "./styles.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://giadaantioco.it"),
-  title: "Giada Antioco Portfolio",
-  description: "Built with Next.js, React, TypeScript and Tailwind CSS.",
+  title: "Giada Antioco · Junior Frontend Developer",
+  description:
+    "Junior frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
   openGraph: {
-    title: "Giada Antioco Portfolio",
-    description: "Built with Next.js, React, TypeScript and Tailwind CSS.",
+    title: "Giada Antioco · Junior Frontend Developer",
+    description:
+      "Junior frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
     url: "/",
     type: "website",
   },
