@@ -28,8 +28,8 @@ export default function SkillBadge({
         ${sizeStyles[size]} 
         ${variantStyles[variant]} 
         spin-glow
-        border rounded-full font-mono transition-all duration-300 
-        cursor-default transform select-none
+        border rounded-full font-mono 
+        cursor-default select-none
       `}
     >
       {label}
