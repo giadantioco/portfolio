@@ -9,8 +9,8 @@ import { SkillBadge, ButtonCTA } from "../atoms";
 export default function Projects() {
   const { visibleItems, scroll, activeIndex } = useInfiniteCarousel(myProjects);
   const { handleTouchStart, handleTouchEnd } = useCarouselTouch(
-    () => scroll("right"),
     () => scroll("left"),
+    () => scroll("right"),
   );
 
   const activeProject = visibleItems.find(
@@ -121,16 +121,22 @@ export default function Projects() {
                 key={project.id}
                 onClick={() => {
                   if (index < activeIndex) {
-                    scroll("left"); // Avanti
+                    scroll("left"); // backwards
                   } else {
-                    scroll("right"); // Indietro
+                    scroll("right"); // forward
                   }
                 }}
-                className={`h-2 w-2 rounded-full transition-all ${
-                  isActive ? "bg-melon w-8" : "bg-pink/40 hover:bg-pink/60"
-                }`}
+                className={"h-6 min-w-6 flex items-center justify-center group"}
                 aria-label={`Go to project ${index + 1}`}
-              />
+              >
+                <span
+                  className={`h-2 w-2 rounded-full transition-all ${
+                    isActive
+                      ? "bg-melon w-8"
+                      : "bg-pink/40 group-hover:bg-pink/60"
+                  }`}
+                ></span>
+              </button>
             );
           })}
         </div>

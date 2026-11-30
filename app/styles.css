@@ -1,10 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Mono:wght@300;400&display=swap");
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-syne), sans-serif;
+  --font-mono: var(--font-dm-mono), monospace;
+}
+
 @theme {
-  /* Fonts */
-  --font-display: "Syne", sans-serif;
-  --font-mono: "DM Mono", monospace;
   /* Colors */
   --color-off-white: #e9deff;
   --color-pink: #ff7495;

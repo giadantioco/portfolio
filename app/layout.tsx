@@ -1,6 +1,21 @@
 import { AnimatedBg } from "@/components/AnimatedBg";
 import type { Metadata } from "next";
 import "./styles.css";
+import { Syne, DM_Mono } from "next/font/google";
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-syne",
+  display: "swap", // optional
+});
+
+const dmMono = DM_Mono({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  variable: "--font-dm-mono",
+  display: "swap", // optional
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://giadaantioco.it"),
@@ -22,7 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      translate="no"
+      className={`${syne.variable} ${dmMono.variable}`}
+    >
       <body className="scroll-snap-type-y-mandatory antialiased">
         <AnimatedBg />
         <div className="relative z-10">{children}</div>
