@@ -8,6 +8,7 @@ export interface Project {
   image: string;
   github?: string;
   url?: string;
+  slug: string;
 }
 
 export const myProjects: Project[] = [
@@ -19,6 +20,7 @@ export const myProjects: Project[] = [
     tags: [SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
     image: "/jackpot.webp",
     url: "https://jackpotplay.fun/",
+    slug: "jpp",
   },
   {
     id: 2,
@@ -35,6 +37,7 @@ export const myProjects: Project[] = [
     image: "/storyteller.webp",
     github: "https://github.com/giadantioco/ai-story-teller",
     url: "https://storyteller-by-jade.vercel.app/",
+    slug: "ai-storyteller",
   },
   {
     id: 3,
@@ -45,6 +48,7 @@ export const myProjects: Project[] = [
     image: "/weatherapp.webp",
     github: "https://github.com/giadantioco/weather-app",
     url: "https://weather-by-jade.vercel.app/",
+    slug: "weather-app",
   },
   {
     id: 4,
@@ -54,15 +58,17 @@ export const myProjects: Project[] = [
     tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
     image: "/crm.png",
     github: "https://github.com/giadantioco/cybernext",
+    slug: "crm",
   },
   {
     id: 5,
     name: "Pricing App",
-    description: "Lorem ipsum ...", // ← da scrivere quando lo rimetti
+    description: "Lorem ipsum ...",
     tags: [SKILLS.figma, SKILLS.html, SKILLS.css, SKILLS.javascript],
     image: "/pricingapp.svg",
     github: "#",
     url: "",
+    slug: "pricing-app",
   },
   // {
   //   id: 6,
@@ -71,5 +77,6 @@ export const myProjects: Project[] = [
   //   image: "/weatherapp.webp",
   //   github: "#",
   //   url: "",
+  //   slug:
   // },
 ];
