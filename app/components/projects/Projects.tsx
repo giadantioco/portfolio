@@ -58,18 +58,18 @@ export default function Projects() {
           ))}
 
           {/* Navigation */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 justify-between hidden md:flex md:w-120 lg:w-150 xl:w-200 2xl:w-250 z-999">
+          <div className="absolute inset-x-0 px-6 top-1/2 -translate-y-1/2 justify-between hidden md:flex z-999 pointer-events-none">
             <button
               onClick={() => scroll("left")}
-              aria-label="Next project"
-              className="p-4 border bg-violet/80 hover:violet border-pink rounded-[10px] hover:border-melon transition-colors"
+              aria-label="Previous project"
+              className="p-4 border bg-violet/80 border-pink rounded-[10px] hover:border-melon transition-colors pointer-events-auto"
             >
               <img src="/Polygon.svg" alt="arrow" className="w-3 h-3" />
             </button>
             <button
               onClick={() => scroll("right")}
               aria-label="Next project"
-              className="p-4 border bg-violet/80 hover:violet border-pink rounded-[10px] hover:border-melon transition-colors"
+              className="p-4 border bg-violet/80 border-pink rounded-[10px] hover:border-melon transition-colors pointer-events-auto"
             >
               <img
                 src="/Polygon.svg"
