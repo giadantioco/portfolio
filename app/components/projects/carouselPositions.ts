@@ -9,11 +9,13 @@ export function getCarouselPosition(
   position: CarouselPosition,
   cardWidth: number,
 ) {
-  const previousX = -(cardWidth * 0.62);
-  const farPreviousX = -(cardWidth * 1.18);
+  const NEAR_OFFSET = 0.55;
+  const FAR_OFFSET = 1.0;
 
-  const nextX = cardWidth * 0.62;
-  const farNextX = cardWidth * 1.18;
+  const previousX = -(cardWidth * NEAR_OFFSET);
+  const farPreviousX = -(cardWidth * FAR_OFFSET);
+  const nextX = cardWidth * NEAR_OFFSET;
+  const farNextX = cardWidth * FAR_OFFSET;
 
   switch (position) {
     case "farPrevious":
