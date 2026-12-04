@@ -5,6 +5,7 @@ import { myProjects } from "./projectsData";
 import { useInfiniteCarousel } from "@/hooks/useInfiniteCarousel";
 import { useCarouselTouch } from "@/hooks/useCarouselTouch";
 import { SkillBadge, ButtonCTA } from "../atoms";
+import Link from "next/link";
 
 export default function Projects() {
   const { visibleItems, scroll, activeIndex } = useInfiniteCarousel(myProjects);

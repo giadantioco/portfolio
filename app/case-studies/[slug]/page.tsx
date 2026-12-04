@@ -1,4 +1,4 @@
-import { myProjects } from "../projectsData";
+import { myProjects } from "../../components/projects/projectsData";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
