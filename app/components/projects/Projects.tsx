@@ -107,11 +107,13 @@ export default function Projects() {
                 </div>
                 {/* Urls */}
                 <div className="flex gap-3">
-                  <LinkButton
-                    label="project"
-                    href={`/case-studies/${project.slug}`}
-                    variant="primary"
-                  />
+                  {project.caseStudy && (
+                    <LinkButton
+                      label="project"
+                      href={`/case-studies/${project.slug}`}
+                      variant="primary"
+                    />
+                  )}
                   {project.url && (
                     <LinkButton
                       label="website"

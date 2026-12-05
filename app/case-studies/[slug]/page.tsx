@@ -2,7 +2,8 @@ import { myProjects } from "@/components/projects/projectsData";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
-  const projects = myProjects.map((project) => ({
+
+  const projects = myProjects.filter(project => project.caseStudy).map((project) => ({
     slug: project.slug,
   }));
   return projects;
