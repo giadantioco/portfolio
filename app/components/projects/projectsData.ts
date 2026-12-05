@@ -1,11 +1,20 @@
 import { SKILLS } from "./skillsData";
 
+export interface CaseStudy {
+  problem: string;
+  role: string;
+  challenge: string;
+  solution: string;
+  learned: string;
+}
+
 export interface Project {
   id: number;
   name: string;
   description: string;
   tags: string[];
   image: string;
+  caseStudy?: CaseStudy;
   github?: string;
   url?: string;
   slug: string;
@@ -19,6 +28,18 @@ export const myProjects: Project[] = [
       "Company website built in a team with backend developers: responsive layouts, contact form API integration, SEO and accessibility.",
     tags: [SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
     image: "/jackpot.webp",
+    caseStudy: {
+      problem:
+        "JackPot Play needed a marketing website to present its app, explain how it works and let businesses get in touch with the team.",
+      role:
+        "I built the frontend with Next.js and Tailwind CSS, working alongside a backend team through a Bitbucket pull-request workflow. I developed the pages, the reusable components and the contact form connected to the team's API.",
+      challenge:
+        "The contact form had to send data to a separate backend API, and the browser blocked the requests as mixed content: a secure HTTPS page was calling an endpoint over plain HTTP.",
+      solution:
+        "I added client-side validation, matched the request to the API documentation shared by the backend developers and moved the calls to HTTPS. I also kept interactive parts (form, FAQ accordion, team carousel) in small client components, so the rest of the site stays static.",
+      learned:
+        "How to collaborate with backend developers through API docs and code reviews, and how much small details matter: accessibility work and SEO setup brought the site to 100 on Lighthouse SEO.",
+    },
     url: "https://jackpotplay.fun/",
     slug: "jpp",
   },
