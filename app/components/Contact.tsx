@@ -2,7 +2,7 @@
 import React from "react";
 import { useRef } from "react";
 import { Lottie } from "lottie-react";
-import { ButtonCTA } from "./atoms";
+import { LinkButton } from "./atoms";
 
 export default function Contact() {
   const sparklesRef = useRef<any>(null);
@@ -30,7 +30,7 @@ export default function Contact() {
         </div>
       </h1>
 
-      <ButtonCTA label="Contact me" href="mailto:giada.antioco@gmail.com" />
+      <LinkButton label="Contact me" href="mailto:giada.antioco@gmail.com" />
     </section>
   );
 }

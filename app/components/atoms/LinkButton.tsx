@@ -1,4 +1,4 @@
-interface ButtonCTAProps {
+interface LinkButtonProps {
   href: string;
   label: string;
   variant?: "primary" | "secondary";
@@ -9,11 +9,11 @@ const VARIANT_STYLES = {
   secondary: "bg-violet text-pink border-pink hover:border-melon",
 } as const;
 
-export default function ButtonCTA({
+export default function LinkButton({
   href,
   label,
   variant = "primary",
-}: ButtonCTAProps) {
+}: LinkButtonProps) {
   const isEmail = href.startsWith("mailto:");
 
   const arrowDefault =

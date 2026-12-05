@@ -4,7 +4,8 @@ import CarouselCard from "./CarouselCard";
 import { myProjects } from "./projectsData";
 import { useInfiniteCarousel } from "@/hooks/useInfiniteCarousel";
 import { useCarouselTouch } from "@/hooks/useCarouselTouch";
-import { SkillBadge, ButtonCTA } from "../atoms";
+import { SkillBadge } from "../atoms";
+import LinkButton from "../atoms/LinkButton";
 import Link from "next/link";
 
 export default function Projects() {
@@ -108,14 +109,14 @@ export default function Projects() {
                 {/* Urls */}
                 <div className="flex gap-3">
                   {project.url && (
-                    <ButtonCTA
+                    <LinkButton
                       label="WEBSITE"
                       href={project.url}
                       variant="primary"
                     />
                   )}
                   {project.github && (
-                    <ButtonCTA
+                    <LinkButton
                       label="GITHUB"
                       href={project.github}
                       variant="secondary"
@@ -145,11 +146,10 @@ export default function Projects() {
                 aria-label={`Go to project ${index + 1}`}
               >
                 <span
-                  className={`h-2 w-2 rounded-full transition-all ${
-                    isActive
+                  className={`h-2 w-2 rounded-full transition-all ${isActive
                       ? "bg-melon w-8"
                       : "bg-pink/40 group-hover:bg-pink/60"
-                  }`}
+                    }`}
                 />
               </button>
             );
