@@ -6,7 +6,6 @@ import { useInfiniteCarousel } from "@/hooks/useInfiniteCarousel";
 import { useCarouselTouch } from "@/hooks/useCarouselTouch";
 import { SkillBadge } from "../atoms";
 import LinkButton from "../atoms/LinkButton";
-import Link from "next/link";
 
 export default function Projects() {
   const { visibleItems, scroll, activeIndex } = useInfiniteCarousel(myProjects);
@@ -108,20 +107,26 @@ export default function Projects() {
                 </div>
                 {/* Urls */}
                 <div className="flex gap-3">
+                  <LinkButton
+                    label="project"
+                    href={`/case-studies/${project.slug}`}
+                    variant="primary"
+                  />
                   {project.url && (
                     <LinkButton
-                      label="WEBSITE"
+                      label="website"
                       href={project.url}
                       variant="primary"
                     />
                   )}
                   {project.github && (
                     <LinkButton
-                      label="GITHUB"
+                      label="github"
                       href={project.github}
                       variant="secondary"
                     />
                   )}
+
                 </div>
               </div>
             );
@@ -147,8 +152,8 @@ export default function Projects() {
               >
                 <span
                   className={`h-2 w-2 rounded-full transition-all ${isActive
-                      ? "bg-melon w-8"
-                      : "bg-pink/40 group-hover:bg-pink/60"
+                    ? "bg-melon w-8"
+                    : "bg-pink/40 group-hover:bg-pink/60"
                     }`}
                 />
               </button>
