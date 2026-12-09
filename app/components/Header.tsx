@@ -18,7 +18,7 @@ export default function Header() {
             className="p-2 border border-pink rounded-[10px] hover:border-melon transition-colors"
           >
             <img
-              src="/linkedin2.svg"
+              src="/icons/icon_linkedin.svg"
               alt="linkedin"
               className="w-3 h-3 md:w-5 md:h-5"
             />
@@ -29,7 +29,7 @@ export default function Header() {
             className="p-2 border border-pink rounded-[10px] hover:border-melon transition-colors"
           >
             <img
-              src="/github2.svg"
+              src="/icons/icon_github.svg"
               alt="Github"
               className="w-3 h-3 md:w-5 md:h-5"
             />
@@ -39,7 +39,7 @@ export default function Header() {
             className="p-2 border border-pink rounded-[10px] hover:border-melon transition-colors"
           >
             <img
-              src="/mail2.svg"
+              src="/icons/icon_mail.svg"
               alt="email"
               className="w-3 h-3 md:w-5 md:h-5"
             />

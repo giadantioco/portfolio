@@ -27,7 +27,7 @@ export const myProjects: Project[] = [
     description:
       "Company website built in a team with backend developers: responsive layouts, contact form API integration, SEO and accessibility.",
     tags: [SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
-    image: "/jackpot.webp",
+    image: "/projects/project_jackpot.webp",
     caseStudy: {
       problem:
         "JackPot Play needed a marketing website to present its app, explain how it works and let businesses get in touch with the team.",
@@ -55,7 +55,7 @@ export const myProjects: Project[] = [
       SKILLS.gemini,
       SKILLS.supabase,
     ],
-    image: "/storyteller.webp",
+    image: "/projects/project_storyteller.webp",
     github: "https://github.com/giadantioco/ai-story-teller",
     url: "https://storyteller-by-jade.vercel.app/",
     slug: "ai-storyteller",
@@ -66,7 +66,7 @@ export const myProjects: Project[] = [
     description:
       "Weather forecast app with location search, rebuilt from vanilla JavaScript to Next.js using Open-Meteo data.",
     tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.sass],
-    image: "/weatherapp.webp",
+    image: "/projects/project_weatherapp.webp",
     github: "https://github.com/giadantioco/weather-app",
     url: "https://weather-by-jade.vercel.app/",
     slug: "weather-app",
@@ -77,7 +77,7 @@ export const myProjects: Project[] = [
     description:
       "Product management dashboard with login and full CRUD: browse, create, edit and delete products via the Platzi Fake Store API.",
     tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
-    image: "/crm.png",
+    image: "/projects/project_crm.png",
     github: "https://github.com/giadantioco/cybernext",
     slug: "crm",
   },
@@ -86,7 +86,7 @@ export const myProjects: Project[] = [
     name: "Pricing App",
     description: "Lorem ipsum ...",
     tags: [SKILLS.figma, SKILLS.html, SKILLS.css, SKILLS.javascript],
-    image: "/pricingapp.webp",
+    image: "/projects/project_pricingapp.webp",
     github: "#",
     url: "",
     slug: "pricing-app",
@@ -95,7 +95,7 @@ export const myProjects: Project[] = [
   //   id: 6,
   //   name: "Pricing App",
   //   tags: ["HTML", "CSS", "JS"],
-  //   image: "/weatherapp.webp",
+  //   image: "/projects/project_weatherapp.webp",
   //   github: "#",
   //   url: "",
   //   slug:

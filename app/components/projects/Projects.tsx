@@ -65,7 +65,7 @@ export default function Projects() {
               aria-label="Previous project"
               className="p-4 border bg-violet/80 border-pink rounded-[10px] hover:border-melon transition-colors pointer-events-auto"
             >
-              <img src="/Polygon.svg" alt="arrow" className="w-3 h-3" />
+              <img src="/icons/icon_triangle.svg" alt="arrow" className="w-3 h-3" />
             </button>
             <button
               onClick={() => scroll("right")}
@@ -73,7 +73,7 @@ export default function Projects() {
               className="p-4 border bg-violet/80 border-pink rounded-[10px] hover:border-melon transition-colors pointer-events-auto"
             >
               <img
-                src="/Polygon.svg"
+                src="/icons/icon_triangle.svg"
                 alt="arrow"
                 className="w-3 h-3 transform rotate-180"
               />

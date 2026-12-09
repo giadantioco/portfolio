@@ -21,7 +21,7 @@ export default function LinkButton({
   const isInternal = href.startsWith("/");
 
   const arrowDefault =
-    variant === "primary" ? "/north_east_violet.svg" : "/north_east_pink.svg";
+    variant === "primary" ? "/icons/icon_north_east_violet.svg" : "/icons/icon_north_east_pink.svg";
 
   const classes = `group inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border font-display font-semibold text-base tracking-wide uppercase shadow-lg transition-[color,background-color,border-color,scale] duration-200 active:scale-95 ${VARIANT_STYLES[variant]}`;
 
