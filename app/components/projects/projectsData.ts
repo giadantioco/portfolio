@@ -86,7 +86,7 @@ export const myProjects: Project[] = [
     name: "Pricing App",
     description: "Lorem ipsum ...",
     tags: [SKILLS.figma, SKILLS.html, SKILLS.css, SKILLS.javascript],
-    image: "/pricingapp.svg",
+    image: "/pricingapp.webp",
     github: "#",
     url: "",
     slug: "pricing-app",

@@ -14,7 +14,7 @@ export default function Hero() {
           <div className="relative h-40 w-40 shrink-0 md:h-83 md:w-83">
             <div className="absolute -top-1.5 -left-1.5 h-40 w-40 rounded-[18.72px] border border-pink md:-top-3 md:-left-3 md:h-83 md:w-83 md:rounded-[40px]"></div>
             <img
-              src="/profile_.gif"
+              src="/profile.webp"
               alt="Giada"
               className="h-full w-full object-cover border border-off-white rounded-[18.72px] md:rounded-[40px]"
             />
