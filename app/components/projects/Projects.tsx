@@ -19,7 +19,7 @@ export default function Projects() {
   )?.project;
 
   return (
-    <section className="relative min-h-screen border-b border-melon/30 overflow-hidden">
+    <section className="relative min-h-screen border-b border-melon/30 overflow-hidden" id="projects">
       <div className="flex min-h-screen flex-col justify-center py-20">
         {/* Heading */}
         <div className="mx-auto mb-15 w-full max-w-wrap px-6">
