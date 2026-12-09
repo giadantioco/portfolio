@@ -1,4 +1,5 @@
 import { AnimatedBg } from "@/components/AnimatedBg";
+import Footer from "@/components/Footer"
 import type { Metadata } from "next";
 import "./styles.css";
 import { Syne, DM_Mono } from "next/font/google";
@@ -45,6 +46,7 @@ export default function RootLayout({
       <body className="scroll-snap-type-y-mandatory antialiased">
         <AnimatedBg />
         <div className="relative z-10">{children}</div>
+        <Footer />
       </body>
     </html>
   );
