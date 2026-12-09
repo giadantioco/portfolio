@@ -23,13 +23,13 @@ export default async function ProjectPage({ params }: Props) {
     notFound();
   }
 
-  const cs = project.caseStudy;
+  const caseStudy = project.caseStudy;
   const sections = [
-    { title: "Problem", text: cs.problem },
-    { title: "My Role", text: cs.role },
-    { title: "Challenge", text: cs.challenge },
-    { title: "Solution", text: cs.solution },
-    { title: "What I learned", text: cs.learned },
+    { title: "Problem", text: caseStudy.problem },
+    { title: "My Role", text: caseStudy.role },
+    { title: "Challenge", text: caseStudy.challenge },
+    { title: "Solution", text: caseStudy.solution },
+    { title: "What I learned", text: caseStudy.learned },
   ];
   const tagStyles = "inline-block w-fit px-3 py-1 mb-3 rounded-full border border-melon text-melon font-mono text-sm uppercase tracking-wide";
 
