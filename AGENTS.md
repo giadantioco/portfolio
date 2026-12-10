@@ -14,11 +14,25 @@ Personal portfolio of an aspiring developer, with a keen eye on design.
 Live at giadaantioco.it. Static export (`output: 'export'` in next.config.ts):
 no server code, no API routes, no server actions.
 
+## V4 redesign (branch feat/redesign-v4)
+
+We are rebuilding the site from an HTML prototype (skin "original").
+
+- Reference prototype: `.scratch/v4/prototype.html`. Spec: `.scratch/v4/spec.md`
+- New sections go in `app/_components/` (private folder, not a route).
+  Old sections in `app/components/` stay untouched until the final cleanup ticket.
+- Reuse existing atoms (`LinkButton`, `SkillBadge`) and hooks before writing new ones.
+- `app/page.tsx` mounts the new sections one by one, replacing the old ones.
+- Server components by default. `"use client"` only for state, events, canvas, three.js.
+- Translate prototype CSS into Tailwind classes and theme tokens, don't copy raw CSS.
+
 ## Stack
 
 - Next.js 16 (App Router) · React 19 · TypeScript 5
 - Tailwind CSS 4: theme tokens live in `app/styles.css` (`@theme`), there is no tailwind.config
-- Animations: `motion` (import from "motion/react"), `lottie-react` (JSON files in `public/animations/`)
+- Animations: `motion` (import from "motion/react"), CSS @keyframes for simple loops.
+  Lottie is being removed in V4: don't use it in new components.
+- 3D: three.js is planned for one component (BlobScene) only. Ask before installing it.
 - Fonts: Syne (`font-display`), DM Mono (`font-mono`) via next/font
 
 ## Structure
@@ -32,7 +46,7 @@ no server code, no API routes, no server actions.
 
 ## Code conventions
 
-- Use only the theme colors (`pink`, `melon`, `violet`, `off-white`, `off-black`): no new hex values
+- Use only the theme colors in `app/styles.css` (`@theme`): no new hex values in components
 - Tailwind classes only; add CSS to `styles.css` only if Tailwind can't do it
 - If the same class string repeats, make it an atom in `components/atoms/`
 - Variant styles in a const map (see `VARIANT_STYLES` in LinkButton.tsx)
