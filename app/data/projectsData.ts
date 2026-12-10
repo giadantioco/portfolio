@@ -8,6 +8,13 @@ export interface CaseStudy {
   learned: string;
 }
 
+export interface Showcase {
+  kind: "team" | "solo" | "refactor";
+  cardColors: [string, string]; // card gradient
+  blobPalette: [string, string, string]; // three.js blob colors (ticket 12)
+  accent: string; // small accent on the card
+}
+
 export interface Project {
   id: number;
   name: string;
@@ -15,6 +22,7 @@ export interface Project {
   tags: string[];
   image: string;
   caseStudy?: CaseStudy;
+  showcase?: Showcase;
   github?: string;
   url?: string;
   slug: string;
@@ -31,8 +39,7 @@ export const myProjects: Project[] = [
     caseStudy: {
       problem:
         "JackPot Play needed a marketing website to present its app, explain how it works and let businesses get in touch with the team.",
-      role:
-        "I built the frontend with Next.js and Tailwind CSS, working alongside a backend team through a Bitbucket pull-request workflow. I developed the pages, the reusable components and the contact form connected to the team's API.",
+      role: "I built the frontend with Next.js and Tailwind CSS, working alongside a backend team through a Bitbucket pull-request workflow. I developed the pages, the reusable components and the contact form connected to the team's API.",
       challenge:
         "The contact form had to send data to a separate backend API, and the browser blocked the requests as mixed content: a secure HTTPS page was calling an endpoint over plain HTTP.",
       solution:
@@ -41,6 +48,12 @@ export const myProjects: Project[] = [
         "How to collaborate with backend developers through API docs and code reviews, and how much small details matter: accessibility work and SEO setup brought the site to 100 on Lighthouse SEO.",
     },
     url: "https://jackpotplay.fun/",
+    showcase: {
+      kind: "team",
+      cardColors: ["#5B49C9", "#2E2180"],
+      blobPalette: ["#FFE7C4", "#FFB674", "#8A2E5C"],
+      accent: "#FF6B4A",
+    },
     slug: "jpp",
   },
   {
@@ -58,6 +71,12 @@ export const myProjects: Project[] = [
     image: "/projects/project_storyteller.webp",
     github: "https://github.com/giadantioco/ai-story-teller",
     url: "https://storyteller-by-jade.vercel.app/",
+    showcase: {
+      kind: "solo",
+      cardColors: ["#9A3F8E", "#3E1A66"],
+      blobPalette: ["#F3E6FF", "#FF7495", "#5A2EA6"],
+      accent: "#FF7495",
+    },
     slug: "ai-storyteller",
   },
   {
@@ -69,28 +88,34 @@ export const myProjects: Project[] = [
     image: "/projects/project_weatherapp.webp",
     github: "https://github.com/giadantioco/weather-app",
     url: "https://weather-by-jade.vercel.app/",
+    showcase: {
+      kind: "refactor",
+      cardColors: ["#3F6BD0", "#1E2A72"],
+      blobPalette: ["#DDF3FF", "#7FB8FF", "#3B2A8C"],
+      accent: "#7FB8FF",
+    },
     slug: "weather-app",
   },
-  {
-    id: 4,
-    name: "CRM",
-    description:
-      "Product management dashboard with login and full CRUD: browse, create, edit and delete products via the Platzi Fake Store API.",
-    tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
-    image: "/projects/project_crm.png",
-    github: "https://github.com/giadantioco/cybernext",
-    slug: "crm",
-  },
-  {
-    id: 5,
-    name: "Pricing App",
-    description: "Lorem ipsum ...",
-    tags: [SKILLS.figma, SKILLS.html, SKILLS.css, SKILLS.javascript],
-    image: "/projects/project_pricingapp.webp",
-    github: "#",
-    url: "",
-    slug: "pricing-app",
-  },
+  // {
+  //   id: 4,
+  //   name: "CRM",
+  //   description:
+  //     "Product management dashboard with login and full CRUD: browse, create, edit and delete products via the Platzi Fake Store API.",
+  //   tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
+  //   image: "/projects/project_crm.png",
+  //   github: "https://github.com/giadantioco/cybernext",
+  //   slug: "crm",
+  // },
+  // {
+  //   id: 5,
+  //   name: "Pricing App",
+  //   description: "Lorem ipsum ...",
+  //   tags: [SKILLS.figma, SKILLS.html, SKILLS.css, SKILLS.javascript],
+  //   image: "/projects/project_pricingapp.webp",
+  //   github: "#",
+  //   url: "",
+  //   slug: "pricing-app",
+  // },
   // {
   //   id: 6,
   //   name: "Pricing App",
