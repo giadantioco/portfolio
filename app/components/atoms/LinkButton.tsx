@@ -3,12 +3,13 @@ import Link from "next/link";
 interface LinkButtonProps {
   href: string;
   label: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "ghost";
 }
 
 const VARIANT_STYLES = {
   primary: "bg-pink text-violet border-transparent hover:border-melon",
   secondary: "bg-violet text-pink border-pink hover:border-melon",
+  ghost: "bg-transparent text-off-white border-melon hover:text-melon",
 } as const;
 
 export default function LinkButton({
