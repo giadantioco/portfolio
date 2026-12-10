@@ -15,7 +15,12 @@ const INFO_LINES = [
 export default function Hero() {
   return (
     // relative isolate: the sand sits behind the content (-z-10) but not behind the page
-    <section id="top" aria-label="Intro" className="relative isolate text-off-white">
+    // touch-pan-y: sideways drags move the sand, vertical swipes still scroll
+    <section
+      id="top"
+      aria-label="Intro"
+      className="relative isolate touch-pan-y text-off-white"
+    >
       <SandCanvas fade="bottom" />
       <Container className="pt-16 pb-[clamp(40px,5vw,64px)] min-[601px]:pt-[clamp(56px,8vw,96px)]">
         <SelectionFrame label="Frame · h1 · Fill container">
