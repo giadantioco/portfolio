@@ -23,6 +23,10 @@
   --color-slot: #3a2460;
   --color-sand: #dccbff;
   --color-success: #7dd3a0;
+
+  /* V4 hero name: -sm is the ≤600px size, sized so "Giada" fills the width */
+  --text-name: clamp(54px, 11.5vw, 168px);
+  --text-name-sm: calc((100vw - 44px) / 4.45);
 }
 
 html,
