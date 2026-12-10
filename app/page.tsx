@@ -1,4 +1,4 @@
-import Header from "./components/Header";
+import Header from "./_components/Header";
 import Hero from "./components/Hero";
 import Projects from "./components/projects/Projects";
 import Skills from "./components/Skills";
