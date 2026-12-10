@@ -1,4 +1,5 @@
 import Container from "./Container";
+import MobileMenu from "./MobileMenu";
 
 // Same focus ring as the prototype, shared by every link and button here.
 const FOCUS_RING =
@@ -31,7 +32,7 @@ export default function Header() {
           </a>
 
           <div className="flex items-center gap-2 min-[761px]:gap-6">
-            {/* Hidden ≤760px: the mobile menu comes in the next ticket */}
+            {/* Hidden ≤760px: MobileMenu shows the same links there */}
             <div className="hidden gap-6.5 font-mono text-sm text-off-white min-[761px]:flex">
               {NAV_LINKS.map((link) => (
                 <a
@@ -69,6 +70,8 @@ export default function Header() {
                 <span className="hidden min-[761px]:inline"> now</span>
               </span>
             </span>
+
+            <MobileMenu links={NAV_LINKS} />
           </div>
         </nav>
       </Container>
