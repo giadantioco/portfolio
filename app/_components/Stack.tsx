@@ -1,5 +1,6 @@
 import { SKILLS } from "../data/skillsData";
 import Container from "./Container";
+import GithubHeatmap from "./GithubHeatmap";
 import SandCanvas from "./SandCanvas";
 
 // Each inner array is one line, like the prototype's <br>s.
@@ -32,8 +33,8 @@ export default function Stack() {
       className="relative isolate touch-pan-y text-off-white"
     >
       <SandCanvas fade="edges" />
-      {/* Grid ready for the GitHub card (07b): it becomes a second column above 1000px */}
-      <Container className="grid grid-cols-[minmax(0,1fr)] items-center gap-[clamp(32px,5vw,72px)] py-[clamp(72px,9vw,128px)]">
+      {/* Text | GitHub card above 1000px, one column below */}
+      <Container className="grid grid-cols-[minmax(0,1fr)] items-center min-[1001px]:grid-cols-[minmax(0,1fr)_minmax(0,auto)] gap-[clamp(32px,5vw,72px)] py-[clamp(72px,9vw,128px)]">
         <div>
           <h2
             id="stack-title"
@@ -60,6 +61,8 @@ export default function Stack() {
             ))}
           </div>
         </div>
+
+        <GithubHeatmap />
       </Container>
     </section>
   );
