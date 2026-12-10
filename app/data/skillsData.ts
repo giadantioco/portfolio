@@ -11,6 +11,9 @@ export const SKILLS = {
   wordpress: "WordPress",
   supabase: "Supabase",
   gemini: "Gemini API",
+  rest: "REST APIs",
+  seo: "SEO",
+  accessibility: "Accessibility",
 } as const;
 
 export const SKILLS_SECTION = [

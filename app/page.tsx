@@ -2,7 +2,7 @@ import Header from "./_components/Header";
 import Hero from "./_components/Hero";
 import About from "./_components/About";
 import Projects from "./components/projects/Projects";
-import Skills from "./components/Skills";
+import Stack from "./_components/Stack";
 import Contact from "./components/Contact";
 
 export default function Page() {
@@ -12,8 +12,8 @@ export default function Page() {
       <main>
         <Hero />
         <About />
+        <Stack />
         <Projects />
-        <Skills />
         <Contact />
       </main>
     </>
