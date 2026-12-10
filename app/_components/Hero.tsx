@@ -1,4 +1,5 @@
 import Container from "./Container";
+import SandCanvas from "./SandCanvas";
 import SelectionFrame from "./SelectionFrame";
 
 // Shared by "Giada" (the h1) and "Antioco." (the decorative second line).
@@ -13,7 +14,9 @@ const INFO_LINES = [
 
 export default function Hero() {
   return (
-    <section id="top" aria-label="Intro" className="text-off-white">
+    // relative isolate: the sand sits behind the content (-z-10) but not behind the page
+    <section id="top" aria-label="Intro" className="relative isolate text-off-white">
+      <SandCanvas fade="bottom" />
       <Container className="pt-16 pb-[clamp(40px,5vw,64px)] min-[601px]:pt-[clamp(56px,8vw,96px)]">
         <SelectionFrame label="Frame · h1 · Fill container">
           <h1 className={NAME_STYLES}>
