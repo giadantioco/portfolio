@@ -1,5 +1,6 @@
 import { myProjects } from "../../data/projectsData";
 import Container from "../Container";
+import CardStack from "./CardStack";
 import ProjectIndex from "./ProjectIndex";
 
 // Fixed for now: ticket 10 turns this into state.
@@ -9,8 +10,8 @@ export default function Work() {
   const projects = myProjects.filter((project) => project.showcase);
 
   return (
-    <section id="work" aria-labelledby="work-title" className="overflow-hidden text-off-white">
-      {/* One column ≤860px (title, index, …); above: title on top, cards | index (09b adds the cards) */}
+    <section id="work" aria-labelledby="work-title" className="overflow-hidden bg-[radial-gradient(40%_30%_at_25%_45%,var(--color-glow),transparent)] text-off-white">
+      {/* One column ≤860px (title, index, cards); above: title on top, cards | index */}
       <Container className="grid grid-cols-[minmax(0,1fr)] items-center gap-y-7 py-[clamp(72px,8.4vw,120px)] min-[861px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)] min-[861px]:gap-x-[clamp(24px,3vw,48px)] min-[861px]:gap-y-[clamp(36px,5vw,72px)]">
         <div className="min-[861px]:col-span-2">
           {/* Violet text shadow keeps the title readable over the glow/blob behind it */}
@@ -26,6 +27,7 @@ export default function Work() {
         </div>
 
         <ProjectIndex projects={projects} activeIndex={ACTIVE_INDEX} />
+        <CardStack projects={projects} activeIndex={ACTIVE_INDEX} />
       </Container>
     </section>
   );

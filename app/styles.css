@@ -23,6 +23,7 @@
   --color-slot: #3a2460;
   --color-sand: #dccbff;
   --color-success: #7dd3a0;
+  --color-glow: #2e1652; /* work section glow */
 
   /* V4 hero name: -sm is the ≤600px size, sized so "Giada" fills the width */
   --text-name: clamp(54px, 11.5vw, 168px);
