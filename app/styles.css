@@ -27,6 +27,40 @@
   /* V4 hero name: -sm is the ≤600px size, sized so "Giada" fills the width */
   --text-name: clamp(54px, 11.5vw, 168px);
   --text-name-sm: calc((100vw - 44px) / 4.45);
+
+  /* V4 hero selection frame: one 7s loop shared by box, handles, label, cursor */
+  --animate-sel-box: sel-box 7s cubic-bezier(0.65, 0.05, 0.3, 1) infinite;
+  --animate-sel-handle: sel-handle 7s ease infinite;
+  --animate-sel-label: sel-label 7s ease infinite;
+  --animate-sel-pointer: sel-pointer 7s cubic-bezier(0.65, 0.05, 0.3, 1) infinite;
+
+  @keyframes sel-box {
+    0% { clip-path: inset(0 100% 100% 0); opacity: 1; }
+    15%, 84% { clip-path: inset(0 0 0 0); opacity: 1; }
+    94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; }
+  }
+
+  @keyframes sel-handle {
+    0%, 14% { transform: scale(0); opacity: 0; }
+    18% { transform: scale(1.35); opacity: 1; }
+    21%, 84% { transform: scale(1); opacity: 1; }
+    94%, 100% { transform: scale(1); opacity: 0; }
+  }
+
+  @keyframes sel-label {
+    0%, 16% { opacity: 0; transform: translateY(6px); }
+    22%, 84% { opacity: 1; transform: none; }
+    94%, 100% { opacity: 0; transform: none; }
+  }
+
+  /* Animates left/top (not transform) so the end point follows the frame's size */
+  @keyframes sel-pointer {
+    0% { left: -4px; top: -4px; opacity: 0; }
+    3% { opacity: 1; }
+    15% { left: 100%; top: 100%; }
+    24% { left: calc(100% + 16px); top: calc(100% + 12px); opacity: 1; }
+    32%, 100% { left: calc(100% + 16px); top: calc(100% + 12px); opacity: 0; }
+  }
 }
 
 html,

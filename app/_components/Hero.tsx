@@ -1,4 +1,5 @@
 import Container from "./Container";
+import SelectionFrame from "./SelectionFrame";
 
 // Shared by "Giada" (the h1) and "Antioco." (the decorative second line).
 const NAME_STYLES =
@@ -14,12 +15,11 @@ export default function Hero() {
   return (
     <section id="top" aria-label="Intro" className="text-off-white">
       <Container className="pt-16 pb-[clamp(40px,5vw,64px)] min-[601px]:pt-[clamp(56px,8vw,96px)]">
-        {/* Will host the selection frame (ticket 04) */}
-        <div className="relative -ml-1 inline-block px-3">
+        <SelectionFrame label="Frame · h1 · Fill container">
           <h1 className={NAME_STYLES}>
             Giada<span className="sr-only"> Antioco</span>
           </h1>
-        </div>
+        </SelectionFrame>
 
         <div className="mt-3.5 flex flex-wrap items-end justify-end gap-x-6 gap-y-3 min-[601px]:mt-2 min-[601px]:justify-start min-[601px]:pl-[clamp(0px,12vw,180px)]">
           {/* Already read inside the h1, so hidden from screen readers */}
