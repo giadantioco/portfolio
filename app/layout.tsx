@@ -6,14 +6,14 @@ import { Syne, DM_Mono } from "next/font/google";
 
 const syne = Syne({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-syne",
   display: "swap", // optional
 });
 
 const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["300", "400"],
+  weight: ["300", "400", "500"],
   variable: "--font-dm-mono",
   display: "swap", // optional
 });

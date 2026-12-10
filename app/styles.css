@@ -13,6 +13,16 @@
   --color-white: #ffffff;
   --color-off-black: #130d1a;
   --color-violet: #1e0d34;
+
+  /* V4 colors */
+  --color-muted: #a99bc9;
+  --color-soft: #cfc2ec;
+  --color-line: #3a2560;
+  --color-line-strong: #55397f;
+  --color-paper: #2a1747;
+  --color-slot: #3a2460;
+  --color-sand: #dccbff;
+  --color-success: #7dd3a0;
 }
 
 html,
