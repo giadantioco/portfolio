@@ -1,7 +1,7 @@
 "use client";
 
 import CarouselCard from "./CarouselCard";
-import { myProjects } from "./projectsData";
+import { myProjects } from "@/data/projectsData";
 import { useInfiniteCarousel } from "@/hooks/useInfiniteCarousel";
 import { useCarouselTouch } from "@/hooks/useCarouselTouch";
 import { SkillBadge } from "../atoms";

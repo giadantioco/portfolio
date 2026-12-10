@@ -1,4 +1,4 @@
-import { myProjects } from "@/components/projects/projectsData";
+import { myProjects } from "@/data/projectsData";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 

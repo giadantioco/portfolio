@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { getCarouselPosition, CarouselPosition } from "./carouselPositions";
-import { Project } from "./projectsData";
+import { Project } from "@/data/projectsData";
 
 interface CarouselCardProps {
   project: Project;

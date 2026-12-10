@@ -3,7 +3,7 @@
 import { SkillBadge, LinkButton } from "@/components/atoms";
 import { useRef, useState } from "react";
 import { Lottie } from "lottie-react";
-import { SKILLS_SECTION } from "./projects/skillsData";
+import { SKILLS_SECTION } from "@/data/skillsData";
 
 function Skills() {
   const sparklesRef = useRef<any>(null);
