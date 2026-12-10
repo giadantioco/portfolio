@@ -22,7 +22,7 @@ export default function SkillBadge({
   };
 
   return (
-    <div
+    <span
       translate="no"
       className={`
         ${sizeStyles[size]} 
@@ -33,6 +33,6 @@ export default function SkillBadge({
       `}
     >
       {label}
-    </div>
+    </span>
   );
 }

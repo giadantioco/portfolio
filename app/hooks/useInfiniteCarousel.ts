@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Project } from "@/components/projects/projectsData";
+import { Project } from "@/data/projectsData";
 
 type Direction = "left" | "right";
 

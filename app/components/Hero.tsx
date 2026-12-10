@@ -14,7 +14,7 @@ export default function Hero() {
           <div className="relative h-40 w-40 shrink-0 md:h-83 md:w-83">
             <div className="absolute -top-1.5 -left-1.5 h-40 w-40 rounded-[18.72px] border border-pink md:-top-3 md:-left-3 md:h-83 md:w-83 md:rounded-[40px]"></div>
             <img
-              src="/profile_.gif"
+              src="/images/image_profile.webp"
               alt="Giada"
               className="h-full w-full object-cover border border-off-white rounded-[18.72px] md:rounded-[40px]"
             />
@@ -75,12 +75,12 @@ export default function Hero() {
             }}
           >
             <img
-              src="/scroll_component.svg"
+              src="/images/image_scroll.svg"
               alt="scroll-down"
               className="animate-[spin_20s_linear_infinite]"
             />
             <img
-              src="/arrow_down.svg"
+              src="/icons/icon_arrow_down.svg"
               alt="arrow-down"
               className="absolute inset-0 m-auto w-4 h-4 animate-pulse"
             />

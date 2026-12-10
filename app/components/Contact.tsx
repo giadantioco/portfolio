@@ -1,8 +1,7 @@
 "use client";
-import React from "react";
 import { useRef } from "react";
 import { Lottie } from "lottie-react";
-import { ButtonCTA } from "./atoms";
+import { LinkButton } from "./atoms";
 
 export default function Contact() {
   const sparklesRef = useRef<any>(null);
@@ -13,7 +12,7 @@ export default function Contact() {
         className="relative font-display font-bold text-melon text-5xl md:text-8xl lg:text-9xl whitespace-nowrap"
       >
         Let's Talk
-        <div className="absolute h-7 w-7 -right-7 -top-5 md:-right-5s md:-top-5 md:h-10 md:w-10">
+        <div className="absolute h-7 w-7 -right-7 -top-5 md:-right-5 md:-top-5 md:h-10 md:w-10">
           <Lottie
             ref={sparklesRef}
             src="/animations/sparkles_animation.json"
@@ -30,7 +29,7 @@ export default function Contact() {
         </div>
       </h1>
 
-      <ButtonCTA label="Contact me" href="mailto:giada.antioco@gmail.com" />
+      <LinkButton label="Contact me" href="mailto:giada.antioco@gmail.com" />
     </section>
   );
 }

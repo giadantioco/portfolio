@@ -1,10 +1,11 @@
 "use client";
 
 import CarouselCard from "./CarouselCard";
-import { myProjects } from "./projectsData";
+import { myProjects } from "@/data/projectsData";
 import { useInfiniteCarousel } from "@/hooks/useInfiniteCarousel";
 import { useCarouselTouch } from "@/hooks/useCarouselTouch";
-import { SkillBadge, ButtonCTA } from "../atoms";
+import { SkillBadge } from "../atoms";
+import LinkButton from "../atoms/LinkButton";
 
 export default function Projects() {
   const { visibleItems, scroll, activeIndex } = useInfiniteCarousel(myProjects);
@@ -18,7 +19,7 @@ export default function Projects() {
   )?.project;
 
   return (
-    <section className="relative min-h-screen border-b border-melon/30 overflow-hidden">
+    <section className="relative min-h-screen border-b border-melon/30 overflow-hidden" id="projects">
       <div className="flex min-h-screen flex-col justify-center py-20">
         {/* Heading */}
         <div className="mx-auto mb-15 w-full max-w-wrap px-6">
@@ -58,21 +59,21 @@ export default function Projects() {
           ))}
 
           {/* Navigation */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 justify-between hidden md:flex md:w-120 lg:w-150 xl:w-200 2xl:w-250 z-999">
+          <div className="absolute inset-x-0 px-6 top-1/2 -translate-y-1/2 justify-between hidden md:flex z-999 pointer-events-none">
             <button
               onClick={() => scroll("left")}
-              aria-label="Next project"
-              className="p-4 border bg-violet/80 hover:violet border-pink rounded-[10px] hover:border-melon transition-colors"
+              aria-label="Previous project"
+              className="p-4 border bg-violet/80 border-pink rounded-[10px] hover:border-melon transition-colors pointer-events-auto"
             >
-              <img src="/Polygon.svg" alt="arrow" className="w-3 h-3" />
+              <img src="/icons/icon_triangle.svg" alt="arrow" className="w-3 h-3" />
             </button>
             <button
               onClick={() => scroll("right")}
               aria-label="Next project"
-              className="p-4 border bg-violet/80 hover:violet border-pink rounded-[10px] hover:border-melon transition-colors"
+              className="p-4 border bg-violet/80 border-pink rounded-[10px] hover:border-melon transition-colors pointer-events-auto"
             >
               <img
-                src="/Polygon.svg"
+                src="/icons/icon_triangle.svg"
                 alt="arrow"
                 className="w-3 h-3 transform rotate-180"
               />
@@ -106,20 +107,28 @@ export default function Projects() {
                 </div>
                 {/* Urls */}
                 <div className="flex gap-3">
+                  {project.caseStudy && (
+                    <LinkButton
+                      label="project"
+                      href={`/case-studies/${project.slug}`}
+                      variant="primary"
+                    />
+                  )}
                   {project.url && (
-                    <ButtonCTA
-                      label="WEBSITE"
+                    <LinkButton
+                      label="website"
                       href={project.url}
                       variant="primary"
                     />
                   )}
                   {project.github && (
-                    <ButtonCTA
-                      label="GITHUB"
+                    <LinkButton
+                      label="github"
                       href={project.github}
                       variant="secondary"
                     />
                   )}
+
                 </div>
               </div>
             );
@@ -144,11 +153,10 @@ export default function Projects() {
                 aria-label={`Go to project ${index + 1}`}
               >
                 <span
-                  className={`h-2 w-2 rounded-full transition-all ${
-                    isActive
-                      ? "bg-melon w-8"
-                      : "bg-pink/40 group-hover:bg-pink/60"
-                  }`}
+                  className={`h-2 w-2 rounded-full transition-all ${isActive
+                    ? "bg-melon w-8"
+                    : "bg-pink/40 group-hover:bg-pink/60"
+                    }`}
                 />
               </button>
             );
