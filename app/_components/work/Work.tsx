@@ -1,11 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import { myProjects } from "../../data/projectsData";
+import { useCarouselTouch } from "../../hooks/useCarouselTouch";
 import Container from "../Container";
 import CardStack from "./CardStack";
 import ProjectDetail from "./ProjectDetail";
 import ProjectIndex from "./ProjectIndex";
 
-// Fixed for now: ticket 10 turns this into state.
-const ACTIVE_INDEX = 0;
+const projects = myProjects.filter((project) => project.showcase);
 
 const ARROW_BUTTON_STYLES =
   "grid size-12 cursor-pointer place-items-center rounded-full border border-line-strong text-off-white transition-colors duration-250 hover:border-melon hover:text-melon focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon";
@@ -15,7 +18,22 @@ function formatNumber(value: number) {
 }
 
 export default function Work() {
-  const projects = myProjects.filter((project) => project.showcase);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Wraps around: -1 → last, length → first (same modulo as useInfiniteCarousel)
+  function selectProject(index: number) {
+    setActiveIndex((index + projects.length) % projects.length);
+  }
+
+  function selectPrevious() {
+    selectProject(activeIndex - 1);
+  }
+
+  function selectNext() {
+    selectProject(activeIndex + 1);
+  }
+
+  const { handleTouchStart, handleTouchEnd } = useCarouselTouch(selectNext, selectPrevious);
 
   return (
     <section id="work" aria-labelledby="work-title" className="overflow-hidden bg-[radial-gradient(40%_30%_at_25%_45%,var(--color-glow),transparent)] text-off-white">
@@ -34,27 +52,33 @@ export default function Work() {
           </p>
         </div>
 
-        <ProjectIndex projects={projects} activeIndex={ACTIVE_INDEX} />
-        <CardStack projects={projects} activeIndex={ACTIVE_INDEX} />
+        <ProjectIndex projects={projects} activeIndex={activeIndex} onSelect={selectProject} />
+        <CardStack
+          projects={projects}
+          activeIndex={activeIndex}
+          onSelect={selectProject}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        />
 
-        {/* Mobile only. No handlers yet: ticket 10 wires them */}
+        {/* Mobile only */}
         <div className="flex items-center justify-center gap-5 min-[861px]:hidden">
-          <button type="button" aria-label="Previous project" className={ARROW_BUTTON_STYLES}>
+          <button type="button" aria-label="Previous project" aria-controls="work-detail" onClick={selectPrevious} className={ARROW_BUTTON_STYLES}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 9H3m5-5L3 9l5 5" />
             </svg>
           </button>
           <span className="min-w-16 text-center font-mono text-[13px] text-muted">
-            {formatNumber(ACTIVE_INDEX + 1)} / {formatNumber(projects.length)}
+            {formatNumber(activeIndex + 1)} / {formatNumber(projects.length)}
           </span>
-          <button type="button" aria-label="Next project" className={ARROW_BUTTON_STYLES}>
+          <button type="button" aria-label="Next project" aria-controls="work-detail" onClick={selectNext} className={ARROW_BUTTON_STYLES}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 9h12m-5-5 5 5-5 5" />
             </svg>
           </button>
         </div>
 
-        <ProjectDetail project={projects[ACTIVE_INDEX]} index={ACTIVE_INDEX} total={projects.length} />
+        <ProjectDetail project={projects[activeIndex]} index={activeIndex} total={projects.length} />
       </Container>
     </section>
   );

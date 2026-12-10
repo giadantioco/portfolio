@@ -28,8 +28,9 @@ export default function ProjectDetail({ project, index, total }: ProjectDetailPr
 
   return (
     // Two columns on desktop: info | case study (ticket 11). One column ≤860px.
-    <article className="grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(32px,5vw,60px)] gap-y-8 rounded-3xl border border-line-strong bg-[color-mix(in_srgb,var(--color-off-black)_50%,var(--color-violet))] p-[clamp(24px,3.6vw,51px)] min-[861px]:col-span-2 min-[861px]:grid-cols-2">
-      <div>
+    // aria-live announces the new project; the keyed div remounts so the fade-in replays.
+    <article id="work-detail" aria-live="polite" className="grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(32px,5vw,60px)] gap-y-8 rounded-3xl border border-line-strong bg-[color-mix(in_srgb,var(--color-off-black)_50%,var(--color-violet))] p-[clamp(24px,3.6vw,51px)] min-[861px]:col-span-2 min-[861px]:grid-cols-2">
+      <div key={project.slug} className="animate-pwin motion-reduce:animate-none">
         <p className="flex items-center gap-2.5 font-mono text-[13px] text-muted">
           <span
             aria-hidden="true"

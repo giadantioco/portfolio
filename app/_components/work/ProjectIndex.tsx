@@ -3,10 +3,12 @@ import type { Project } from "../../data/projectsData";
 interface ProjectIndexProps {
   projects: Project[];
   activeIndex: number;
+  onSelect: (index: number) => void;
 }
 
 // Big titles list. Font size follows the list's own width (container query, cqi units).
-export default function ProjectIndex({ projects, activeIndex }: ProjectIndexProps) {
+// Hover, focus and click all select, like the prototype.
+export default function ProjectIndex({ projects, activeIndex, onSelect }: ProjectIndexProps) {
   return (
     <ol
       aria-label="Projects"
@@ -17,6 +19,10 @@ export default function ProjectIndex({ projects, activeIndex }: ProjectIndexProp
           <button
             type="button"
             aria-pressed={index === activeIndex}
+            aria-controls="work-detail"
+            onPointerEnter={() => onSelect(index)}
+            onFocus={() => onSelect(index)}
+            onClick={() => onSelect(index)}
             className="inline-flex cursor-pointer items-start gap-2 rounded-[4px] py-0.75 font-display text-[length:min(40px,calc((100cqi-36px)/12.7))] leading-[1.16] font-extrabold tracking-[-0.035em] text-off-white/20 uppercase transition-colors duration-350 hover:text-off-white/82 focus-visible:outline-1 focus-visible:outline-offset-6 focus-visible:outline-melon focus-visible:outline-dashed aria-pressed:text-off-white/60 min-[861px]:text-[length:min(60px,calc((100cqi-36px)/12.7))]"
           >
             {project.name}

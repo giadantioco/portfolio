@@ -35,6 +35,15 @@
   --animate-sel-label: sel-label 7s ease infinite;
   --animate-sel-pointer: sel-pointer 7s cubic-bezier(0.65, 0.05, 0.3, 1) infinite;
 
+  /* V4 work section: card role change + panel fade-in when the project changes */
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-pwin: pwin 0.5s var(--ease-snap);
+
+  @keyframes pwin {
+    from { opacity: 0.15; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
   @keyframes sel-box {
     0% { clip-path: inset(0 100% 100% 0); opacity: 1; }
     15%, 84% { clip-path: inset(0 0 0 0); opacity: 1; }
