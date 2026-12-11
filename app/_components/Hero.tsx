@@ -1,3 +1,4 @@
+import type { Dictionary } from "../data/i18n";
 import Container from "./Container";
 import Reveal from "./Reveal";
 import SandCanvas from "./SandCanvas";
@@ -7,19 +8,19 @@ import SelectionFrame from "./SelectionFrame";
 const NAME_STYLES =
   "font-display text-name-sm leading-[0.95] font-bold tracking-[-0.02em] min-[601px]:text-name";
 
-const INFO_LINES = [
-  "React · Next.js · TypeScript",
-  "Based near Milan — hybrid or remote",
-  "Italian native · English [LEVEL]",
-] as const;
+interface HeroProps {
+  dictionary: Dictionary;
+}
 
-export default function Hero() {
+export default function Hero({ dictionary }: HeroProps) {
+  const infoLines = ["React · Next.js · TypeScript", dictionary.loc, dictionary.langs];
+
   return (
     // relative isolate: the sand sits behind the content (-z-10) but not behind the page
     // touch-pan-y: sideways drags move the sand, vertical swipes still scroll
     <section
       id="top"
-      aria-label="Intro"
+      aria-label={dictionary.intro}
       className="relative isolate touch-pan-y text-off-white"
     >
       <SandCanvas fade="bottom" />
@@ -46,12 +47,11 @@ export default function Hero() {
         <div className="mt-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-line pt-7">
           <Reveal index={1} className="max-w-[560px]">
             <p className="font-display text-[clamp(22px,2.2vw,30px)] leading-[1.22] font-medium tracking-[-0.01em] text-balance">
-              Frontend developer with a designer’s eye — from the Figma file to
-              production code.
+              {dictionary.tagline}
             </p>
           </Reveal>
           <p className="font-mono text-sm leading-[1.75] text-melon min-[901px]:text-right">
-            {INFO_LINES.map((line, index) => (
+            {infoLines.map((line, index) => (
               <Reveal key={line} as="span" index={index + 2} className="block">
                 {line}
               </Reveal>

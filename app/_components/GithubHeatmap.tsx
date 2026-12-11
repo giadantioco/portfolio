@@ -5,6 +5,7 @@ import {
   SNAPSHOT_START,
   VISIBLE_FROM,
 } from "../data/githubData";
+import type { Dictionary, Lang } from "../data/i18n";
 import Reveal from "./Reveal";
 
 // Server component: all the date math below runs once, at build time.
@@ -25,16 +26,32 @@ const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const MONTH_LABEL_SPAN = 4;
 
 // UTC everywhere, so the build machine's timezone can't shift the days.
-// en-US for months because en-GB writes "Sept".
-const DAY_FORMAT = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-});
-const MONTH_FORMAT = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  timeZone: "UTC",
-});
+// English months use en-US because en-GB writes "Sept".
+const DATE_LOCALES: Record<Lang, { day: string; month: string }> = {
+  en: { day: "en-GB", month: "en-US" },
+  it: { day: "it-IT", month: "it-IT" },
+};
+
+function getDateFormats(lang: Lang) {
+  const locales = DATE_LOCALES[lang];
+  return {
+    day: new Intl.DateTimeFormat(locales.day, {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    }),
+    fullDate: new Intl.DateTimeFormat(locales.day, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    }),
+    month: new Intl.DateTimeFormat(locales.month, {
+      month: "short",
+      timeZone: "UTC",
+    }),
+  };
+}
 
 function getLevel(count: number) {
   if (count === 0) return 0;
@@ -44,10 +61,6 @@ function getLevel(count: number) {
   return 4;
 }
 
-function formatCount(count: number) {
-  return `${count} contribution${count === 1 ? "" : "s"}`;
-}
-
 const startTime = Date.parse(SNAPSHOT_START);
 const days = CONTRIBUTIONS.slice(VISIBLE_FROM).map((count, index) => ({
   count,
@@ -55,16 +68,19 @@ const days = CONTRIBUTIONS.slice(VISIBLE_FROM).map((count, index) => ({
 }));
 const weeks = Math.ceil(days.length / 7);
 const total = days.reduce((sum, day) => sum + day.count, 0);
-const totalLabel = `${total} contributions · last 4 months`;
 
 // One label per month, on the first week that starts in it. The first column
 // gets a label only if it's the month's first week (like GitHub).
 // The span is clamped so the last label doesn't create extra grid columns.
-function getMonthLabels() {
+function getMonthLabels(monthFormat: Intl.DateTimeFormat) {
   const labels: { column: number; span: number; text: string }[] = [];
   let lastMonth = days[0].date.getUTCMonth();
   if (days[0].date.getUTCDate() <= 7) {
-    labels.push({ column: 1, span: MONTH_LABEL_SPAN, text: MONTH_FORMAT.format(days[0].date) });
+    labels.push({
+      column: 1,
+      span: MONTH_LABEL_SPAN,
+      text: monthFormat.format(days[0].date),
+    });
   }
   for (let week = 1; week < weeks; week++) {
     const date = days[week * 7].date;
@@ -73,13 +89,11 @@ function getMonthLabels() {
     labels.push({
       column: week + 1,
       span: Math.min(MONTH_LABEL_SPAN, weeks - week),
-      text: MONTH_FORMAT.format(date),
+      text: monthFormat.format(date),
     });
   }
   return labels;
 }
-
-const monthLabels = getMonthLabels();
 
 // Column count is only known from the data, so it's an inline style.
 const weekColumns = { gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` };
@@ -91,12 +105,24 @@ function getCellDelay(index: number) {
   return { transitionDelay: `${400 + column * 32 + row * 14}ms` };
 }
 
-export default function GithubHeatmap() {
+interface GithubHeatmapProps {
+  lang: Lang;
+  dictionary: Dictionary;
+}
+
+export default function GithubHeatmap({
+  lang,
+  dictionary,
+}: GithubHeatmapProps) {
+  const dateFormats = getDateFormats(lang);
+  const monthLabels = getMonthLabels(dateFormats.month);
+  const totalLabel = dictionary.count(total);
+
   return (
     // group: the cells pop in once Reveal marks it data-in-view
     <Reveal index={3} className="group w-[min(100%,540px)]">
       <aside
-        aria-label="GitHub activity"
+        aria-label={dictionary.githubActivity}
         className="rounded-[22px] border border-off-white/16 bg-off-white/6 px-4 pt-4.5 pb-4 font-mono shadow-[0_24px_60px_color-mix(in_srgb,var(--color-off-black)_40%,transparent)] backdrop-blur-[14px] backdrop-saturate-120 min-[481px]:px-6.5 min-[481px]:pt-6 min-[481px]:pb-5"
       >
         <div className="mb-5.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
@@ -143,7 +169,10 @@ export default function GithubHeatmap() {
           {days.map((day, index) => (
             <span
               key={day.date.getTime()}
-              title={`${formatCount(day.count)} · ${DAY_FORMAT.format(day.date)}`}
+              title={dictionary.tip(
+                day.count,
+                dateFormats.day.format(day.date),
+              )}
               style={getCellDelay(index)}
               className={`aspect-square scale-30 rounded-[3px] opacity-0 transition-[opacity,scale] duration-600 ease-[cubic-bezier(0.2,0.9,0.3,1.25)] group-data-[in-view=true]:scale-100 group-data-[in-view=true]:opacity-100 motion-reduce:transition-none ${LEVEL_STYLES[getLevel(day.count)]}`}
             />
@@ -152,13 +181,17 @@ export default function GithubHeatmap() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 text-xs text-muted">
           <span className="flex items-center gap-1">
-            Less
+            {dictionary.less}
             {LEVEL_STYLES.map((style) => (
               <span key={style} className={`size-[11px] rounded-[3px] ${style}`} />
             ))}
-            More
+            {dictionary.more}
           </span>
-          <span>Data as of {DATA_AS_OF}</span>
+          <span>
+            {dictionary.asof(
+              dateFormats.fullDate.format(Date.parse(DATA_AS_OF)),
+            )}
+          </span>
         </div>
       </aside>
     </Reveal>

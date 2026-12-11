@@ -1,4 +1,5 @@
 import { LinkButton } from "../components/atoms";
+import type { Dictionary } from "../data/i18n";
 import Reveal from "./Reveal";
 
 const CV_URL =
@@ -9,7 +10,11 @@ const CV_URL =
 const BUTTON_ROW_STYLES =
   "*:min-h-12 *:focus-visible:outline-2 *:focus-visible:outline-offset-3 *:focus-visible:outline-melon";
 
-export default function About() {
+interface AboutProps {
+  dictionary: Dictionary;
+}
+
+export default function About({ dictionary }: AboutProps) {
   return (
     <section
       id="about"
@@ -32,25 +37,21 @@ export default function About() {
           <div className="flex flex-col gap-6">
             <Reveal index={2}>
               <h2 id="about-title" className="font-mono text-[13px] text-muted">
-                About
+                {dictionary.nAbout}
               </h2>
             </Reveal>
             <Reveal index={3}>
               <p className="font-display text-[clamp(26px,3.1vw,44px)] leading-[1.16] font-medium tracking-[-0.025em] text-pretty">
-                I came to code from design. I build responsive, accessible
-                interfaces in React and Next.js — and I still notice when the
-                spacing is off by two pixels.
+                {dictionary.statement}
               </p>
             </Reveal>
             <Reveal index={4}>
               <p className="max-w-[620px] text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
-                I like working between designers and backend developers: reading a
-                Figma file, asking the right questions, and shipping components
-                that stay true to the design on every screen size.
+                {dictionary.abody}
               </p>
             </Reveal>
             <Reveal index={5} className={`mt-1.5 flex flex-wrap gap-3 ${BUTTON_ROW_STYLES}`}>
-              <LinkButton href={CV_URL} label="Download CV" />
+              <LinkButton href={CV_URL} label={dictionary.cv} />
               <LinkButton
                 href="https://www.linkedin.com/in/giada-antioco/"
                 label="LinkedIn"

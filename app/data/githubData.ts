@@ -1,7 +1,7 @@
 // Static snapshot of github.com/giadantioco contributions, one number per day.
 // To update: copy the daily counts from the GitHub profile graph, starting on
 // SNAPSHOT_START, then move VISIBLE_FROM so it lands on a Sunday ~17 weeks before
-// the last day, and set DATA_AS_OF to that last day.
+// the last day, and set DATA_AS_OF to that last day (ISO date, formatted per language).
 
 export const GITHUB_USERNAME = "giadantioco";
 
@@ -16,4 +16,4 @@ export const CONTRIBUTIONS =
 // Index of the first day shown: 16 Aug 2026, a Sunday, so columns are full weeks.
 export const VISIBLE_FROM = 70;
 
-export const DATA_AS_OF = "9 Dec 2026";
+export const DATA_AS_OF = "2026-12-09";

@@ -1,7 +1,12 @@
+import type { Dictionary } from "../data/i18n";
 import Container from "./Container";
 import Reveal from "./Reveal";
 
-export default function Footer() {
+interface FooterProps {
+  dictionary: Dictionary;
+}
+
+export default function Footer({ dictionary }: FooterProps) {
   // Static export: the year is set at build time, so it updates on the next deploy
   const currentYear = new Date().getFullYear();
 
@@ -9,7 +14,7 @@ export default function Footer() {
     <Container>
       <Reveal>
         <footer className="flex flex-wrap justify-between gap-3 border-t border-line pt-7 pb-10 font-mono text-[13px] text-muted">
-          <span>Designed and built by Giada Antioco</span>
+          <span>{dictionary.foot}</span>
           <span>© {currentYear}</span>
         </footer>
       </Reveal>

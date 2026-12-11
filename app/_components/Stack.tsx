@@ -1,32 +1,42 @@
+import type { Dictionary, Lang } from "../data/i18n";
 import { SKILLS } from "../data/skillsData";
 import Container from "./Container";
 import GithubHeatmap from "./GithubHeatmap";
 import Reveal from "./Reveal";
 import SandCanvas from "./SandCanvas";
 
-// Each inner array is one line, like the prototype's <br>s.
-const SKILL_COLUMNS = [
-  {
-    title: "Build",
-    lines: [
-      [SKILLS.html, SKILLS.css, SKILLS.sass],
-      [SKILLS.javascript, SKILLS.typescript],
-      [SKILLS.react, SKILLS.next],
-      [SKILLS.tailwind],
-    ],
-  },
-  {
-    title: "Also",
-    lines: [
-      [SKILLS.figma, SKILLS.supabase],
-      [SKILLS.rest, SKILLS.gemini],
-      [SKILLS.seo, SKILLS.accessibility],
-      [SKILLS.wordpress],
-    ],
-  },
-] as const;
+interface StackProps {
+  lang: Lang;
+  dictionary: Dictionary;
+}
 
-export default function Stack() {
+// Each inner array is one line, like the prototype's <br>s.
+function getSkillColumns(dictionary: Dictionary) {
+  return [
+    {
+      title: dictionary.build,
+      lines: [
+        [SKILLS.html, SKILLS.css, SKILLS.sass],
+        [SKILLS.javascript, SKILLS.typescript],
+        [SKILLS.react, SKILLS.next],
+        [SKILLS.tailwind],
+      ],
+    },
+    {
+      title: dictionary.also,
+      lines: [
+        [SKILLS.figma, SKILLS.supabase],
+        [SKILLS.rest, SKILLS.gemini],
+        [SKILLS.seo, dictionary.a11y],
+        [SKILLS.wordpress],
+      ],
+    },
+  ];
+}
+
+export default function Stack({ lang, dictionary }: StackProps) {
+  const skillColumns = getSkillColumns(dictionary);
+
   return (
     // Same sand setup as the Hero: canvas behind (isolate), sideways drags move it
     <section
@@ -42,14 +52,20 @@ export default function Stack() {
               id="stack-title"
               className="font-display text-[clamp(42px,6.4vw,88px)] leading-[0.95] font-bold tracking-[-0.02em]"
             >
-              Stack <span className="text-melon">&amp;</span> activity
+              {dictionary.stackTitle.start}{" "}
+              <span className="text-melon">{dictionary.stackTitle.accent}</span>{" "}
+              {dictionary.stackTitle.end}
             </h2>
           </Reveal>
 
           {/* Columns are flex 1 1 200px: side by side when both fit, stacked otherwise */}
           <div className="mt-[clamp(28px,3vw,44px)] flex flex-wrap gap-x-12 gap-y-7">
-            {SKILL_COLUMNS.map((column, index) => (
-              <Reveal key={column.title} index={index + 1} className="flex-[1_1_200px]">
+            {skillColumns.map((column, index) => (
+              <Reveal
+                key={column.title}
+                index={index + 1}
+                className="flex-[1_1_200px]"
+              >
                 <h3 className="mb-3 font-mono text-[13px] leading-none text-muted">
                   {column.title}
                 </h3>
@@ -65,7 +81,7 @@ export default function Stack() {
           </div>
         </div>
 
-        <GithubHeatmap />
+        <GithubHeatmap lang={lang} dictionary={dictionary} />
       </Container>
     </section>
   );

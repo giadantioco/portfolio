@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { DICTIONARY, type Lang } from "../data/i18n";
 import Container from "./Container";
 import Reveal from "./Reveal";
 
@@ -17,15 +18,20 @@ const DIRECT_LINK_STYLES = `transition-colors hover:text-melon ${FOCUS_STYLES}`;
 
 type FormStatus = "idle" | "sending" | "sent" | "error";
 
-const STATUS_MESSAGES: Record<FormStatus, string> = {
-  idle: "",
-  sending: "Sending…",
-  sent: "Thanks! Your message is on its way.",
-  error: "Something went wrong. Try again, or write to me directly.",
-};
+interface ContactProps {
+  lang: Lang;
+}
 
-export default function Contact() {
+// Gets lang, not the dictionary: its functions (count, tip) can't be passed to a client component.
+export default function Contact({ lang }: ContactProps) {
+  const dictionary = DICTIONARY[lang];
   const [status, setStatus] = useState<FormStatus>("idle");
+  const statusMessages: Record<FormStatus, string> = {
+    idle: "",
+    sending: dictionary.sending,
+    sent: dictionary.sent,
+    error: dictionary.sendError,
+  };
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,9 +67,10 @@ export default function Contact() {
             id="contact-title"
             className="font-display text-[clamp(42px,7.4vw,106px)] leading-[0.94] font-bold tracking-[-0.02em]"
           >
-            Let’s build
+            {dictionary.contactTitle.line1}
             <br />
-            something<span className="text-melon">.</span>
+            {dictionary.contactTitle.line2}
+            <span className="text-melon">.</span>
           </h2>
         </Reveal>
 
@@ -72,7 +79,7 @@ export default function Contact() {
           <form onSubmit={sendMessage} className="flex flex-col gap-5">
             <Reveal index={1}>
               <label className="flex flex-col gap-2 font-mono text-[13px] text-muted">
-                Message
+                {dictionary.msg}
                 <textarea
                   name="message"
                   rows={3}
@@ -83,7 +90,7 @@ export default function Contact() {
             </Reveal>
             <Reveal index={3}>
               <label className="flex flex-col gap-2 font-mono text-[13px] text-muted">
-                Email
+                {dictionary.email}
                 <input
                   type="email"
                   name="email"
@@ -99,19 +106,19 @@ export default function Contact() {
                 disabled={isSending}
                 className={`inline-flex min-h-12 cursor-pointer items-center rounded-[10px] border-[1.5px] border-transparent bg-pink px-5.5 font-display text-[15px] font-semibold tracking-[0.02em] text-violet uppercase transition-[border-color,opacity] duration-200 hover:border-melon disabled:cursor-wait disabled:opacity-60 ${FOCUS_STYLES}`}
               >
-                Send message
+                {dictionary.send}
               </button>
             </Reveal>
             <p
               role="status"
               className={`m-0 min-h-5 font-mono text-[13px] ${status === "error" ? "text-pink" : "text-melon"}`}
             >
-              {STATUS_MESSAGES[status]}
+              {statusMessages[status]}
             </p>
           </form>
 
           <Reveal index={2} className="flex flex-col items-start gap-3.5 font-mono text-[15px] text-soft">
-            <span className="text-muted">Or write to me at</span>
+            <span className="text-muted">{dictionary.orwrite}</span>
             <a
               href={`mailto:${EMAIL}`}
               className={`text-lg text-off-white wrap-anywhere ${DIRECT_LINK_STYLES}`}

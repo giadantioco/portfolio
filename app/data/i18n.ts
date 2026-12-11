@@ -15,10 +15,44 @@ const EN = {
   closeMenu: "Close menu",
   navMain: "Main",
   language: "Language",
+  // Hero
+  intro: "Intro",
+  tagline: "Frontend developer with a designer’s eye — from the Figma file to production code.",
+  loc: "Based near Milan — hybrid or remote",
+  langs: "Italian native · English [LEVEL]",
+  // About
+  statement:
+    "I came to code from design. I build responsive, accessible interfaces in React and Next.js — and I still notice when the spacing is off by two pixels.",
+  abody:
+    "I like working between designers and backend developers: reading a Figma file, asking the right questions, and shipping components that stay true to the design on every screen size.",
+  cv: "Download CV",
+  // Stack + heatmap. Headings are split so the accent <span> stays in the component.
+  stackTitle: { start: "Stack", accent: "&", end: "activity" },
+  build: "Build",
+  also: "Also",
+  a11y: "Accessibility",
+  githubActivity: "GitHub activity",
+  less: "Less",
+  more: "More",
+  asof: (date: string) => `Data as of ${date}`,
+  count: (total: number) => `${total} contributions · last 4 months`,
+  tip: (count: number, date: string) =>
+    `${count} contribution${count === 1 ? "" : "s"} · ${date}`,
+  // Contact + footer
+  contactTitle: { line1: "Let’s build", line2: "something" },
+  msg: "Message",
+  email: "Email",
+  send: "Send message",
+  sending: "Sending…",
+  sent: "Thanks! Your message is on its way.",
+  sendError: "Something went wrong. Try again, or write to me directly.",
+  orwrite: "Or write to me at",
+  foot: "Designed and built by Giada Antioco",
 };
 
-// Every language must have exactly the EN keys: a missing or extra key is a TypeScript error.
-export type Dictionary = Record<keyof typeof EN, string>;
+// Every language must have exactly the EN keys (and the same function signatures):
+// a missing or extra key is a TypeScript error.
+export type Dictionary = typeof EN;
 
 const IT: Dictionary = {
   nWork: "Lavori",
@@ -30,6 +64,34 @@ const IT: Dictionary = {
   closeMenu: "Chiudi menu",
   navMain: "Principale",
   language: "Lingua",
+  intro: "Introduzione",
+  tagline: "Frontend developer con l’occhio da designer — dal file Figma al codice in produzione.",
+  loc: "Vicino a Milano — ibrido o da remoto",
+  langs: "Italiano madrelingua · Inglese [LIVELLO]",
+  statement:
+    "Sono arrivata al codice dal design. Costruisco interfacce responsive e accessibili in React e Next.js — e mi accorgo ancora quando una spaziatura è sbagliata di due pixel.",
+  abody:
+    "Mi piace lavorare tra designer e sviluppatori backend: leggere un file Figma, fare le domande giuste e consegnare componenti fedeli al design su ogni schermo.",
+  cv: "Scarica il CV",
+  stackTitle: { start: "Stack", accent: "e", end: "attività" },
+  build: "Sviluppo",
+  also: "Anche",
+  a11y: "Accessibilità",
+  githubActivity: "Attività su GitHub",
+  less: "Meno",
+  more: "Più",
+  asof: (date) => `Dati al ${date}`,
+  count: (total) => `${total} contributi · ultimi 4 mesi`,
+  tip: (count, date) => `${count} contribut${count === 1 ? "o" : "i"} · ${date}`,
+  contactTitle: { line1: "Costruiamo", line2: "qualcosa" },
+  msg: "Messaggio",
+  email: "Email",
+  send: "Invia messaggio",
+  sending: "Invio in corso…",
+  sent: "Grazie! Il tuo messaggio è stato inviato.",
+  sendError: "Qualcosa è andato storto. Riprova, oppure scrivimi direttamente.",
+  orwrite: "Oppure scrivimi a",
+  foot: "Progettato e sviluppato da Giada Antioco",
 };
 
 export const DICTIONARY: Record<Lang, Dictionary> = { en: EN, it: IT };

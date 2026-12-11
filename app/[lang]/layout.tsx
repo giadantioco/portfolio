@@ -2,7 +2,7 @@ import { AnimatedBg } from "@/components/AnimatedBg";
 import Footer from "@/_components/Footer";
 import MotionProvider from "@/_components/MotionProvider";
 import { FONT_VARIABLES, SITE_METADATA } from "@/fonts";
-import { LANGS, isLang } from "@/data/i18n";
+import { DICTIONARY, LANGS, isLang } from "@/data/i18n";
 import { notFound } from "next/navigation";
 import "../styles.css";
 
@@ -29,7 +29,7 @@ export default async function LangLayout({
         <MotionProvider>
           <AnimatedBg />
           <div className="relative z-10">{children}</div>
-          <Footer />
+          <Footer dictionary={DICTIONARY[lang]} />
         </MotionProvider>
       </body>
     </html>

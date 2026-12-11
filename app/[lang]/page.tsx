@@ -10,16 +10,17 @@ import Contact from "@/_components/Contact";
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
+  const dictionary = DICTIONARY[lang];
 
   return (
     <>
-      <Header lang={lang} dictionary={DICTIONARY[lang]} />
+      <Header lang={lang} dictionary={dictionary} />
       <main>
-        <Hero />
-        <About />
-        <Stack />
+        <Hero dictionary={dictionary} />
+        <About dictionary={dictionary} />
+        <Stack lang={lang} dictionary={dictionary} />
         <Work />
-        <Contact />
+        <Contact lang={lang} />
       </main>
     </>
   );
