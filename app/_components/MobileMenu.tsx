@@ -13,9 +13,11 @@ interface NavLink {
 
 interface MobileMenuProps {
   links: readonly NavLink[];
+  openLabel: string;
+  closeLabel: string;
 }
 
-export default function MobileMenu({ links }: MobileMenuProps) {
+export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
@@ -40,7 +42,7 @@ export default function MobileMenu({ links }: MobileMenuProps) {
       <button
         ref={buttonRef}
         type="button"
-        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-label={isOpen ? closeLabel : openLabel}
         aria-expanded={isOpen}
         aria-controls={menuId}
         onClick={() => setIsOpen((wasOpen) => !wasOpen)}

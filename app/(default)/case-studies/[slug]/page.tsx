@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="m-auto w-full px-6 md:px-10 max-w-5xl py-16">
         {/* back */}
         <Link
-          href="/#work"
+          href="/en/#work"
           className="inline-flex items-center gap-2 mb-8 text-off-white/70 hover:text-melon transition-colors"
         >
           <span aria-hidden="true">←</span>

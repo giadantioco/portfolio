@@ -1,9 +1,7 @@
-import { AnimatedBg } from "@/components/AnimatedBg";
-import Footer from "@/_components/Footer";
-import MotionProvider from "@/_components/MotionProvider";
 import type { Metadata } from "next";
-import "./styles.css";
 import { Syne, DM_Mono } from "next/font/google";
+
+// Shared by the two root layouts: app/[lang]/layout.tsx and app/(default)/layout.tsx.
 
 const syne = Syne({
   subsets: ["latin"],
@@ -19,7 +17,9 @@ const dmMono = DM_Mono({
   display: "swap", // optional
 });
 
-export const metadata: Metadata = {
+export const FONT_VARIABLES = `${syne.variable} ${dmMono.variable}`;
+
+export const SITE_METADATA: Metadata = {
   metadataBase: new URL("https://giadaantioco.it"),
   title: "Giada Antioco · Junior Frontend Developer",
   description:
@@ -32,25 +32,3 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html
-      lang="en"
-      translate="no"
-      className={`${syne.variable} ${dmMono.variable}`}
-    >
-      <body className="scroll-snap-type-y-mandatory antialiased">
-        <MotionProvider>
-          <AnimatedBg />
-          <div className="relative z-10">{children}</div>
-          <Footer />
-        </MotionProvider>
-      </body>
-    </html>
-  );
-}
