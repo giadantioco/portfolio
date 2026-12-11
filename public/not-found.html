@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  Hand-made 404 for Apache (ErrorDocument 404 /not-found.html).
+  Not named 404.html: Next's export writes its own out/404.html and would overwrite it.
+  Plain HTML outside React, so the colors are copied from the @theme tokens in app/styles.css.
+-->
+<html lang="en" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found · Giada Antioco</title>
+    <link rel="icon" href="/icon.png" />
+    <style>
+      :root {
+        --violet: #1e0d34;
+        --off-white: #e9deff;
+        --melon: #ffb674;
+        --muted: #a99bc9;
+        --line-strong: #55397f;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px clamp(20px, 4.2vw, 60px);
+        background: var(--violet);
+        color: var(--off-white);
+        font-family: system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 560px; }
+      .code {
+        margin: 0 0 8px;
+        font: 600 clamp(72px, 22vw, 160px)/1 system-ui, sans-serif;
+        letter-spacing: -0.04em;
+      }
+      .code span { color: var(--melon); }
+      h1 { margin: 0 0 12px; font-size: clamp(22px, 5vw, 28px); font-weight: 600; }
+      p { margin: 0 0 28px; color: var(--muted); font: 15px/1.6 var(--mono); }
+      .subtitle { margin-bottom: 20px; }
+      nav { display: flex; flex-wrap: wrap; gap: 12px; }
+      a {
+        padding: 12px 20px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: var(--off-white);
+        font: 500 14px/1 var(--mono);
+        text-decoration: none;
+      }
+      a:hover { color: var(--melon); border-color: var(--melon); }
+      a:focus-visible { outline: 2px solid var(--melon); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code" aria-hidden="true">404<span>.</span></p>
+      <h1>Page not found</h1>
+      <p class="subtitle" lang="it">Pagina non trovata.</p>
+      <p>The address may be wrong, or the page has moved.</p>
+      <nav aria-label="Home">
+        <a href="/en/">Go to the home page</a>
+        <a href="/it/" lang="it">Vai alla home</a>
+      </nav>
+    </main>
+  </body>
+</html>
