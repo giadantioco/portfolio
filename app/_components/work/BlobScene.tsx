@@ -2,15 +2,22 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import {
+  AdditiveBlending,
+  CanvasTexture,
   Color,
   IcosahedronGeometry,
   MathUtils,
   Mesh,
+  OrthographicCamera,
   PerspectiveCamera,
+  PlaneGeometry,
+  RepeatWrapping,
   Scene,
   ShaderMaterial,
+  Vector2,
   Vector3,
   WebGLRenderer,
+  WebGLRenderTarget,
 } from "three";
 
 interface BlobSceneProps {
@@ -38,6 +45,21 @@ const CAMERA_SHIFT_Y = 0.18;
 const MOUSE_ROTATION_Y = 0.4;
 const MOUSE_ROTATION_X = 0.3;
 const FRAMES_PER_SECOND = 60; // the prototype measures mouse speed per frame, at 60fps
+const TEXT_PHRASES = ["SELECTED WORK  ", "FROM FIGMA TO CODE  "]; // rows alternate between the two
+const TEXT_CANVAS_WIDTH = 2048;
+const TEXT_CANVAS_HEIGHT = 1024;
+const TEXT_ROWS = 6; // also hardcoded in TYPE_FRAGMENT_SHADER
+const TEXT_FONT_SIZE = 132;
+const TEXT_FIRST_ROW_Y = 85;
+const TEXT_ROW_GAP = 171;
+const TEXT_STROKE_WIDTH = 2;
+const TEXT_OPACITY = 0.16;
+const TYPE_DEPTH = -3; // the text plane sits behind the blob
+const TYPE_OVERSCAN = 1.1; // the plane is 10% bigger than the view, so parallax never shows its edges
+const TYPE_TILE_WIDTH = 1560; // one copy of the text canvas covers this many CSS px → rows ~130px tall
+const TYPE_TILE_HEIGHT = 780;
+const RGB_SHIFT = 0.4;
+const RGB_SHIFT_BOOST = 0.8; // extra shift at full mouse speed
 
 // 3D simplex noise (Ashima Arts / Stefan Gustavson), copied from the prototype
 const NOISE = `
@@ -101,6 +123,73 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
+// Tiles the text canvas; odd and even rows slide in opposite directions; fades at the left/right edges
+const TYPE_VERTEX_SHADER = `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+
+const TYPE_FRAGMENT_SHADER = `
+uniform sampler2D tMap;
+uniform float uTime;
+uniform vec2 uRep;
+varying vec2 vUv;
+void main() {
+  vec2 uv = vUv * uRep;
+  float row = floor(fract(uv.y) * 6.0);
+  uv.x += uTime * 0.01 * (mod(row, 2.0) * 2.0 - 1.0);
+  vec4 c = texture2D(tMap, uv);
+  float fade = smoothstep(0.0, 0.12, vUv.x) * smoothstep(1.0, 0.88, vUv.x);
+  gl_FragColor = vec4(c.rgb * c.a * fade, 1.0);
+}`;
+
+// Full-screen pass over the rendered scene: RGB shift, grain, soft vignette toward the page color
+const POST_VERTEX_SHADER = `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position.xy, 0.0, 1.0);
+}`;
+
+const POST_FRAGMENT_SHADER = `
+uniform sampler2D tScene;
+uniform float uTime;
+uniform float uShift;
+uniform vec2 uRes;
+uniform vec3 uBg;
+varying vec2 vUv;
+float rand(vec2 c) { return fract(sin(dot(c, vec2(12.9898, 78.233))) * 43758.5453); }
+void main() {
+  vec2 dir = vUv - 0.5;
+  float d = length(dir);
+  vec2 off = dir * uShift * 0.01;
+  vec3 col = vec3(texture2D(tScene, vUv + off).r, texture2D(tScene, vUv).g, texture2D(tScene, vUv - off).b);
+  col *= 0.9 + 0.1 * rand(floor(vUv * uRes * 0.5) + fract(uTime * 7.0));
+  col = mix(col, uBg, smoothstep(0.45, 0.95, d) * 0.5);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+// The outlined rows of text, drawn once on a 2D canvas (prototype's "drifting outlined type")
+function drawText(canvas: HTMLCanvasElement, fontFamily: string, color: string) {
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  context.font = `800 ${TEXT_FONT_SIZE}px ${fontFamily}`;
+  context.textBaseline = "middle";
+  context.strokeStyle = color;
+  context.globalAlpha = TEXT_OPACITY;
+  context.lineWidth = TEXT_STROKE_WIDTH;
+  for (let row = 0; row < TEXT_ROWS; row++) {
+    const phrase = TEXT_PHRASES[row % 2];
+    const phraseWidth = context.measureText(phrase).width;
+    const startX = row % 2 ? -phraseWidth / 2 : 0; // every other row starts half a phrase earlier
+    for (let x = startX; x < canvas.width + phraseWidth; x += phraseWidth) {
+      context.strokeText(phrase, x, TEXT_FIRST_ROW_Y + row * TEXT_ROW_GAP);
+    }
+  }
+}
+
 // Checked up front so a missing WebGL doesn't log three.js errors: we just keep the CSS gradient
 function hasWebGL2() {
   const context = document.createElement("canvas").getContext("webgl2");
@@ -128,15 +217,56 @@ export default function BlobScene({ palette, cardStackRef }: BlobSceneProps) {
     }
 
     const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
-    const background = getComputedStyle(document.documentElement).getPropertyValue("--color-violet").trim();
+    const rootStyles = getComputedStyle(document.documentElement);
+    const background = rootStyles.getPropertyValue("--color-violet").trim();
+    const textColor = rootStyles.getPropertyValue("--color-off-white").trim();
+    // next/font gives Syne a generated family name, so read it from its CSS variable
+    const fontFamily = rootStyles.getPropertyValue("--font-syne").trim() || "sans-serif";
+    // Same sRGB trick as the palette: the scene goes through a render target, where three would write linear values
+    const backgroundColor = new Color(background).convertLinearToSRGB();
     renderer.setPixelRatio(pixelRatio);
-    renderer.setClearColor(new Color(background), 1);
+    renderer.setClearColor(backgroundColor, 1);
     renderer.domElement.className = "block size-full";
     host.appendChild(renderer.domElement);
 
     const scene = new Scene();
     const camera = new PerspectiveCamera(CAMERA_FOV, 1, 0.1, 100);
     camera.position.set(0, 0, CAMERA_Z);
+    const renderTarget = new WebGLRenderTarget(2, 2); // the scene is drawn here, then the post pass draws it to the screen
+
+    // Drifting text: the plane is ready now, the text is drawn once Syne has loaded
+    const textCanvas = document.createElement("canvas");
+    textCanvas.width = TEXT_CANVAS_WIDTH;
+    textCanvas.height = TEXT_CANVAS_HEIGHT;
+    const typeTexture = new CanvasTexture(textCanvas);
+    typeTexture.wrapS = RepeatWrapping;
+    typeTexture.wrapT = RepeatWrapping;
+    const typeGeometry = new PlaneGeometry(1, 1);
+    const typeMaterial = new ShaderMaterial({
+      uniforms: {
+        tMap: { value: typeTexture },
+        uTime: { value: 0 },
+        uRep: { value: new Vector2(1, 1) },
+      },
+      vertexShader: TYPE_VERTEX_SHADER,
+      fragmentShader: TYPE_FRAGMENT_SHADER,
+      transparent: true,
+      blending: AdditiveBlending,
+      depthWrite: false,
+    });
+    const typePlane = new Mesh(typeGeometry, typeMaterial);
+    typePlane.position.z = TYPE_DEPTH;
+    scene.add(typePlane);
+
+    let isCancelled = false; // the font can finish loading after unmount
+    document.fonts
+      .load(`800 ${TEXT_FONT_SIZE}px ${fontFamily}`)
+      .catch(() => {}) // no Syne: draw with the fallback rather than nothing
+      .then(() => {
+        if (isCancelled) return;
+        drawText(textCanvas, fontFamily, textColor);
+        typeTexture.needsUpdate = true;
+      });
 
     const colors: [Color, Color, Color] = [new Color(), new Color(), new Color()];
     let isFirstFrame = true; // the first frame takes the palette as is, later ones fade
@@ -156,6 +286,22 @@ export default function BlobScene({ palette, cardStackRef }: BlobSceneProps) {
     const blob = new Mesh(geometry, material);
     scene.add(blob);
 
+    const postScene = new Scene();
+    const postCamera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const postGeometry = new PlaneGeometry(2, 2);
+    const postMaterial = new ShaderMaterial({
+      uniforms: {
+        tScene: { value: renderTarget.texture },
+        uTime: { value: 0 },
+        uShift: { value: RGB_SHIFT },
+        uRes: { value: new Vector2(1, 1) },
+        uBg: { value: backgroundColor },
+      },
+      vertexShader: POST_VERTEX_SHADER,
+      fragmentShader: POST_FRAGMENT_SHADER,
+    });
+    postScene.add(new Mesh(postGeometry, postMaterial));
+
     // Puts the blob behind the front card, peeking out on the right (prototype's resize())
     const blobCenter = new Vector3();
     function resize() {
@@ -163,6 +309,8 @@ export default function BlobScene({ palette, cardStackRef }: BlobSceneProps) {
       const width = Math.max(1, section.clientWidth);
       const height = Math.max(1, section.clientHeight);
       renderer.setSize(width, height, false);
+      renderTarget.setSize(Math.floor(width * pixelRatio), Math.floor(height * pixelRatio));
+      postMaterial.uniforms.uRes.value.set(width, height);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
 
@@ -177,6 +325,14 @@ export default function BlobScene({ palette, cardStackRef }: BlobSceneProps) {
       blobCenter.set(((centerX / width) * 2 - 1) * halfWidth, -((centerY / height) * 2 - 1) * halfHeight, 0);
       blob.position.copy(blobCenter);
       blob.scale.setScalar((cardWidth * 0.3) / pixelsPerUnit);
+
+      // The text plane is further from the camera, so it needs to be bigger to fill the view
+      const depthScale = (CAMERA_Z - TYPE_DEPTH) / CAMERA_Z;
+      typePlane.scale.set(halfWidth * 2 * depthScale * TYPE_OVERSCAN, halfHeight * 2 * depthScale * TYPE_OVERSCAN, 1);
+      typeMaterial.uniforms.uRep.value.set(
+        (width * TYPE_OVERSCAN) / TYPE_TILE_WIDTH,
+        (height * TYPE_OVERSCAN) / TYPE_TILE_HEIGHT,
+      );
     }
 
     const resizeObserver = new ResizeObserver(resize);
@@ -231,7 +387,14 @@ export default function BlobScene({ palette, cardStackRef }: BlobSceneProps) {
 
       blob.rotation.y = time * ROTATION_SPEED + mouse.x * MOUSE_ROTATION_Y;
       blob.rotation.x = mouse.y * MOUSE_ROTATION_X;
+
+      typeMaterial.uniforms.uTime.value = time;
+      postMaterial.uniforms.uTime.value = time;
+      postMaterial.uniforms.uShift.value = RGB_SHIFT + Math.min(mouse.velocity, 1) * RGB_SHIFT_BOOST;
+      renderer.setRenderTarget(renderTarget);
       renderer.render(scene, camera);
+      renderer.setRenderTarget(null);
+      renderer.render(postScene, postCamera);
       host?.setAttribute("data-shown", ""); // fades the canvas in after the first frame
       if (isVisible) frame = requestAnimationFrame(tick);
     }
@@ -248,6 +411,7 @@ export default function BlobScene({ palette, cardStackRef }: BlobSceneProps) {
     intersectionObserver.observe(section);
 
     return () => {
+      isCancelled = true;
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
@@ -255,6 +419,12 @@ export default function BlobScene({ palette, cardStackRef }: BlobSceneProps) {
       section.removeEventListener("pointerleave", handlePointerLeave);
       geometry.dispose();
       material.dispose();
+      typeGeometry.dispose();
+      typeMaterial.dispose();
+      typeTexture.dispose();
+      postGeometry.dispose();
+      postMaterial.dispose();
+      renderTarget.dispose();
       renderer.dispose();
       renderer.forceContextLoss(); // free the GPU context now, not at garbage collection
       renderer.domElement.remove();
