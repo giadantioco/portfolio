@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import dynamic from "next/dynamic";
+import { useRef, useState } from "react";
 import { myProjects } from "../../data/projectsData";
 import { useCarouselTouch } from "../../hooks/useCarouselTouch";
 import Container from "../Container";
@@ -9,6 +10,9 @@ import ProjectDetail from "./ProjectDetail";
 import ProjectIndex from "./ProjectIndex";
 
 const projects = myProjects.filter((project) => project.showcase);
+
+// three.js only in the browser and in its own chunk, loaded after the page
+const BlobScene = dynamic(() => import("./BlobScene"), { ssr: false });
 
 const ARROW_BUTTON_STYLES =
   "grid size-12 cursor-pointer place-items-center rounded-full border border-line-strong text-off-white transition-colors duration-250 hover:border-melon hover:text-melon focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon";
@@ -19,6 +23,7 @@ function formatNumber(value: number) {
 
 export default function Work() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const cardStackRef = useRef<HTMLDivElement>(null);
 
   // Wraps around: -1 → last, length → first (same modulo as useInfiniteCarousel)
   function selectProject(index: number) {
@@ -36,7 +41,9 @@ export default function Work() {
   const { handleTouchStart, handleTouchEnd } = useCarouselTouch(selectNext, selectPrevious);
 
   return (
-    <section id="work" aria-labelledby="work-title" className="overflow-hidden bg-[radial-gradient(40%_30%_at_25%_45%,var(--color-glow),transparent)] text-off-white">
+    <section id="work" aria-labelledby="work-title" className="relative isolate overflow-hidden bg-[radial-gradient(40%_30%_at_25%_45%,var(--color-glow),transparent)] text-off-white">
+      <BlobScene palette={projects[activeIndex].showcase?.blobPalette} cardStackRef={cardStackRef} />
+
       {/* One column ≤860px (title, index, cards, arrows, panel); above: title on top, cards | index, panel below */}
       <Container className="grid grid-cols-[minmax(0,1fr)] items-center gap-y-7 py-[clamp(72px,8.4vw,120px)] min-[861px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)] min-[861px]:gap-x-[clamp(24px,3vw,48px)] min-[861px]:gap-y-[clamp(36px,5vw,72px)]">
         <div className="min-[861px]:col-span-2">
@@ -54,6 +61,7 @@ export default function Work() {
 
         <ProjectIndex projects={projects} activeIndex={activeIndex} onSelect={selectProject} />
         <CardStack
+          ref={cardStackRef}
           projects={projects}
           activeIndex={activeIndex}
           onSelect={selectProject}
