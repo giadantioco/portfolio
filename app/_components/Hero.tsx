@@ -1,4 +1,5 @@
 import Container from "./Container";
+import Reveal from "./Reveal";
 import SandCanvas from "./SandCanvas";
 import SelectionFrame from "./SelectionFrame";
 
@@ -29,26 +30,31 @@ export default function Hero() {
           </h1>
         </SelectionFrame>
 
+        {/* The name lines are never hidden: they're the LCP, and the frame is already animated */}
         <div className="mt-3.5 flex flex-wrap items-end justify-end gap-x-6 gap-y-3 min-[601px]:mt-2 min-[601px]:justify-start min-[601px]:pl-[clamp(0px,12vw,180px)]">
           {/* Already read inside the h1, so hidden from screen readers */}
           <p aria-hidden="true" className={`${NAME_STYLES} text-melon`}>
             Antioco.
           </p>
-          <code className="rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted min-[601px]:mb-[clamp(6px,1.6vw,26px)]">
-            &lt;h1 className=&quot;hero&quot;&gt;
-          </code>
+          <Reveal className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]">
+            <code className="block rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted">
+              &lt;h1 className=&quot;hero&quot;&gt;
+            </code>
+          </Reveal>
         </div>
 
         <div className="mt-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-line pt-7">
-          <p className="max-w-[560px] font-display text-[clamp(22px,2.2vw,30px)] leading-[1.22] font-medium tracking-[-0.01em] text-balance">
-            Frontend developer with a designer’s eye — from the Figma file to
-            production code.
-          </p>
+          <Reveal index={1} className="max-w-[560px]">
+            <p className="font-display text-[clamp(22px,2.2vw,30px)] leading-[1.22] font-medium tracking-[-0.01em] text-balance">
+              Frontend developer with a designer’s eye — from the Figma file to
+              production code.
+            </p>
+          </Reveal>
           <p className="font-mono text-sm leading-[1.75] text-melon min-[901px]:text-right">
-            {INFO_LINES.map((line) => (
-              <span key={line} className="block">
+            {INFO_LINES.map((line, index) => (
+              <Reveal key={line} as="span" index={index + 2} className="block">
                 {line}
-              </span>
+              </Reveal>
             ))}
           </p>
         </div>

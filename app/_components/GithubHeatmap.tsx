@@ -5,6 +5,7 @@ import {
   SNAPSHOT_START,
   VISIBLE_FROM,
 } from "../data/githubData";
+import Reveal from "./Reveal";
 
 // Server component: all the date math below runs once, at build time.
 
@@ -83,72 +84,83 @@ const monthLabels = getMonthLabels();
 // Column count is only known from the data, so it's an inline style.
 const weekColumns = { gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` };
 
+// Pop-in column by column (prototype --c / --r): each week waits 32ms, each day 14ms more.
+function getCellDelay(index: number) {
+  const column = Math.floor(index / 7);
+  const row = index % 7;
+  return { transitionDelay: `${400 + column * 32 + row * 14}ms` };
+}
+
 export default function GithubHeatmap() {
   return (
-    <aside
-      aria-label="GitHub activity"
-      className="w-[min(100%,540px)] rounded-[22px] border border-off-white/16 bg-off-white/6 px-4 pt-4.5 pb-4 font-mono shadow-[0_24px_60px_color-mix(in_srgb,var(--color-off-black)_40%,transparent)] backdrop-blur-[14px] backdrop-saturate-120 min-[481px]:px-6.5 min-[481px]:pt-6 min-[481px]:pb-5"
-    >
-      <div className="mb-5.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <a
-          href={`https://github.com/${GITHUB_USERNAME}`}
-          className={`flex items-center gap-3 text-base leading-none font-medium hover:text-melon min-[481px]:text-[19px] ${FOCUS_RING}`}
-        >
-          <img
-            src="/icons/icon_github.svg"
-            alt=""
-            aria-hidden="true"
-            width={28}
-            height={28}
-            className="size-7"
-          />
-          {GITHUB_USERNAME}
-        </a>
-        <span className="text-[15px] text-soft">{totalLabel}</span>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="grid h-5 gap-x-0.75 text-xs text-muted min-[481px]:gap-x-1"
-        style={weekColumns}
+    // group: the cells pop in once Reveal marks it data-in-view
+    <Reveal index={3} className="group w-[min(100%,540px)]">
+      <aside
+        aria-label="GitHub activity"
+        className="rounded-[22px] border border-off-white/16 bg-off-white/6 px-4 pt-4.5 pb-4 font-mono shadow-[0_24px_60px_color-mix(in_srgb,var(--color-off-black)_40%,transparent)] backdrop-blur-[14px] backdrop-saturate-120 min-[481px]:px-6.5 min-[481px]:pt-6 min-[481px]:pb-5"
       >
-        {monthLabels.map((label) => (
-          <span
-            key={label.column}
-            className="whitespace-nowrap"
-            style={{ gridColumn: `${label.column} / span ${label.span}` }}
+        <div className="mb-5.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <a
+            href={`https://github.com/${GITHUB_USERNAME}`}
+            className={`flex items-center gap-3 text-base leading-none font-medium hover:text-melon min-[481px]:text-[19px] ${FOCUS_RING}`}
           >
-            {label.text}
-          </span>
-        ))}
-      </div>
+            <img
+              src="/icons/icon_github.svg"
+              alt=""
+              aria-hidden="true"
+              width={28}
+              height={28}
+              className="size-7"
+            />
+            {GITHUB_USERNAME}
+          </a>
+          <span className="text-[15px] text-soft">{totalLabel}</span>
+        </div>
 
-      {/* 7 rows = days of the week; grid-flow-col fills it one week (column) at a time */}
-      <div
-        role="img"
-        aria-label={totalLabel}
-        className="grid grid-flow-col grid-rows-7 gap-0.75 min-[481px]:gap-1"
-        style={weekColumns}
-      >
-        {days.map((day) => (
-          <span
-            key={day.date.getTime()}
-            title={`${formatCount(day.count)} · ${DAY_FORMAT.format(day.date)}`}
-            className={`aspect-square rounded-[3px] ${LEVEL_STYLES[getLevel(day.count)]}`}
-          />
-        ))}
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 text-xs text-muted">
-        <span className="flex items-center gap-1">
-          Less
-          {LEVEL_STYLES.map((style) => (
-            <span key={style} className={`size-[11px] rounded-[3px] ${style}`} />
+        <div
+          aria-hidden="true"
+          className="grid h-5 gap-x-0.75 text-xs text-muted min-[481px]:gap-x-1"
+          style={weekColumns}
+        >
+          {monthLabels.map((label) => (
+            <span
+              key={label.column}
+              className="whitespace-nowrap"
+              style={{ gridColumn: `${label.column} / span ${label.span}` }}
+            >
+              {label.text}
+            </span>
           ))}
-          More
-        </span>
-        <span>Data as of {DATA_AS_OF}</span>
-      </div>
-    </aside>
+        </div>
+
+        {/* 7 rows = days of the week; grid-flow-col fills it one week (column) at a time */}
+        <div
+          role="img"
+          aria-label={totalLabel}
+          className="grid grid-flow-col grid-rows-7 gap-0.75 min-[481px]:gap-1"
+          style={weekColumns}
+        >
+          {days.map((day, index) => (
+            <span
+              key={day.date.getTime()}
+              title={`${formatCount(day.count)} · ${DAY_FORMAT.format(day.date)}`}
+              style={getCellDelay(index)}
+              className={`aspect-square scale-30 rounded-[3px] opacity-0 transition-[opacity,scale] duration-600 ease-[cubic-bezier(0.2,0.9,0.3,1.25)] group-data-[in-view=true]:scale-100 group-data-[in-view=true]:opacity-100 motion-reduce:transition-none ${LEVEL_STYLES[getLevel(day.count)]}`}
+            />
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 text-xs text-muted">
+          <span className="flex items-center gap-1">
+            Less
+            {LEVEL_STYLES.map((style) => (
+              <span key={style} className={`size-[11px] rounded-[3px] ${style}`} />
+            ))}
+            More
+          </span>
+          <span>Data as of {DATA_AS_OF}</span>
+        </div>
+      </aside>
+    </Reveal>
   );
 }

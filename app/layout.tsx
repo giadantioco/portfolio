@@ -1,5 +1,6 @@
 import { AnimatedBg } from "@/components/AnimatedBg";
 import Footer from "@/_components/Footer";
+import MotionProvider from "@/_components/MotionProvider";
 import type { Metadata } from "next";
 import "./styles.css";
 import { Syne, DM_Mono } from "next/font/google";
@@ -44,9 +45,11 @@ export default function RootLayout({
       className={`${syne.variable} ${dmMono.variable}`}
     >
       <body className="scroll-snap-type-y-mandatory antialiased">
-        <AnimatedBg />
-        <div className="relative z-10">{children}</div>
-        <Footer />
+        <MotionProvider>
+          <AnimatedBg />
+          <div className="relative z-10">{children}</div>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

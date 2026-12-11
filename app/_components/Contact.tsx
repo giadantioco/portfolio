@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Container from "./Container";
+import Reveal from "./Reveal";
 
 // Public Formspree endpoint: safe in client code, it holds no secret key.
 const FORM_ENDPOINT = "https://formspree.io/f/mpprpppw";
@@ -55,44 +56,52 @@ export default function Contact() {
       className="text-off-white"
     >
       <Container className="pt-[clamp(72px,9vw,128px)] pb-[clamp(48px,5vw,64px)]">
-        <h2
-          id="contact-title"
-          className="mb-12 font-display text-[clamp(42px,7.4vw,106px)] leading-[0.94] font-bold tracking-[-0.02em]"
-        >
-          Let’s build
-          <br />
-          something<span className="text-melon">.</span>
-        </h2>
+        <Reveal className="mb-12">
+          <h2
+            id="contact-title"
+            className="font-display text-[clamp(42px,7.4vw,106px)] leading-[0.94] font-bold tracking-[-0.02em]"
+          >
+            Let’s build
+            <br />
+            something<span className="text-melon">.</span>
+          </h2>
+        </Reveal>
 
         {/* Form | direct links, one column at ≤820px */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-10 min-[821px]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <form onSubmit={sendMessage} className="flex flex-col gap-5">
-            <label className="flex flex-col gap-2 font-mono text-[13px] text-muted">
-              Message
-              <textarea
-                name="message"
-                rows={3}
-                required
-                className={FIELD_STYLES}
-              />
-            </label>
-            <label className="flex flex-col gap-2 font-mono text-[13px] text-muted">
-              Email
-              <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                required
-                className={FIELD_STYLES}
-              />
-            </label>
-            <button
-              type="submit"
-              disabled={isSending}
-              className={`mt-2 inline-flex min-h-12 cursor-pointer items-center self-start rounded-[10px] border-[1.5px] border-transparent bg-pink px-5.5 font-display text-[15px] font-semibold tracking-[0.02em] text-violet uppercase transition-[border-color,opacity] duration-200 hover:border-melon disabled:cursor-wait disabled:opacity-60 ${FOCUS_STYLES}`}
-            >
-              Send message
-            </button>
+            <Reveal index={1}>
+              <label className="flex flex-col gap-2 font-mono text-[13px] text-muted">
+                Message
+                <textarea
+                  name="message"
+                  rows={3}
+                  required
+                  className={FIELD_STYLES}
+                />
+              </label>
+            </Reveal>
+            <Reveal index={3}>
+              <label className="flex flex-col gap-2 font-mono text-[13px] text-muted">
+                Email
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  required
+                  className={FIELD_STYLES}
+                />
+              </label>
+            </Reveal>
+            <Reveal index={4} className="mt-2 self-start">
+              <button
+                type="submit"
+                disabled={isSending}
+                className={`inline-flex min-h-12 cursor-pointer items-center rounded-[10px] border-[1.5px] border-transparent bg-pink px-5.5 font-display text-[15px] font-semibold tracking-[0.02em] text-violet uppercase transition-[border-color,opacity] duration-200 hover:border-melon disabled:cursor-wait disabled:opacity-60 ${FOCUS_STYLES}`}
+              >
+                Send message
+              </button>
+            </Reveal>
             <p
               role="status"
               className={`m-0 min-h-5 font-mono text-[13px] ${status === "error" ? "text-pink" : "text-melon"}`}
@@ -101,7 +110,7 @@ export default function Contact() {
             </p>
           </form>
 
-          <div className="flex flex-col items-start gap-3.5 font-mono text-[15px] text-soft">
+          <Reveal index={2} className="flex flex-col items-start gap-3.5 font-mono text-[15px] text-soft">
             <span className="text-muted">Or write to me at</span>
             <a
               href={`mailto:${EMAIL}`}
@@ -125,7 +134,7 @@ export default function Contact() {
             >
               GitHub ↗
             </a>
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

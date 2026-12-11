@@ -25,7 +25,7 @@ export default function CardStack({ ref, projects, activeIndex, onSelect, onTouc
       aria-hidden="true"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      className="relative touch-pan-y aspect-560/470 w-full max-w-[460px] justify-self-center perspective-[1400px] min-[861px]:col-start-1 min-[861px]:row-start-2 min-[861px]:max-w-[560px] min-[861px]:justify-self-auto"
+      className="relative touch-pan-y aspect-560/470 w-full perspective-[1400px]"
     >
       {projects.map((project, index) => {
         const role = (index - activeIndex + projects.length) % projects.length;
