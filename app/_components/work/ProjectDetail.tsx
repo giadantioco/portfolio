@@ -1,45 +1,38 @@
 import type { CSSProperties } from "react";
 import { LinkButton } from "../../components/atoms";
-import type { CaseStudy, Project, Showcase } from "../../data/projectsData";
+import type { Dictionary, Lang } from "../../data/i18n";
+import { getProjectText, type CaseStudy, type Project } from "../../data/projectsData";
 
 interface ProjectDetailProps {
   project: Project;
   index: number;
   total: number;
+  lang: Lang;
+  dictionary: Dictionary;
 }
-
-const KIND_LABELS: Record<Showcase["kind"], string> = {
-  team: "Team project",
-  solo: "Solo",
-  refactor: "Refactor",
-};
 
 // Same as About: 48px tap target + melon focus ring, applied from the parent.
 const BUTTON_ROW_STYLES =
   "*:min-h-12 *:focus-visible:outline-2 *:focus-visible:outline-offset-3 *:focus-visible:outline-melon";
 
 // Short version (ticket 11, option B): only these fields in the panel, the rest is on /case-studies/[slug].
-const PREVIEW_FIELDS: { key: keyof CaseStudy; label: string }[] = [
-  { key: "problem", label: "Problem" },
-  { key: "role", label: "My role" },
-];
-
-const PLACEHOLDER_TEXT = "[to write]";
+const PREVIEW_FIELDS: (keyof CaseStudy)[] = ["problem", "role"];
 
 function formatNumber(value: number) {
   return String(value).padStart(2, "0");
 }
 
-function getPreviewSections(caseStudy: CaseStudy) {
-  return PREVIEW_FIELDS.map(({ key, label }) => ({ label, text: caseStudy[key].trim() })).filter(
-    ({ text }) => text && text !== PLACEHOLDER_TEXT,
+function getPreviewSections(caseStudy: CaseStudy, dictionary: Dictionary) {
+  return PREVIEW_FIELDS.map((key) => ({ label: dictionary.caseStudyLabels[key], text: caseStudy[key].trim() })).filter(
+    ({ text }) => text && text !== dictionary.toWrite,
   );
 }
 
-export default function ProjectDetail({ project, index, total }: ProjectDetailProps) {
+export default function ProjectDetail({ project, index, total, lang, dictionary }: ProjectDetailProps) {
+  const { description, caseStudy } = getProjectText(project, lang);
   // Project color from the data, read by the dot below
   const accent = { "--project-accent": project.showcase?.accent } as CSSProperties;
-  const previewSections = project.caseStudy ? getPreviewSections(project.caseStudy) : [];
+  const previewSections = caseStudy ? getPreviewSections(caseStudy, dictionary) : [];
 
   return (
     // Two columns on desktop: info | case study (ticket 11). One column ≤860px.
@@ -52,19 +45,19 @@ export default function ProjectDetail({ project, index, total }: ProjectDetailPr
             style={accent}
             className="size-2.5 shrink-0 rounded-full bg-(--project-accent) shadow-[0_0_12px_var(--project-accent)]"
           />
-          {formatNumber(index + 1)} of {formatNumber(total)}
-          {project.showcase && ` · ${KIND_LABELS[project.showcase.kind]}`}
+          {formatNumber(index + 1)} {dictionary.projectOf} {formatNumber(total)}
+          {project.showcase && ` · ${dictionary.projectKinds[project.showcase.kind]}`}
         </p>
         <h3 className="mt-3.5 font-display text-[clamp(28px,2.7vw,38px)] leading-[1.05] font-bold tracking-[-0.02em]">
           {project.name}
         </h3>
         <p className="mt-3.5 text-[clamp(15px,1.2vw,17px)] leading-[1.65] tracking-[0.02em] text-soft">
-          {project.description}
+          {description}
         </p>
         <p className="mt-3.5 font-mono text-[13px] text-muted">{project.tags.join(" · ")}</p>
         <div className={`mt-4.5 flex flex-col items-start gap-[13px] ${BUTTON_ROW_STYLES}`}>
-          {project.url && <LinkButton href={project.url} label="Live" />}
-          {project.github && <LinkButton href={project.github} label="GitHub" />}
+          {project.url && <LinkButton href={project.url} label={dictionary.live} />}
+          {project.github && <LinkButton href={project.github} label={dictionary.code} />}
         </div>
       </div>
       {previewSections.length > 0 && (
@@ -79,7 +72,7 @@ export default function ProjectDetail({ project, index, total }: ProjectDetailPr
             </p>
           ))}
           <div className={`mt-1 ${BUTTON_ROW_STYLES}`}>
-            <LinkButton href={`/case-studies/${project.slug}`} label="Read the case study" variant="secondary" />
+            <LinkButton href={`/case-studies/${project.slug}`} label={dictionary.readCaseStudy} variant="secondary" />
           </div>
         </div>
       )}

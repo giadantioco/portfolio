@@ -1,3 +1,4 @@
+import type { Lang } from "./i18n";
 import { SKILLS } from "./skillsData";
 
 export interface CaseStudy {
@@ -15,6 +16,12 @@ export interface Showcase {
   accent: string; // small accent on the card
 }
 
+// Italian texts for the home page. /case-studies/[slug] stays English and doesn't read this.
+export interface ProjectTranslation {
+  description: string;
+  caseStudy?: CaseStudy;
+}
+
 export interface Project {
   id: number;
   name: string;
@@ -22,10 +29,20 @@ export interface Project {
   tags: string[];
   image: string;
   caseStudy?: CaseStudy;
+  it?: ProjectTranslation;
   showcase?: Showcase;
   github?: string;
   url?: string;
   slug: string;
+}
+
+// Texts in the active language; anything without an Italian version stays English.
+export function getProjectText(project: Project, lang: Lang) {
+  const translation = lang === "it" ? project.it : undefined;
+  return {
+    description: translation?.description ?? project.description,
+    caseStudy: translation?.caseStudy ?? project.caseStudy,
+  };
 }
 
 export const myProjects: Project[] = [
@@ -46,6 +63,21 @@ export const myProjects: Project[] = [
         "I added client-side validation, matched the request to the API documentation shared by the backend developers and moved the calls to HTTPS. I also kept interactive parts (form, FAQ accordion, team carousel) in small client components, so the rest of the site stays static.",
       learned:
         "How to collaborate with backend developers through API docs and code reviews, and how much small details matter: accessibility work and SEO setup brought the site to 100 on Lighthouse SEO.",
+    },
+    it: {
+      description:
+        "Sito aziendale per un’API B2B di iGaming, realizzato in team con sviluppatori backend. Ho sviluppato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",
+      caseStudy: {
+        problem:
+          "JackPot Play aveva bisogno di un sito di marketing per presentare la sua app, spiegare come funziona e permettere alle aziende di contattare il team.",
+        role: "Ho sviluppato il frontend con Next.js e Tailwind CSS, lavorando con un team backend tramite un flusso di pull request su Bitbucket. Ho realizzato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",
+        challenge:
+          "Il form contatti doveva inviare dati a un’API backend separata, e il browser bloccava le richieste come contenuto misto: una pagina sicura in HTTPS chiamava un endpoint in HTTP semplice.",
+        solution:
+          "Ho aggiunto la validazione lato client, allineato la richiesta alla documentazione API condivisa dagli sviluppatori backend e spostato le chiamate su HTTPS. Ho anche tenuto le parti interattive (form, FAQ ad accordion, carosello del team) in piccoli client component, così il resto del sito resta statico.",
+        learned:
+          "Come collaborare con sviluppatori backend tramite documentazione API e code review, e quanto contano i piccoli dettagli: il lavoro su accessibilità e SEO ha portato il sito a 100 su Lighthouse SEO.",
+      },
     },
     url: "https://jackpotplay.fun/",
     showcase: {
@@ -69,6 +101,10 @@ export const myProjects: Project[] = [
       SKILLS.supabase,
     ],
     image: "/projects/project_storyteller.webp",
+    it: {
+      description:
+        "Un’app AI che scrive brevi storie per bambini, adatte all’età, in italiano e inglese, con login e una libreria personale di storie salvate. Progettata in Figma, sviluppata da zero.",
+    },
     github: "https://github.com/giadantioco/ai-story-teller",
     url: "https://storyteller-by-jade.vercel.app/",
     showcase: {
@@ -86,6 +122,10 @@ export const myProjects: Project[] = [
       "Weather forecast app with location search, rebuilt from vanilla JavaScript to Next.js using Open-Meteo data.",
     tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.sass],
     image: "/projects/project_weatherapp.webp",
+    it: {
+      description:
+        "Ricerca per località e previsioni da Open-Meteo. Scritta prima in JavaScript vanilla, poi rifatta in Next.js e TypeScript: un prima/dopo di come scrivo codice oggi.",
+    },
     github: "https://github.com/giadantioco/weather-app",
     url: "https://weather-by-jade.vercel.app/",
     showcase: {

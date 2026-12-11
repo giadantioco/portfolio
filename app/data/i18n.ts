@@ -1,3 +1,5 @@
+import type { CaseStudy, Showcase } from "./projectsData";
+
 export const LANGS = ["en", "it"] as const;
 export type Lang = (typeof LANGS)[number];
 
@@ -38,6 +40,25 @@ const EN = {
   count: (total: number) => `${total} contributions · last 4 months`,
   tip: (count: number, date: string) =>
     `${count} contribution${count === 1 ? "" : "s"} · ${date}`,
+  // Work
+  workTitle: { start: "Selected", accent: "work" },
+  workCount: (total: string) => `${total} projects`,
+  projects: "Projects",
+  projectOf: "of",
+  previousProject: "Previous project",
+  nextProject: "Next project",
+  projectKinds: { team: "Team project", solo: "Solo", refactor: "Refactor" } satisfies Record<Showcase["kind"], string>,
+  live: "Live",
+  code: "GitHub",
+  caseStudyLabels: {
+    problem: "Problem",
+    role: "My role",
+    challenge: "Challenge",
+    solution: "Solution",
+    learned: "What I learned",
+  } satisfies Record<keyof CaseStudy, string>,
+  readCaseStudy: "Read the case study",
+  toWrite: "[to write]",
   // Contact + footer
   contactTitle: { line1: "Let’s build", line2: "something" },
   msg: "Message",
@@ -83,6 +104,25 @@ const IT: Dictionary = {
   asof: (date) => `Dati al ${date}`,
   count: (total) => `${total} contributi · ultimi 4 mesi`,
   tip: (count, date) => `${count} contribut${count === 1 ? "o" : "i"} · ${date}`,
+  workTitle: { start: "Progetti", accent: "scelti" },
+  workCount: (total) => `${total} progetti`,
+  projects: "Progetti",
+  projectOf: "di",
+  previousProject: "Progetto precedente",
+  nextProject: "Progetto successivo",
+  projectKinds: { team: "Progetto in team", solo: "In autonomia", refactor: "Refactor" },
+  live: "Live",
+  code: "GitHub",
+  caseStudyLabels: {
+    problem: "Problema",
+    role: "Il mio ruolo",
+    challenge: "Sfida",
+    solution: "Soluzione",
+    learned: "Cosa ho imparato",
+  },
+  // The case-study page stays English: the label says so.
+  readCaseStudy: "Leggi il case study (EN)",
+  toWrite: "[da scrivere]",
   contactTitle: { line1: "Costruiamo", line2: "qualcosa" },
   msg: "Messaggio",
   email: "Email",

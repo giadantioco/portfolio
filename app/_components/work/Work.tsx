@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
+import { DICTIONARY, type Lang } from "../../data/i18n";
 import { myProjects } from "../../data/projectsData";
 import { useCarouselTouch } from "../../hooks/useCarouselTouch";
 import Container from "../Container";
@@ -22,7 +23,13 @@ function formatNumber(value: number) {
   return String(value).padStart(2, "0");
 }
 
-export default function Work() {
+interface WorkProps {
+  lang: Lang;
+}
+
+// Gets lang, not the dictionary: its functions (workCount) can't be passed to a client component.
+export default function Work({ lang }: WorkProps) {
+  const dictionary = DICTIONARY[lang];
   const [activeIndex, setActiveIndex] = useState(0);
   const cardStackRef = useRef<HTMLDivElement>(null);
 
@@ -54,17 +61,17 @@ export default function Work() {
               id="work-title"
               className="font-display text-[clamp(42px,6.4vw,88px)] leading-[0.95] font-bold tracking-[-0.02em] text-shadow-[0_0_18px_var(--color-violet),0_0_40px_var(--color-violet)]"
             >
-              Selected <span className="text-melon">work</span>
+              {dictionary.workTitle.start} <span className="text-melon">{dictionary.workTitle.accent}</span>
             </h2>
           </Reveal>
           <Reveal index={1}>
             <p className="mt-4 font-mono text-[13px] text-muted">
-              {formatNumber(projects.length)} projects
+              {dictionary.workCount(formatNumber(projects.length))}
             </p>
           </Reveal>
         </div>
 
-        <ProjectIndex projects={projects} activeIndex={activeIndex} onSelect={selectProject} />
+        <ProjectIndex projects={projects} activeIndex={activeIndex} onSelect={selectProject} label={dictionary.projects} />
         {/* Grid placement lives on the Reveal wrapper, since it's the grid item now */}
         <Reveal
           index={2}
@@ -82,7 +89,7 @@ export default function Work() {
 
         {/* Mobile only */}
         <div className="flex items-center justify-center gap-5 min-[861px]:hidden">
-          <button type="button" aria-label="Previous project" aria-controls="work-detail" onClick={selectPrevious} className={ARROW_BUTTON_STYLES}>
+          <button type="button" aria-label={dictionary.previousProject} aria-controls="work-detail" onClick={selectPrevious} className={ARROW_BUTTON_STYLES}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 9H3m5-5L3 9l5 5" />
             </svg>
@@ -90,7 +97,7 @@ export default function Work() {
           <span className="min-w-16 text-center font-mono text-[13px] text-muted">
             {formatNumber(activeIndex + 1)} / {formatNumber(projects.length)}
           </span>
-          <button type="button" aria-label="Next project" aria-controls="work-detail" onClick={selectNext} className={ARROW_BUTTON_STYLES}>
+          <button type="button" aria-label={dictionary.nextProject} aria-controls="work-detail" onClick={selectNext} className={ARROW_BUTTON_STYLES}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 9h12m-5-5 5 5-5 5" />
             </svg>
@@ -98,7 +105,13 @@ export default function Work() {
         </div>
 
         <Reveal index={6} className="min-[861px]:col-span-2">
-          <ProjectDetail project={projects[activeIndex]} index={activeIndex} total={projects.length} />
+          <ProjectDetail
+            project={projects[activeIndex]}
+            index={activeIndex}
+            total={projects.length}
+            lang={lang}
+            dictionary={dictionary}
+          />
         </Reveal>
       </Container>
     </section>

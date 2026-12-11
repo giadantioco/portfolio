@@ -5,14 +5,15 @@ interface ProjectIndexProps {
   projects: Project[];
   activeIndex: number;
   onSelect: (index: number) => void;
+  label: string; // accessible name of the list
 }
 
 // Big titles list. Font size follows the list's own width (container query, cqi units).
 // Hover, focus and click all select, like the prototype.
-export default function ProjectIndex({ projects, activeIndex, onSelect }: ProjectIndexProps) {
+export default function ProjectIndex({ projects, activeIndex, onSelect, label }: ProjectIndexProps) {
   return (
     <ol
-      aria-label="Projects"
+      aria-label={label}
       className="@container w-full text-left min-[861px]:col-start-2 min-[861px]:row-start-2 min-[861px]:text-right"
     >
       {projects.map((project, index) => (

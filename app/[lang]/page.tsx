@@ -19,7 +19,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         <Hero dictionary={dictionary} />
         <About dictionary={dictionary} />
         <Stack lang={lang} dictionary={dictionary} />
-        <Work />
+        <Work lang={lang} />
         <Contact lang={lang} />
       </main>
     </>
