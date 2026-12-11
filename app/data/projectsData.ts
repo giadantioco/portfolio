@@ -16,33 +16,37 @@ export interface Showcase {
   accent: string; // small accent on the card
 }
 
-// Italian texts for the home page. /case-studies/[slug] stays English and doesn't read this.
-export interface ProjectTranslation {
-  description: string;
-  caseStudy?: CaseStudy;
-}
-
-export interface Project {
+interface ProjectBase {
   id: number;
   name: string;
-  description: string;
   tags: string[];
   image: string;
-  caseStudy?: CaseStudy;
-  it?: ProjectTranslation;
   showcase?: Showcase;
   github?: string;
   url?: string;
   slug: string;
 }
 
-// Texts in the active language; anything without an Italian version stays English.
-export function getProjectText(project: Project, lang: Lang) {
-  const translation = lang === "it" ? project.it : undefined;
-  return {
-    description: translation?.description ?? project.description,
-    caseStudy: translation?.caseStudy ?? project.caseStudy,
-  };
+// English texts + required Italian ones (`it`). A case study exists in both languages or in neither.
+// /case-studies/[slug] stays English and only reads the top-level caseStudy.
+type ProjectTexts =
+  | {
+      description: string;
+      caseStudy?: never;
+      it: { description: string; caseStudy?: never };
+    }
+  | {
+      description: string;
+      caseStudy: CaseStudy;
+      it: { description: string; caseStudy: CaseStudy };
+    };
+
+export type Project = ProjectBase & ProjectTexts;
+
+// Texts in the active language: "it" reads only the `it` block, no English fallback.
+export function getProjectText(project: Project, lang: Lang): { description: string; caseStudy?: CaseStudy } {
+  if (lang === "it") return project.it;
+  return { description: project.description, caseStudy: project.caseStudy };
 }
 
 export const myProjects: Project[] = [
@@ -136,6 +140,7 @@ export const myProjects: Project[] = [
     },
     slug: "weather-app",
   },
+  // If you re-enable these, add their `it` block.
   // {
   //   id: 4,
   //   name: "CRM",
