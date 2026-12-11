@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { LinkButton } from "../../components/atoms";
-import type { Project, Showcase } from "../../data/projectsData";
+import type { CaseStudy, Project, Showcase } from "../../data/projectsData";
 
 interface ProjectDetailProps {
   project: Project;
@@ -18,13 +18,28 @@ const KIND_LABELS: Record<Showcase["kind"], string> = {
 const BUTTON_ROW_STYLES =
   "*:min-h-12 *:focus-visible:outline-2 *:focus-visible:outline-offset-3 *:focus-visible:outline-melon";
 
+// Short version (ticket 11, option B): only these fields in the panel, the rest is on /case-studies/[slug].
+const PREVIEW_FIELDS: { key: keyof CaseStudy; label: string }[] = [
+  { key: "problem", label: "Problem" },
+  { key: "role", label: "My role" },
+];
+
+const PLACEHOLDER_TEXT = "[to write]";
+
 function formatNumber(value: number) {
   return String(value).padStart(2, "0");
+}
+
+function getPreviewSections(caseStudy: CaseStudy) {
+  return PREVIEW_FIELDS.map(({ key, label }) => ({ label, text: caseStudy[key].trim() })).filter(
+    ({ text }) => text && text !== PLACEHOLDER_TEXT,
+  );
 }
 
 export default function ProjectDetail({ project, index, total }: ProjectDetailProps) {
   // Project color from the data, read by the dot below
   const accent = { "--project-accent": project.showcase?.accent } as CSSProperties;
+  const previewSections = project.caseStudy ? getPreviewSections(project.caseStudy) : [];
 
   return (
     // Two columns on desktop: info | case study (ticket 11). One column ≤860px.
@@ -52,6 +67,22 @@ export default function ProjectDetail({ project, index, total }: ProjectDetailPr
           {project.github && <LinkButton href={project.github} label="GitHub" />}
         </div>
       </div>
+      {previewSections.length > 0 && (
+        // Own key (siblings can't share project.slug) so this column fades in too.
+        <div
+          key={`${project.slug}-case-study`}
+          className="flex animate-pwin flex-col gap-3.5 border-t border-line-strong pt-6 font-mono text-[clamp(14px,1.1vw,16px)] leading-[1.4] text-off-white motion-reduce:animate-none min-[861px]:border-t-0 min-[861px]:pt-0"
+        >
+          {previewSections.map(({ label, text }) => (
+            <p key={label}>
+              <b className="font-medium text-melon uppercase">{label}</b> {text}
+            </p>
+          ))}
+          <div className={`mt-1 ${BUTTON_ROW_STYLES}`}>
+            <LinkButton href={`/case-studies/${project.slug}`} label="Read the case study" variant="secondary" />
+          </div>
+        </div>
+      )}
     </article>
   );
 }
