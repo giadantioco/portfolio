@@ -1,5 +1,5 @@
 import { AnimatedBg } from "@/components/AnimatedBg";
-import Footer from "@/components/Footer"
+import Footer from "@/_components/Footer";
 import type { Metadata } from "next";
 import "./styles.css";
 import { Syne, DM_Mono } from "next/font/google";
