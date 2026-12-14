@@ -1,4 +1,4 @@
-import { LinkButton } from "../components/atoms";
+import { LinkButton } from "./atoms";
 import type { Dictionary } from "../data/i18n";
 import Reveal from "./Reveal";
 

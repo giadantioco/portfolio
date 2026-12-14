@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { LinkButton } from "../../components/atoms";
+import { LinkButton } from "../atoms";
 import type { Dictionary, Lang } from "../../data/i18n";
 import { getProjectText, type CaseStudy, type Project } from "../../data/projectsData";
 

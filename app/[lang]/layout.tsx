@@ -1,4 +1,3 @@
-import { AnimatedBg } from "@/components/AnimatedBg";
 import Footer from "@/_components/Footer";
 import MotionProvider from "@/_components/MotionProvider";
 import { FONT_VARIABLES, SITE_METADATA } from "@/fonts";
@@ -25,9 +24,8 @@ export default async function LangLayout({
 
   return (
     <html lang={lang} translate="no" className={FONT_VARIABLES}>
-      <body className="scroll-snap-type-y-mandatory antialiased">
+      <body className="antialiased">
         <MotionProvider>
-          <AnimatedBg />
           <div className="relative z-10">{children}</div>
           <Footer dictionary={DICTIONARY[lang]} />
         </MotionProvider>

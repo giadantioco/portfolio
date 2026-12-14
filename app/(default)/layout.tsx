@@ -1,4 +1,3 @@
-import { AnimatedBg } from "@/components/AnimatedBg";
 import Footer from "@/_components/Footer";
 import MotionProvider from "@/_components/MotionProvider";
 import { DICTIONARY } from "@/data/i18n";
@@ -11,9 +10,8 @@ export const metadata = SITE_METADATA;
 export default function DefaultLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" translate="no" className={FONT_VARIABLES}>
-      <body className="scroll-snap-type-y-mandatory antialiased">
+      <body className="antialiased">
         <MotionProvider>
-          <AnimatedBg />
           <div className="relative z-10">{children}</div>
           <Footer dictionary={DICTIONARY.en} />
         </MotionProvider>
