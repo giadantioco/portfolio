@@ -42,15 +42,22 @@ export default function About({ dictionary }: AboutProps) {
             </Reveal>
             <Reveal index={3}>
               <p className="font-display text-[clamp(26px,3.1vw,44px)] leading-[1.16] font-medium tracking-[-0.025em] text-pretty">
-                {dictionary.statement}
+                {dictionary.statement.start}
+                <span className="block text-melon">
+                  {dictionary.statement.accent}
+                </span>
+                {dictionary.statement.end}
               </p>
             </Reveal>
             <Reveal index={4}>
-              <p className="max-w-[620px] text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
+              <p className="font-display max-w-[620px] text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
                 {dictionary.abody}
               </p>
             </Reveal>
-            <Reveal index={5} className={`mt-1.5 flex flex-wrap gap-3 ${BUTTON_ROW_STYLES}`}>
+            <Reveal
+              index={5}
+              className={`mt-1.5 flex flex-wrap gap-3 ${BUTTON_ROW_STYLES}`}
+            >
               <LinkButton href={CV_URL} label={dictionary.cv} />
               <LinkButton
                 href="https://www.linkedin.com/in/giada-antioco/"

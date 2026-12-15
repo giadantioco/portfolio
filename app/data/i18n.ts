@@ -24,10 +24,14 @@ const EN = {
   loc: "Based near Milan — hybrid or remote",
   langs: "Native Italian · Fluent English",
   // About
-  statement:
-    "I came to code from design. I build responsive, accessible interfaces in React and Next.js — and I still notice when the spacing is off by two pixels.",
+  statement: {
+    start: "I came to code from design. ",
+    accent: "I build responsive, accessible interfaces in React and Next.js ",
+    end: "— and I still notice when the spacing is off by two pixels.",
+  },
+
   abody:
-    "I like working between designers and backend developers: reading a Figma file, asking the right questions, and shipping components that stay true to the design on every screen size.",
+    "I like working between designers and developers: reading a Figma file, asking the right questions, and shipping components that stay true to the design on every screen size.",
   cv: "Download CV",
   // Stack + heatmap. Headings are split so the accent <span> stays in the component.
   stackTitle: { start: "Stack", accent: "&", end: "activity" },
@@ -95,10 +99,15 @@ const IT: Dictionary = {
     "Frontend developer con l’occhio da designer — dal file Figma al codice in produzione.",
   loc: "Vicino a Milano — ibrido o da remoto",
   langs: "Italiano madrelingua · Inglese fluente",
-  statement:
-    "Sono arrivata al codice dal design. Costruisco interfacce responsive e accessibili in React e Next.js — e mi accorgo ancora quando una spaziatura è sbagliata di due pixel.",
+  statement: {
+    start: "Sono arrivata al codice dal design.",
+    accent:
+      "Costruisco interfacce responsive e accessibili in React e Next.js ",
+    end: " — e mi accorgo ancora quando una spaziatura è sbagliata di due pixel.",
+  },
+
   abody:
-    "Mi piace lavorare tra designer e sviluppatori backend: leggere un file Figma, fare le domande giuste e consegnare componenti fedeli al design su ogni schermo.",
+    "Mi piace lavorare tra designer e sviluppatori: leggere un file Figma, fare le domande giuste e consegnare componenti fedeli al design su ogni schermo.",
   cv: "Scarica il CV",
   stackTitle: { start: "Stack", accent: "e", end: "attività" },
   build: "Sviluppo",
