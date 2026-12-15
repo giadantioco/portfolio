@@ -41,7 +41,10 @@ export default function Hero({ dictionary }: HeroProps) {
           <p aria-hidden="true" className={`${NAME_STYLES} text-melon`}>
             Antioco
           </p>
-          <Reveal className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]">
+          <Reveal
+            delay={0.5}
+            className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]"
+          >
             <code className="block rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted">
               &lt;h1 className=&quot;hero&quot;&gt;
             </code>
