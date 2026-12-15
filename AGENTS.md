@@ -22,7 +22,7 @@ We are rebuilding the site from an HTML prototype (skin "original").
 - Sections go in `app/_components/` (private folder, not a route).
 - Reuse existing atoms (`LinkButton`) and hooks before writing new ones.
 - `app/page.tsx` mounts the new sections one by one, replacing the old ones.
-- Server components by default. `"use client"` only for state, events, canvas, three.js.
+- Server components by default. `"use client"` only for state, events, canvas.
 - Translate prototype CSS into Tailwind classes and theme tokens, don't copy raw CSS.
 
 ## Stack
@@ -30,13 +30,12 @@ We are rebuilding the site from an HTML prototype (skin "original").
 - Next.js 16 (App Router) · React 19 · TypeScript 5
 - Tailwind CSS 4: theme tokens live in `app/styles.css` (`@theme`), there is no tailwind.config
 - Animations: `motion` (import from "motion/react"), CSS @keyframes for simple loops.
-- 3D: three.js is planned for one component (BlobScene) only. Ask before installing it.
 - Fonts: Syne (`font-display`), DM Mono (`font-mono`) via next/font
 
 ## Structure
 
 - `app/_components/` → page sections (Header, Hero, About, Stack, Contact, Footer…)
-- `app/_components/work/` → Work section (CardStack, ProjectIndex, ProjectDetail, BlobScene)
+- `app/_components/work/` → Work section (CardStack, ProjectIndex, ProjectDetail)
 - `app/_components/atoms/` → small reusable pieces (LinkButton), exported from `atoms/index.ts`
 - `app/data/` → projects, skills, GitHub data and IT/EN texts (`i18n.ts`)
 - `app/hooks/` → custom hooks

@@ -1,8 +1,7 @@
-import type { CSSProperties, Ref, TouchEvent } from "react";
+import type { CSSProperties, TouchEvent } from "react";
 import type { Project } from "../../data/projectsData";
 
 interface CardStackProps {
-  ref?: Ref<HTMLDivElement>; // BlobScene reads its position
   projects: Project[];
   activeIndex: number;
   onSelect: (index: number) => void;
@@ -18,10 +17,9 @@ const ROLE_STYLES = [
 ];
 
 // Decorative: the index buttons are the accessible control. Clicking a side card or swiping is a mouse/touch shortcut.
-export default function CardStack({ ref, projects, activeIndex, onSelect, onTouchStart, onTouchEnd }: CardStackProps) {
+export default function CardStack({ projects, activeIndex, onSelect, onTouchStart, onTouchEnd }: CardStackProps) {
   return (
     <div
-      ref={ref}
       aria-hidden="true"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}

@@ -1,7 +1,11 @@
 import type { CSSProperties } from "react";
 import { LinkButton } from "../atoms";
 import type { Dictionary, Lang } from "../../data/i18n";
-import { getProjectText, type CaseStudy, type Project } from "../../data/projectsData";
+import {
+  getProjectText,
+  type CaseStudy,
+  type Project,
+} from "../../data/projectsData";
 
 interface ProjectDetailProps {
   project: Project;
@@ -23,30 +27,44 @@ function formatNumber(value: number) {
 }
 
 function getPreviewSections(caseStudy: CaseStudy, dictionary: Dictionary) {
-  return PREVIEW_FIELDS.map((key) => ({ label: dictionary.caseStudyLabels[key], text: caseStudy[key].trim() })).filter(
-    ({ text }) => text && text !== dictionary.toWrite,
-  );
+  return PREVIEW_FIELDS.map((key) => ({
+    label: dictionary.caseStudyLabels[key],
+    text: caseStudy[key].trim(),
+  })).filter(({ text }) => text && text !== dictionary.toWrite);
 }
 
-export default function ProjectDetail({ project, index, total, lang, dictionary }: ProjectDetailProps) {
+export default function ProjectDetail({
+  project,
+  index,
+  total,
+  lang,
+  dictionary,
+}: ProjectDetailProps) {
   const { description, caseStudy } = getProjectText(project, lang);
   // Project color from the data, read by the dot below
-  const accent = { "--project-accent": project.showcase?.accent } as CSSProperties;
-  const previewSections = caseStudy ? getPreviewSections(caseStudy, dictionary) : [];
+  const accent = {
+    "--project-accent": project.showcase?.accent,
+  } as CSSProperties;
+  const previewSections = caseStudy
+    ? getPreviewSections(caseStudy, dictionary)
+    : [];
 
   return (
     // Two columns on desktop: info | case study (ticket 11). One column ≤860px.
     // aria-live announces the new project; the keyed div remounts so the fade-in replays.
-    <article id="work-detail" aria-live="polite" className="grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(32px,5vw,60px)] gap-y-8 rounded-3xl border border-line-strong bg-[color-mix(in_srgb,var(--color-off-black)_50%,var(--color-violet))] p-[clamp(24px,3.6vw,51px)] min-[861px]:grid-cols-2">
-      <div key={project.slug} className="animate-pwin motion-reduce:animate-none">
+    <article
+      id="work-detail"
+      aria-live="polite"
+      className="grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(32px,5vw,60px)] gap-y-8 rounded-3xl border border-line-strong bg-[color-mix(in_srgb,var(--color-off-black)_50%,var(--color-violet))] p-[clamp(24px,3.6vw,51px)] min-[861px]:grid-cols-2"
+    >
+      <div
+        key={project.slug}
+        className="animate-pwin motion-reduce:animate-none"
+      >
         <p className="flex items-center gap-2.5 font-mono text-[13px] text-muted">
-          <span
-            aria-hidden="true"
-            style={accent}
-            className="size-2.5 shrink-0 rounded-full bg-(--project-accent) shadow-[0_0_12px_var(--project-accent)]"
-          />
           {formatNumber(index + 1)} {dictionary.projectOf} {formatNumber(total)}
-          {project.showcase && ` · ${dictionary.projectKinds[project.showcase.kind]}`}
+          {project.showcase &&
+            ` · ${dictionary.projectKinds[project.showcase.kind]}`}
         </p>
         <h3 className="mt-3.5 font-display text-[clamp(28px,2.7vw,38px)] leading-[1.05] font-bold tracking-[-0.02em]">
           {project.name}
@@ -54,10 +72,18 @@ export default function ProjectDetail({ project, index, total, lang, dictionary 
         <p className="mt-3.5 text-[clamp(15px,1.2vw,17px)] leading-[1.65] tracking-[0.02em] text-soft">
           {description}
         </p>
-        <p className="mt-3.5 font-mono text-[13px] text-muted">{project.tags.join(" · ")}</p>
-        <div className={`mt-4.5 flex flex-col items-start gap-[13px] ${BUTTON_ROW_STYLES}`}>
-          {project.url && <LinkButton href={project.url} label={dictionary.live} />}
-          {project.github && <LinkButton href={project.github} label={dictionary.code} />}
+        <p className="mt-3.5 font-mono text-[13px] text-muted">
+          {project.tags.join(" · ")}
+        </p>
+        <div
+          className={`mt-4.5 flex flex-col items-start gap-[13px] ${BUTTON_ROW_STYLES}`}
+        >
+          {project.url && (
+            <LinkButton href={project.url} label={dictionary.live} />
+          )}
+          {project.github && (
+            <LinkButton href={project.github} label={dictionary.code} />
+          )}
         </div>
       </div>
       {previewSections.length > 0 && (
@@ -72,7 +98,11 @@ export default function ProjectDetail({ project, index, total, lang, dictionary 
             </p>
           ))}
           <div className={`mt-1 ${BUTTON_ROW_STYLES}`}>
-            <LinkButton href={`/case-studies/${project.slug}`} label={dictionary.readCaseStudy} variant="secondary" />
+            <LinkButton
+              href={`/case-studies/${project.slug}`}
+              label={dictionary.readCaseStudy}
+              variant="secondary"
+            />
           </div>
         </div>
       )}
