@@ -52,7 +52,6 @@ export default function Stack({ lang, dictionary }: StackProps) {
               id="stack-title"
               className="font-display text-[clamp(42px,6.4vw,88px)] leading-[0.95] font-bold tracking-[-0.02em]"
             >
-              {dictionary.stackTitle.start}{" "}
               <span className="text-melon">{dictionary.stackTitle.accent}</span>{" "}
               {dictionary.stackTitle.end}
             </h2>

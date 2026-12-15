@@ -42,9 +42,9 @@ export default function About({ dictionary }: AboutProps) {
             </Reveal>
             <Reveal index={3}>
               <p className="font-display text-[clamp(26px,3.1vw,44px)] leading-[1.16] font-medium tracking-[-0.025em] text-pretty">
-                {dictionary.statement.start}
+                {dictionary.statement.accent}
                 <span className="block text-melon">
-                  {dictionary.statement.accent}
+                  {dictionary.statement.end}
                 </span>
                 {dictionary.statement.end}
               </p>
