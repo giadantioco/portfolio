@@ -43,7 +43,10 @@ type ProjectTexts =
 export type Project = ProjectBase & ProjectTexts;
 
 // Texts in the active language: "it" reads only the `it` block, no English fallback.
-export function getProjectText(project: Project, lang: Lang): { description: string; caseStudy?: CaseStudy } {
+export function getProjectText(
+  project: Project,
+  lang: Lang,
+): { description: string; caseStudy?: CaseStudy } {
   if (lang === "it") return project.it;
   return { description: project.description, caseStudy: project.caseStudy };
 }
@@ -136,34 +139,4 @@ export const myProjects: Project[] = [
     },
     slug: "weather-app",
   },
-  // If you re-enable these, add their `it` block.
-  // {
-  //   id: 4,
-  //   name: "CRM",
-  //   description:
-  //     "Product management dashboard with login and full CRUD: browse, create, edit and delete products via the Platzi Fake Store API.",
-  //   tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
-  //   image: "/projects/project_crm.png",
-  //   github: "https://github.com/giadantioco/cybernext",
-  //   slug: "crm",
-  // },
-  // {
-  //   id: 5,
-  //   name: "Pricing App",
-  //   description: "Lorem ipsum ...",
-  //   tags: [SKILLS.figma, SKILLS.html, SKILLS.css, SKILLS.javascript],
-  //   image: "/projects/project_pricingapp.webp",
-  //   github: "#",
-  //   url: "",
-  //   slug: "pricing-app",
-  // },
-  // {
-  //   id: 6,
-  //   name: "Pricing App",
-  //   tags: ["HTML", "CSS", "JS"],
-  //   image: "/projects/project_weatherapp.webp",
-  //   github: "#",
-  //   url: "",
-  //   slug:
-  // },
 ];

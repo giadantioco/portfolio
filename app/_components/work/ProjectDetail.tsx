@@ -69,7 +69,7 @@ export default function ProjectDetail({
         <h3 className="mt-3.5 font-display text-[clamp(28px,2.7vw,38px)] leading-[1.05] font-bold tracking-[-0.02em]">
           {project.name}
         </h3>
-        <p className="mt-3.5 text-[clamp(15px,1.2vw,17px)] leading-[1.65] tracking-[0.02em] text-soft">
+        <p className="mt-3.5 font-display text-[clamp(15px,1.2vw,17px)] leading-[1.65] tracking-[0.02em] text-soft">
           {description}
         </p>
         <p className="mt-3.5 font-mono text-[13px] text-muted">
