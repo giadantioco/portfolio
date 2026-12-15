@@ -19,9 +19,10 @@ const EN = {
   language: "Language",
   // Hero
   intro: "Intro",
-  tagline: "Frontend developer with a designer’s eye — from the Figma file to production code.",
+  tagline:
+    "Frontend developer with a designer’s eye — from the Figma file to production code.",
   loc: "Based near Milan — hybrid or remote",
-  langs: "Italian native · English [LEVEL]",
+  langs: "Native Italian · Fluent English",
   // About
   statement:
     "I came to code from design. I build responsive, accessible interfaces in React and Next.js — and I still notice when the spacing is off by two pixels.",
@@ -47,7 +48,11 @@ const EN = {
   projectOf: "of",
   previousProject: "Previous project",
   nextProject: "Next project",
-  projectKinds: { team: "Team project", solo: "Solo", refactor: "Refactor" } satisfies Record<Showcase["kind"], string>,
+  projectKinds: {
+    team: "Team project",
+    solo: "Solo",
+    refactor: "Refactor",
+  } satisfies Record<Showcase["kind"], string>,
   live: "Live",
   code: "GitHub",
   caseStudyLabels: {
@@ -86,9 +91,10 @@ const IT: Dictionary = {
   navMain: "Principale",
   language: "Lingua",
   intro: "Introduzione",
-  tagline: "Frontend developer con l’occhio da designer — dal file Figma al codice in produzione.",
+  tagline:
+    "Frontend developer con l’occhio da designer — dal file Figma al codice in produzione.",
   loc: "Vicino a Milano — ibrido o da remoto",
-  langs: "Italiano madrelingua · Inglese [LIVELLO]",
+  langs: "Italiano madrelingua · Inglese fluente",
   statement:
     "Sono arrivata al codice dal design. Costruisco interfacce responsive e accessibili in React e Next.js — e mi accorgo ancora quando una spaziatura è sbagliata di due pixel.",
   abody:
@@ -103,14 +109,19 @@ const IT: Dictionary = {
   more: "Più",
   asof: (date) => `Dati al ${date}`,
   count: (total) => `${total} contributi · ultimi 4 mesi`,
-  tip: (count, date) => `${count} contribut${count === 1 ? "o" : "i"} · ${date}`,
+  tip: (count, date) =>
+    `${count} contribut${count === 1 ? "o" : "i"} · ${date}`,
   workTitle: { start: "Progetti", accent: "scelti" },
   workCount: (total) => `${total} progetti`,
   projects: "Progetti",
   projectOf: "di",
   previousProject: "Progetto precedente",
   nextProject: "Progetto successivo",
-  projectKinds: { team: "Progetto in team", solo: "In autonomia", refactor: "Refactor" },
+  projectKinds: {
+    team: "Progetto in team",
+    solo: "In autonomia",
+    refactor: "Refactor",
+  },
   live: "Live",
   code: "GitHub",
   caseStudyLabels: {

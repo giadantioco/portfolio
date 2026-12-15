@@ -12,7 +12,6 @@ export interface CaseStudy {
 export interface Showcase {
   kind: "team" | "solo" | "refactor";
   cardColors: [string, string]; // card gradient
-  blobPalette: [string, string, string]; // three.js blob colors (ticket 12)
   accent: string; // small accent on the card
 }
 
@@ -87,7 +86,6 @@ export const myProjects: Project[] = [
     showcase: {
       kind: "team",
       cardColors: ["#5B49C9", "#2E2180"],
-      blobPalette: ["#FFE7C4", "#FFB674", "#8A2E5C"],
       accent: "#FF6B4A",
     },
     slug: "jpp",
@@ -114,7 +112,6 @@ export const myProjects: Project[] = [
     showcase: {
       kind: "solo",
       cardColors: ["#9A3F8E", "#3E1A66"],
-      blobPalette: ["#F3E6FF", "#FF7495", "#5A2EA6"],
       accent: "#FF7495",
     },
     slug: "ai-storyteller",
@@ -135,7 +132,6 @@ export const myProjects: Project[] = [
     showcase: {
       kind: "refactor",
       cardColors: ["#3F6BD0", "#1E2A72"],
-      blobPalette: ["#DDF3FF", "#7FB8FF", "#3B2A8C"],
       accent: "#7FB8FF",
     },
     slug: "weather-app",

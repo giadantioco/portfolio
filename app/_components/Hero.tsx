@@ -13,7 +13,11 @@ interface HeroProps {
 }
 
 export default function Hero({ dictionary }: HeroProps) {
-  const infoLines = ["React · Next.js · TypeScript", dictionary.loc, dictionary.langs];
+  const infoLines = [
+    "React · Next.js · TypeScript",
+    dictionary.loc,
+    dictionary.langs,
+  ];
 
   return (
     // relative isolate: the sand sits behind the content (-z-10) but not behind the page
@@ -35,7 +39,7 @@ export default function Hero({ dictionary }: HeroProps) {
         <div className="mt-3.5 flex flex-wrap items-end justify-end gap-x-6 gap-y-3 min-[601px]:mt-2 min-[601px]:justify-start min-[601px]:pl-[clamp(0px,12vw,180px)]">
           {/* Already read inside the h1, so hidden from screen readers */}
           <p aria-hidden="true" className={`${NAME_STYLES} text-melon`}>
-            Antioco.
+            Antioco
           </p>
           <Reveal className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]">
             <code className="block rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted">
