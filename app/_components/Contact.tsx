@@ -45,7 +45,8 @@ export default function Contact({ lang }: ContactProps) {
         body: new FormData(form),
         headers: { Accept: "application/json" },
       });
-      if (!response.ok) throw new Error(`Formspree responded ${response.status}`);
+      if (!response.ok)
+        throw new Error(`Formspree responded ${response.status}`);
       form.reset();
       setStatus("sent");
     } catch {
@@ -67,10 +68,10 @@ export default function Contact({ lang }: ContactProps) {
             id="contact-title"
             className="font-display text-[clamp(42px,7.4vw,106px)] leading-[0.94] font-bold tracking-[-0.02em]"
           >
-            {dictionary.contactTitle.line1}
+            {dictionary.contactTitle.start}
+            <span className="text-melon">{dictionary.contactTitle.accent}</span>
             <br />
-            {dictionary.contactTitle.line2}
-            <span className="text-melon">.</span>
+            {dictionary.contactTitle.end}
           </h2>
         </Reveal>
 
@@ -117,7 +118,10 @@ export default function Contact({ lang }: ContactProps) {
             </p>
           </form>
 
-          <Reveal index={2} className="flex flex-col items-start gap-3.5 font-mono text-[15px] text-soft">
+          <Reveal
+            index={2}
+            className="flex flex-col items-start gap-3.5 font-mono text-[15px] text-soft"
+          >
             <span className="text-muted">{dictionary.orwrite}</span>
             <a
               href={`mailto:${EMAIL}`}

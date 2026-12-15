@@ -69,7 +69,7 @@ const EN = {
   readCaseStudy: "Read the case study",
   toWrite: "[to write]",
   // Contact + footer
-  contactTitle: { line1: "Let’s build", line2: "something" },
+  contactTitle: { start: "Let’s", accent: " build", end: " something" },
   msg: "Message",
   email: "Email",
   send: "Send message",
@@ -100,12 +100,11 @@ const IT: Dictionary = {
   loc: "Vicino a Milano — ibrido o da remoto",
   langs: "Italiano madrelingua · Inglese fluente",
   statement: {
-    start: "Sono arrivata al codice dal design.",
+    start: "Sono arrivata al codice dal design. ",
     accent:
       "Costruisco interfacce responsive e accessibili in React e Next.js ",
-    end: " — e mi accorgo ancora quando una spaziatura è sbagliata di due pixel.",
+    end: "— e mi accorgo ancora quando una spaziatura è sbagliata di due pixel.",
   },
-
   abody:
     "Mi piace lavorare tra designer e sviluppatori: leggere un file Figma, fare le domande giuste e consegnare componenti fedeli al design su ogni schermo.",
   cv: "Scarica il CV",
@@ -143,7 +142,7 @@ const IT: Dictionary = {
   // The case-study page stays English: the label says so.
   readCaseStudy: "Leggi il case study (EN)",
   toWrite: "[da scrivere]",
-  contactTitle: { line1: "Costruiamo", line2: "qualcosa" },
+  contactTitle: { start: "", accent: "Costruiamo", end: " qualcosa" },
   msg: "Messaggio",
   email: "Email",
   send: "Invia messaggio",
