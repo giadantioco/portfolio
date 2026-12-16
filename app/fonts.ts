@@ -21,13 +21,13 @@ export const FONT_VARIABLES = `${syne.variable} ${dmMono.variable}`;
 
 export const SITE_METADATA: Metadata = {
   metadataBase: new URL("https://giadaantioco.it"),
-  title: "Giada Antioco · Junior Frontend Developer",
+  title: "Giada Antioco · Frontend Developer",
   description:
-    "Junior frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
+    "Frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
   openGraph: {
-    title: "Giada Antioco · Junior Frontend Developer",
+    title: "Giada Antioco · Frontend Developer",
     description:
-      "Junior frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
+      "Frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
     url: "/",
     type: "website",
     images: [
