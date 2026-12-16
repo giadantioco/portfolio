@@ -67,7 +67,8 @@ export default function ProjectDetail({
         className="animate-pwin motion-reduce:animate-none"
       >
         <p className="flex items-center gap-2.5 font-mono text-[13px] text-muted">
-          {formatNumber(index + 1)} {dictionary.projectOf} {formatNumber(total)}
+          <span className="text-melon">{formatNumber(index + 1)}</span>
+          {dictionary.projectOf} {formatNumber(total)}
           {project.showcase &&
             ` · ${dictionary.projectKinds[project.showcase.kind]}`}
         </p>
