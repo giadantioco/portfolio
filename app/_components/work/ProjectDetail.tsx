@@ -81,12 +81,22 @@ export default function ProjectDetail({
         <p className="mt-3.5 font-mono text-[13px] text-muted">
           {project.tags.join(" · ")}
         </p>
-        <div className={`mt-4.5 flex items-start gap-4 ${BUTTON_ROW_STYLES}`}>
+        <div
+          className={`mt-4.5 flex flex-wrap items-start gap-4 ${BUTTON_ROW_STYLES}`}
+        >
           {project.url && (
-            <LinkButton href={project.url} label={dictionary.live} />
+            <LinkButton
+              href={project.url}
+              label={dictionary.live}
+              variant="secondary"
+            />
           )}
           {project.github && (
-            <LinkButton href={project.github} label={dictionary.code} />
+            <LinkButton
+              href={project.github}
+              label={dictionary.code}
+              variant="secondary"
+            />
           )}
         </div>
       </div>
