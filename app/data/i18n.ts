@@ -67,6 +67,7 @@ const EN = {
     learned: "What I learned",
   } satisfies Record<keyof CaseStudy, string>,
   readCaseStudy: "Read the case study",
+  backToProjects: "Back to projects",
   toWrite: "[to write]",
   // Contact + footer
   contactTitle: { start: "Let’s", accent: " build", end: " something" },
@@ -139,8 +140,8 @@ const IT: Dictionary = {
     solution: "Soluzione",
     learned: "Cosa ho imparato",
   },
-  // The case-study page stays English: the label says so.
-  readCaseStudy: "Leggi il case study (EN)",
+  readCaseStudy: "Leggi il case study",
+  backToProjects: "Torna ai progetti",
   toWrite: "[da scrivere]",
   contactTitle: { start: "", accent: "Costruiamo", end: " qualcosa" },
   msg: "Messaggio",

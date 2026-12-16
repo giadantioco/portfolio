@@ -48,6 +48,11 @@ export default function ProjectDetail({
   const previewSections = caseStudy
     ? getPreviewSections(caseStudy, dictionary)
     : [];
+  // English case studies keep their original URL, without /en.
+  const caseStudyHref =
+    lang === "it"
+      ? `/it/case-studies/${project.slug}`
+      : `/case-studies/${project.slug}`;
 
   return (
     // Two columns on desktop: info | case study (ticket 11). One column ≤860px.
@@ -99,7 +104,7 @@ export default function ProjectDetail({
           ))}
           <div className={`mt-1 ${BUTTON_ROW_STYLES}`}>
             <LinkButton
-              href={`/case-studies/${project.slug}`}
+              href={caseStudyHref}
               label={dictionary.readCaseStudy}
               variant="secondary"
             />

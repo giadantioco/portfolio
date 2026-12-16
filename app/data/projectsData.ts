@@ -27,7 +27,7 @@ interface ProjectBase {
 }
 
 // English texts + required Italian ones (`it`). A case study exists in both languages or in neither.
-// /case-studies/[slug] stays English and only reads the top-level caseStudy.
+// /case-studies/[slug] reads the top-level caseStudy, /it/case-studies/[slug] reads it.caseStudy.
 type ProjectTexts =
   | {
       description: string;
