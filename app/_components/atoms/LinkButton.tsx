@@ -3,13 +3,13 @@ import Link from "next/link";
 interface LinkButtonProps {
   href: string;
   label: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary";
 }
 
 const VARIANT_STYLES = {
-  primary: "bg-pink text-violet border-transparent hover:border-melon",
-  secondary: "bg-violet text-pink border-pink hover:border-melon",
-  ghost: "bg-transparent text-off-white border-melon hover:text-melon",
+  primary: "bg-pink text-violet border-transparent hover:bg-melon",
+  secondary:
+    "bg-transparent text-pink border-pink hover:text-melon hover:border-melon",
 } as const;
 
 export default function LinkButton({
@@ -19,11 +19,6 @@ export default function LinkButton({
 }: LinkButtonProps) {
   const isEmail = href.startsWith("mailto:");
   const isInternal = href.startsWith("/");
-
-  const arrowDefault =
-    variant === "primary"
-      ? "/icons/icon_north_east_violet.svg"
-      : "/icons/icon_north_east_pink.svg";
 
   const classes = `group inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border font-display font-semibold text-base tracking-wide uppercase shadow-lg transition-[color,background-color,border-color,scale] duration-200 active:scale-95 ${VARIANT_STYLES[variant]}`;
 
@@ -51,7 +46,6 @@ export default function LinkButton({
   if (isInternal) {
     return (
       <Link href={href} className={classes}>
-        {" "}
         {content}
       </Link>
     );

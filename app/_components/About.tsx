@@ -62,12 +62,12 @@ export default function About({ dictionary }: AboutProps) {
               <LinkButton
                 href="https://www.linkedin.com/in/giada-antioco/"
                 label="LinkedIn"
-                variant="ghost"
+                variant="secondary"
               />
               <LinkButton
                 href="https://github.com/giadantioco"
                 label="GitHub"
-                variant="ghost"
+                variant="secondary"
               />
             </Reveal>
           </div>

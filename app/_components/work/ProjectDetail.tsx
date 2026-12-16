@@ -81,9 +81,7 @@ export default function ProjectDetail({
         <p className="mt-3.5 font-mono text-[13px] text-muted">
           {project.tags.join(" · ")}
         </p>
-        <div
-          className={`mt-4.5 flex flex-col items-start gap-[13px] ${BUTTON_ROW_STYLES}`}
-        >
+        <div className={`mt-4.5 flex items-start gap-4 ${BUTTON_ROW_STYLES}`}>
           {project.url && (
             <LinkButton href={project.url} label={dictionary.live} />
           )}
