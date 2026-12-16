@@ -30,5 +30,13 @@ export const SITE_METADATA: Metadata = {
       "Junior frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
     url: "/",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Giada Antioco, Frontend Developer",
+      },
+    ],
   },
 };
