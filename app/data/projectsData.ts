@@ -97,7 +97,7 @@ export const myProjects: Project[] = [
     id: 2,
     name: "Storyteller",
     description:
-      "AI app that writes short stories for young children, tailored by age, in English and Italian, with login and saved stories.",
+      "AI app that writes short stories for young children, tailored by age, in English and Italian, with login and a personal library of saved stories. Designed in Figma, built from scratch.",
     tags: [
       SKILLS.figma,
       SKILLS.next,
@@ -106,9 +106,31 @@ export const myProjects: Project[] = [
       SKILLS.supabase,
     ],
     image: "/projects/project_storyteller.webp",
+    caseStudy: {
+      problem:
+        "A story that works for a two-year-old doesn't work for a five-year-old. I wanted an app that writes stories suited to the child's age, in the family's language, and lets parents keep the ones they like.",
+      role: "This is a solo project: I designed the interface in Figma and developed the app with Next.js and TypeScript, from story generation with Gemini to login and the saved stories library.",
+      challenge:
+        "The first version was in English only and stories couldn't be saved. I had to add a second language, user accounts and a database to an existing app, with very little experience on the backend side.",
+      solution:
+        "I added English and Italian with next-intl and introduced age bands to adapt the stories. For accounts and data I chose Supabase: users sign in with a magic link, with no password to remember, and find their stories in a personal library.",
+      learned:
+        "How authentication and a database connect to a frontend, and how to extend an existing app one feature at a time. I also learned that languages are easier to plan from the start than to add later.",
+    },
     it: {
       description:
         "Un’app AI che scrive brevi storie per bambini, adatte all’età, in italiano e inglese, con login e una libreria personale di storie salvate. Progettata in Figma, sviluppata da zero.",
+      caseStudy: {
+        problem:
+          "Una storia adatta a un bambino di due anni non funziona per uno di cinque. Volevo un’app che scrivesse storie su misura per l’età, nella lingua della famiglia, e che permettesse ai genitori di conservare le preferite.",
+        role: "È un progetto individuale: ho progettato l’interfaccia in Figma e sviluppato l’app con Next.js e TypeScript, dalla generazione delle storie con Gemini al login e alla libreria delle storie salvate.",
+        challenge:
+          "La prima versione era solo in inglese e le storie non si potevano salvare. Dovevo aggiungere una seconda lingua, gli account utente e un database a un’app già esistente, con pochissima esperienza lato backend.",
+        solution:
+          "Ho aggiunto italiano e inglese con next-intl e introdotto le fasce d’età per adattare le storie. Per account e dati ho scelto Supabase: si accede con un magic link, senza password da ricordare, e si ritrovano le proprie storie in una libreria personale.",
+        learned:
+          "Come autenticazione e database si collegano a un frontend, e come far crescere un’app esistente una funzionalità alla volta. Ho anche imparato che le lingue è più facile prevederle dall’inizio che aggiungerle dopo.",
+      },
     },
     github: "https://github.com/giadantioco/ai-story-teller",
     url: "https://storyteller-by-jade.vercel.app/",
@@ -121,22 +143,43 @@ export const myProjects: Project[] = [
   },
   {
     id: 3,
-    name: "Weather App",
+    name: "HMP",
     description:
-      "Weather forecast app with location search, rebuilt from vanilla JavaScript to Next.js using Open-Meteo data.",
-    tags: [SKILLS.figma, SKILLS.next, SKILLS.typescript, SKILLS.sass],
-    image: "/projects/project_weatherapp.webp",
+      "Live e-commerce for custom-cut metal and plastic. I built the frontend in WordPress with Oxygen, working alongside an experienced WordPress developer.",
+    tags: [SKILLS.figma, SKILLS.wordpress, SKILLS.oxygen, SKILLS.woocommerce],
+    image: "/projects/project_hmp.webp",
+    caseStudy: {
+      problem:
+        "HMP sells metal and plastic to both companies and hobbyists. The catalogue covers nine material families and twelve shapes, plus custom services like laser cutting and welding, so the site had to make it easy to find the right piece.",
+      role: "I was responsible for the frontend in a two-person team: I built the pages in WordPress with Oxygen, while my colleague handled the shop setup.",
+      challenge:
+        "I come from React and Next.js, so WordPress and Oxygen were new to me. I had to learn a different way of building pages while working on a real project for a real client.",
+      solution:
+        "The home page offers two clear paths: Shop for ready-made products and Custom for made-to-measure services. From there, visitors can start from the material or from the shape they need.",
+      learned:
+        "How to work inside a visual builder and a CMS, and how to share a project with another developer, each with a clear area of responsibility.",
+    },
     it: {
       description:
-        "Ricerca per località e previsioni da Open-Meteo. Scritta prima in JavaScript vanilla, poi rifatta in Next.js e TypeScript: un prima/dopo di come scrivo codice oggi.",
+        "E-commerce online di metalli e plastiche su misura. Ho sviluppato il frontend in WordPress con Oxygen, insieme a uno sviluppatore WordPress esperto.",
+      caseStudy: {
+        problem:
+          "HMP vende metalli e plastiche sia ad aziende sia a hobbisti. Il catalogo comprende nove famiglie di materiali e dodici forme, più lavorazioni su misura come taglio laser e saldatura: il sito doveva rendere facile trovare il pezzo giusto.",
+        role: "In un team di due persone mi sono occupata del frontend: ho costruito le pagine in WordPress con Oxygen, mentre il mio collega ha seguito la configurazione dello shop.",
+        challenge:
+          "Vengo da React e Next.js, quindi WordPress e Oxygen per me erano nuovi. Ho dovuto imparare un modo diverso di costruire le pagine lavorando su un progetto vero, per un cliente vero.",
+        solution:
+          "La home propone due percorsi chiari: Shop per i prodotti a catalogo e Custom per le lavorazioni su misura. Da lì si può partire dal materiale o dalla forma che serve.",
+        learned:
+          "Come si lavora con un builder visuale e un CMS, e come si divide un progetto con un altro sviluppatore, ognuno con la propria area di responsabilità.",
+      },
     },
-    github: "https://github.com/giadantioco/weather-app",
-    url: "https://weather-by-jade.vercel.app/",
+    url: "https://hobbymetalplast.it/",
     showcase: {
-      kind: "refactor",
-      cardColors: ["#3F6BD0", "#1E2A72"],
-      accent: "#7FB8FF",
+      kind: "team",
+      cardColors: ["#264194", "#0C2367"],
+      accent: "#F08525",
     },
-    slug: "weather-app",
+    slug: "hmp",
   },
 ];

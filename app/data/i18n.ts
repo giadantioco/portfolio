@@ -77,7 +77,7 @@ const EN = {
   sent: "Thanks! Your message is on its way.",
   sendError: "Something went wrong. Try again, or write to me directly.",
   orwrite: "Or write to me at",
-  foot: "Designed and built by Giada Antioco",
+  foot: "Built with Next.js and Tailwind CSS",
 };
 
 // Every language must have exactly the EN keys (and the same function signatures):
@@ -150,7 +150,7 @@ const IT: Dictionary = {
   sent: "Grazie! Il tuo messaggio è stato inviato.",
   sendError: "Qualcosa è andato storto. Riprova, oppure scrivimi direttamente.",
   orwrite: "Oppure scrivimi a",
-  foot: "Progettato e sviluppato da Giada Antioco",
+  foot: "Realizzato con Next.js e Tailwind CSS",
 };
 
 export const DICTIONARY: Record<Lang, Dictionary> = { en: EN, it: IT };
