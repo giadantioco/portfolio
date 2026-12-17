@@ -7,12 +7,9 @@ import {
 } from "../data/githubData";
 import type { Dictionary, Lang } from "../data/i18n";
 import Reveal from "./Reveal";
+import { FOCUS_RING } from "./atoms";
 
 // Server component: all the date math below runs once, at build time.
-
-const FOCUS_RING =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon focus-visible:rounded-md";
-
 // Index = level: 0 / 1–2 / 3–5 / 6–9 / 10+
 const LEVEL_STYLES = [
   "bg-off-white/9",
@@ -183,7 +180,10 @@ export default function GithubHeatmap({
           <span className="flex items-center gap-1">
             {dictionary.less}
             {LEVEL_STYLES.map((style) => (
-              <span key={style} className={`size-[11px] rounded-[3px] ${style}`} />
+              <span
+                key={style}
+                className={`size-[11px] rounded-[3px] ${style}`}
+              />
             ))}
             {dictionary.more}
           </span>

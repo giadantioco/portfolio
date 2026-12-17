@@ -3,10 +3,7 @@ import type { Dictionary, Lang } from "../data/i18n";
 import Container from "./Container";
 import MobileMenu from "./MobileMenu";
 import Reveal from "./Reveal";
-
-// Same focus ring as the prototype, shared by every link and button here.
-const FOCUS_RING =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon focus-visible:rounded-md";
+import { FOCUS_RING } from "./atoms";
 
 // Each language is its own static page: the switch is two links, not state.
 const LANGUAGES = [
@@ -77,7 +74,10 @@ export default function Header({ lang, dictionary }: HeaderProps) {
             </Reveal>
 
             <span className="hidden items-center gap-2 rounded-full border border-line-strong px-3.5 py-2 font-mono text-sm whitespace-nowrap text-soft min-[381px]:inline-flex">
-              <span aria-hidden="true" className="size-2 rounded-full bg-success" />
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-success"
+              />
               <span>
                 {dictionary.status}
                 <span className="hidden min-[761px]:inline">

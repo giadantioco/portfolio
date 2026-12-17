@@ -5,17 +5,15 @@ import { DICTIONARY, type Lang } from "../data/i18n";
 import Container from "./Container";
 import Reveal from "./Reveal";
 import { BUTTON_STYLES, VARIANT_STYLES } from "./atoms";
+import { FOCUS_RING } from "./atoms";
 
 // Public Formspree endpoint: safe in client code, it holds no secret key.
 const FORM_ENDPOINT = "https://formspree.io/f/mpprpppw";
 const EMAIL = "giada.antioco@gmail.com";
 
-const FOCUS_STYLES =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon focus-visible:rounded-md";
+const FIELD_STYLES = `w-full resize-none rounded-none border-0 border-b border-line-strong bg-transparent py-2.5 font-mono text-xl leading-[1.4] text-off-white ${FOCUS_RING}`;
 
-const FIELD_STYLES = `w-full resize-none rounded-none border-0 border-b border-line-strong bg-transparent py-2.5 font-mono text-xl leading-[1.4] text-off-white ${FOCUS_STYLES}`;
-
-const DIRECT_LINK_STYLES = `transition-colors hover:text-melon ${FOCUS_STYLES}`;
+const DIRECT_LINK_STYLES = `transition-colors hover:text-melon ${FOCUS_RING}`;
 
 type FormStatus = "idle" | "sending" | "sent" | "error";
 

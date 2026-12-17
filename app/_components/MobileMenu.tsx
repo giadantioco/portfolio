@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-
-// Same focus ring as the Header (duplicated: the Header's const isn't exported).
-const FOCUS_RING =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon focus-visible:rounded-md";
+import { FOCUS_RING } from "./atoms";
 
 interface NavLink {
   href: string;
@@ -17,7 +14,11 @@ interface MobileMenuProps {
   closeLabel: string;
 }
 
-export default function MobileMenu({ links, openLabel, closeLabel }: MobileMenuProps) {
+export default function MobileMenu({
+  links,
+  openLabel,
+  closeLabel,
+}: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
