@@ -1,1 +1,5 @@
-export { default as LinkButton } from "./LinkButton";
+export {
+  default as LinkButton,
+  BUTTON_STYLES,
+  VARIANT_STYLES,
+} from "./LinkButton";

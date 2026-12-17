@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { DICTIONARY, type Lang } from "../data/i18n";
 import Container from "./Container";
 import Reveal from "./Reveal";
+import { BUTTON_STYLES, VARIANT_STYLES } from "./atoms";
 
 // Public Formspree endpoint: safe in client code, it holds no secret key.
 const FORM_ENDPOINT = "https://formspree.io/f/mpprpppw";
@@ -105,7 +106,7 @@ export default function Contact({ lang }: ContactProps) {
               <button
                 type="submit"
                 disabled={isSending}
-                className={`inline-flex min-h-12 cursor-pointer items-center rounded-[10px] border-[1.5px] border-transparent bg-pink px-5.5 font-display text-[15px] font-semibold tracking-[0.02em] text-violet uppercase transition-[border-color,opacity] duration-200 hover:border-melon disabled:opacity-40 disabled:pointer-events-none ${FOCUS_STYLES}`}
+                className={`${BUTTON_STYLES} ${VARIANT_STYLES.primary} cursor-pointer disabled:opacity-40 disabled:pointer-events-none`}
               >
                 {dictionary.send}
               </button>

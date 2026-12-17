@@ -5,8 +5,10 @@ interface LinkButtonProps {
   label: string;
   variant?: "primary" | "secondary";
 }
+export const BUTTON_STYLES =
+  "group inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border font-display font-semibold text-base tracking-wide uppercase transition-[color,background-color,border-color,scale] duration-200 active:scale-95 min-h-12 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon";
 
-const VARIANT_STYLES = {
+export const VARIANT_STYLES = {
   primary: "bg-pink text-violet border-transparent hover:bg-melon",
   secondary:
     "bg-transparent text-pink border-pink hover:text-melon hover:border-melon",
@@ -20,7 +22,7 @@ export default function LinkButton({
   const isEmail = href.startsWith("mailto:");
   const isInternal = href.startsWith("/");
 
-  const classes = `group inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border font-display font-semibold text-base tracking-wide uppercase transition-[color,background-color,border-color,scale] duration-200 active:scale-95 min-h-12 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon ${VARIANT_STYLES[variant]}`;
+  const classes = `${BUTTON_STYLES} ${VARIANT_STYLES[variant]}`;
 
   const content = (
     <>
