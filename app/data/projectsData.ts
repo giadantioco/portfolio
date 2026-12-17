@@ -12,7 +12,6 @@ export interface CaseStudy {
 export interface Showcase {
   kind: "team" | "solo" | "refactor";
   cardColors: [string, string]; // card gradient
-  accent: string; // small accent on the card
 }
 
 interface ProjectBase {
@@ -89,7 +88,6 @@ export const myProjects: Project[] = [
     showcase: {
       kind: "team",
       cardColors: ["#5B49C9", "#2E2180"],
-      accent: "#FF6B4A",
     },
     slug: "jpp",
   },
@@ -137,7 +135,6 @@ export const myProjects: Project[] = [
     showcase: {
       kind: "solo",
       cardColors: ["#9A3F8E", "#3E1A66"],
-      accent: "#FF7495",
     },
     slug: "ai-storyteller",
   },
@@ -178,7 +175,6 @@ export const myProjects: Project[] = [
     showcase: {
       kind: "team",
       cardColors: ["#264194", "#0C2367"],
-      accent: "#F08525",
     },
     slug: "hmp",
   },
