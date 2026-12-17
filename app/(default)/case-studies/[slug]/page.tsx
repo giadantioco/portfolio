@@ -1,0 +1,35 @@
+import CaseStudyPage from "@/_components/work/CaseStudyPage";
+import { DICTIONARY } from "@/data/i18n";
+import { getProjectText, myProjects } from "@/data/projectsData";
+import { notFound } from "next/navigation";
+
+export async function generateStaticParams() {
+
+  const projects = myProjects.filter(project => project.caseStudy).map((project) => ({
+    slug: project.slug,
+  }));
+  return projects;
+}
+
+export const dynamicParams = false; // true | false
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = myProjects.find((p) => p.slug === slug);
+  if (!project) notFound();
+
+  const { caseStudy } = getProjectText(project, "en");
+  if (!caseStudy) notFound();
+
+  return (
+    <CaseStudyPage
+      name={project.name}
+      caseStudy={caseStudy}
+      lang="en"
+      dictionary={DICTIONARY.en}
+    />
+  );
+}

@@ -9,8 +9,13 @@ export const SKILLS = {
   next: "Next.js",
   tailwind: "Tailwind CSS",
   wordpress: "WordPress",
+  oxygen: "Oxygen",
+  woocommerce: "Woocommerce",
   supabase: "Supabase",
   gemini: "Gemini API",
+  rest: "REST APIs",
+  seo: "SEO",
+  accessibility: "Accessibility",
 } as const;
 
 export const SKILLS_SECTION = [
@@ -23,4 +28,6 @@ export const SKILLS_SECTION = [
   SKILLS.next,
   SKILLS.tailwind,
   SKILLS.wordpress,
+  SKILLS.oxygen,
+  SKILLS.woocommerce,
 ];
