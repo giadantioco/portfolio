@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary, Lang } from "../../data/i18n";
 import type { CaseStudy } from "../../data/projectsData";
+import { FOCUS_RING } from "../atoms";
 
 interface CaseStudyPageProps {
   name: string;
@@ -34,7 +35,7 @@ export default function CaseStudyPage({
         {/* back */}
         <Link
           href={`/${lang}/#work`}
-          className="inline-flex items-center gap-2 mb-8 text-off-white/70 hover:text-melon transition-colors"
+          className={`inline-flex items-center gap-2 mb-8 text-off-white/70 hover:text-melon transition-colors ${FOCUS_RING}`}
         >
           <span aria-hidden="true">←</span>
           {dictionary.backToProjects}
