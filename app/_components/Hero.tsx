@@ -29,26 +29,28 @@ export default function Hero({ dictionary }: HeroProps) {
     >
       <SandCanvas fade="bottom" />
       <Container className="pt-16 pb-[clamp(40px,5vw,64px)] min-[601px]:pt-[clamp(56px,8vw,96px)]">
-        <SelectionFrame label="Frame · h1 · Fill container">
-          <h1 className={NAME_STYLES}>
-            Giada<span className="sr-only"> Antioco</span>
-          </h1>
-        </SelectionFrame>
+        <div className="min-[601px]:mx-auto min-[601px]:w-fit">
+          <SelectionFrame label="Frame · h1 · Fill container">
+            <h1 className={NAME_STYLES}>
+              Giada<span className="sr-only"> Antioco</span>
+            </h1>
+          </SelectionFrame>
 
-        {/* The name lines are never hidden: they're the LCP, and the frame is already animated */}
-        <div className="mt-3.5 flex flex-wrap items-end justify-end gap-x-6 gap-y-3 min-[601px]:mt-2 min-[601px]:justify-start min-[601px]:pl-[clamp(0px,12vw,180px)]">
-          {/* Already read inside the h1, so hidden from screen readers */}
-          <p aria-hidden="true" className={`${NAME_STYLES} text-melon`}>
-            Antioco
-          </p>
-          <Reveal
-            delay={0.5}
-            className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]"
-          >
-            <code className="block rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted">
-              &lt;h1 className=&quot;hero&quot;&gt;
-            </code>
-          </Reveal>
+          {/* The name lines are never hidden: they're the LCP, and the frame is already animated */}
+          <div className="mt-3.5 flex flex-wrap items-end justify-end gap-x-6 gap-y-3 min-[601px]:mt-2 min-[601px]:justify-start min-[601px]:pl-[clamp(0px,8vw,180px)]">
+            {/* Already read inside the h1, so hidden from screen readers */}
+            <p aria-hidden="true" className={`${NAME_STYLES} text-melon`}>
+              Antioco
+            </p>
+            <Reveal
+              delay={0.5}
+              className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]"
+            >
+              <code className="block rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted">
+                &lt;h1 className=&quot;hero&quot;&gt;
+              </code>
+            </Reveal>
+          </div>
         </div>
 
         <div className="mt-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-line pt-7">
