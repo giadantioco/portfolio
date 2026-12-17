@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { LinkButton } from "../atoms";
 import type { Dictionary, Lang } from "../../data/i18n";
 import {
@@ -41,10 +40,6 @@ export default function ProjectDetail({
   dictionary,
 }: ProjectDetailProps) {
   const { description, caseStudy } = getProjectText(project, lang);
-  // Project color from the data, read by the dot below
-  const accent = {
-    "--project-accent": project.showcase?.accent,
-  } as CSSProperties;
   const previewSections = caseStudy
     ? getPreviewSections(caseStudy, dictionary)
     : [];
@@ -81,15 +76,9 @@ export default function ProjectDetail({
         <p className="mt-3.5 font-mono text-[13px] text-muted">
           {project.tags.join(" · ")}
         </p>
-        <div
-          className={`mt-4.5 flex flex-wrap items-start gap-4 ${BUTTON_ROW_STYLES}`}
-        >
+        <div className={`mt-4.5 flex flex-wrap items-start gap-4`}>
           {project.url && (
-            <LinkButton
-              href={project.url}
-              label={dictionary.live}
-              variant="secondary"
-            />
+            <LinkButton href={project.url} label={dictionary.live} />
           )}
           {project.github && (
             <LinkButton
@@ -111,7 +100,7 @@ export default function ProjectDetail({
               <b className="font-medium text-melon uppercase">{label}</b> {text}
             </p>
           ))}
-          <div className={`mt-1 ${BUTTON_ROW_STYLES}`}>
+          <div className={`mt-1`}>
             <LinkButton
               href={caseStudyHref}
               label={dictionary.readCaseStudy}

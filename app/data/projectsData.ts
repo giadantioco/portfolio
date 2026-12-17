@@ -145,27 +145,27 @@ export const myProjects: Project[] = [
     id: 3,
     name: "HMP",
     description:
-      "Live e-commerce for custom-cut metal and plastic. I built the frontend in WordPress with Oxygen, working alongside an experienced WordPress developer.",
+      "Live e-commerce for custom-cut metal and plastic. I built the frontend in WordPress with Oxygen from a Figma design, working with a designer and another developer.",
     tags: [SKILLS.figma, SKILLS.wordpress, SKILLS.oxygen, SKILLS.woocommerce],
     image: "/projects/project_hmp.webp",
     caseStudy: {
       problem:
         "HMP sells metal and plastic to both companies and hobbyists. The catalogue covers nine material families and twelve shapes, plus custom services like laser cutting and welding, so the site had to make it easy to find the right piece.",
-      role: "I was responsible for the frontend in a two-person team: I built the pages in WordPress with Oxygen, while my colleague handled the shop setup.",
+      role: "I was responsible for the frontend in a three-person team. The designer created the design in Figma, I read it in Dev Mode and turned it into pages in WordPress with Oxygen, and the other developer handled the shop setup.",
       challenge:
         "I come from React and Next.js, so WordPress and Oxygen were new to me. I had to learn a different way of building pages while working on a real project for a real client.",
       solution:
         "The home page offers two clear paths: Shop for ready-made products and Custom for made-to-measure services. From there, visitors can start from the material or from the shape they need.",
       learned:
-        "How to work inside a visual builder and a CMS, and how to share a project with another developer, each with a clear area of responsibility.",
+        "How to work inside a visual builder and a CMS, and how to share a project with a designer and another developer, each with a clear area of responsibility.",
     },
     it: {
       description:
-        "E-commerce online di metalli e plastiche su misura. Ho sviluppato il frontend in WordPress con Oxygen, insieme a uno sviluppatore WordPress esperto.",
+        "E-commerce online di metalli e plastiche su misura. Ho sviluppato il frontend in WordPress con Oxygena partire dal design in Figma, insieme a un designer ed un altro sviluppatore.",
       caseStudy: {
         problem:
           "HMP vende metalli e plastiche sia ad aziende sia a hobbisti. Il catalogo comprende nove famiglie di materiali e dodici forme, più lavorazioni su misura come taglio laser e saldatura: il sito doveva rendere facile trovare il pezzo giusto.",
-        role: "In un team di due persone mi sono occupata del frontend: ho costruito le pagine in WordPress con Oxygen, mentre il mio collega ha seguito la configurazione dello shop.",
+        role: "In un team di tre persone mi sono occupata del frontend. Il designer ha creato il design in Figma, io l'ho letto in Dev Mode e l'ho trasformato in pagine WordPress con Oxygen, e l'altro sviluppatore ha seguito la configurazione dello shop.",
         challenge:
           "Vengo da React e Next.js, quindi WordPress e Oxygen per me erano nuovi. Ho dovuto imparare un modo diverso di costruire le pagine lavorando su un progetto vero, per un cliente vero.",
         solution:

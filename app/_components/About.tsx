@@ -54,10 +54,7 @@ export default function About({ dictionary }: AboutProps) {
                 {dictionary.abody}
               </p>
             </Reveal>
-            <Reveal
-              index={5}
-              className={`mt-1.5 flex flex-wrap gap-3 ${BUTTON_ROW_STYLES}`}
-            >
+            <Reveal index={5} className={`mt-1.5 flex flex-wrap gap-3`}>
               <LinkButton href={CV_URL} label={dictionary.cv} />
               <LinkButton
                 href="https://www.linkedin.com/in/giada-antioco/"

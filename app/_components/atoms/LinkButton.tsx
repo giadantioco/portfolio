@@ -20,7 +20,7 @@ export default function LinkButton({
   const isEmail = href.startsWith("mailto:");
   const isInternal = href.startsWith("/");
 
-  const classes = `group inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border font-display font-semibold text-base tracking-wide uppercase shadow-lg transition-[color,background-color,border-color,scale] duration-200 active:scale-95 ${VARIANT_STYLES[variant]}`;
+  const classes = `group inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-[10px] border font-display font-semibold text-base tracking-wide uppercase shadow-lg transition-[color,background-color,border-color,scale] duration-200 active:scale-95 nim-h-12 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-melon ${VARIANT_STYLES[variant]}`;
 
   const content = (
     <>
