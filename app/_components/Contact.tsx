@@ -105,7 +105,7 @@ export default function Contact({ lang }: ContactProps) {
               <button
                 type="submit"
                 disabled={isSending}
-                className={`inline-flex min-h-12 cursor-pointer items-center rounded-[10px] border-[1.5px] border-transparent bg-pink px-5.5 font-display text-[15px] font-semibold tracking-[0.02em] text-violet uppercase transition-[border-color,opacity] duration-200 hover:border-melon disabled:cursor-wait disabled:opacity-60 ${FOCUS_STYLES}`}
+                className={`inline-flex min-h-12 cursor-pointer items-center rounded-[10px] border-[1.5px] border-transparent bg-pink px-5.5 font-display text-[15px] font-semibold tracking-[0.02em] text-violet uppercase transition-[border-color,opacity] duration-200 hover:border-melon disabled:opacity-40 disabled:pointer-events-none ${FOCUS_STYLES}`}
               >
                 {dictionary.send}
               </button>

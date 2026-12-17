@@ -5,11 +5,6 @@ import Reveal from "./Reveal";
 const CV_URL =
   "https://drive.google.com/drive/folders/1bsARYeE9WuNqT77eIs0eOAqD20uj3tzI?usp=sharing";
 
-// Applied to the LinkButtons from the parent, so the atom's other uses don't change:
-// 48px tap target + the same melon focus ring as the Header.
-const BUTTON_ROW_STYLES =
-  "*:min-h-12 *:focus-visible:outline-2 *:focus-visible:outline-offset-3 *:focus-visible:outline-melon";
-
 interface AboutProps {
   dictionary: Dictionary;
 }

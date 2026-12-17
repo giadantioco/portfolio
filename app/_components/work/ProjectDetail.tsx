@@ -14,10 +14,6 @@ interface ProjectDetailProps {
   dictionary: Dictionary;
 }
 
-// Same as About: 48px tap target + melon focus ring, applied from the parent.
-const BUTTON_ROW_STYLES =
-  "*:min-h-12 *:focus-visible:outline-2 *:focus-visible:outline-offset-3 *:focus-visible:outline-melon";
-
 // Short version (ticket 11, option B): only these fields in the panel, the rest is on /case-studies/[slug].
 const PREVIEW_FIELDS: (keyof CaseStudy)[] = ["problem", "role"];
 

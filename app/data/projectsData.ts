@@ -161,7 +161,7 @@ export const myProjects: Project[] = [
     },
     it: {
       description:
-        "E-commerce online di metalli e plastiche su misura. Ho sviluppato il frontend in WordPress con Oxygena partire dal design in Figma, insieme a un designer ed un altro sviluppatore.",
+        "E-commerce online di metalli e plastiche su misura. Ho sviluppato il frontend in WordPress con Oxygen a partire dal design in Figma, insieme a un designer e un altro sviluppatore.",
       caseStudy: {
         problem:
           "HMP vende metalli e plastiche sia ad aziende sia a hobbisti. Il catalogo comprende nove famiglie di materiali e dodici forme, più lavorazioni su misura come taglio laser e saldatura: il sito doveva rendere facile trovare il pezzo giusto.",
