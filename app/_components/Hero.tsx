@@ -53,13 +53,13 @@ export default function Hero({ dictionary }: HeroProps) {
           </div>
         </div>
 
-        <div className="mt-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-line pt-7">
+        <div className="mt-[clamp(40px,5vw,72px)] flex flex-col gap-y-6 border-t border-line pt-7">
           <Reveal index={1} className="max-w-[560px]">
             <p className="font-display text-[clamp(22px,2.2vw,30px)] leading-[1.22] font-medium tracking-[-0.01em] text-balance">
               {dictionary.tagline}
             </p>
           </Reveal>
-          <p className="font-mono text-sm leading-[1.75] text-melon min-[901px]:text-right">
+          <p className="font-mono text-sm leading-[1.75] text-melon text-right self-end">
             {infoLines.map((line, index) => (
               <Reveal key={line} as="span" index={index + 2} className="block">
                 {line}
