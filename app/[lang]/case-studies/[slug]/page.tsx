@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import CaseStudyPage from "@/_components/work/CaseStudyPage";
 import { DICTIONARY } from "@/data/i18n";
 import { getProjectText, myProjects } from "@/data/projectsData";
@@ -13,6 +14,24 @@ export async function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+type Props = {
+  params: Promise<{ slug: string; lang: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const project = myProjects.find((p) => p.slug === slug);
+  if (!project) return {};
+  if (lang !== "en" && lang !== "it") return {};
+
+  const { description } = getProjectText(project, lang);
+
+  return {
+    title: project.name,
+    description,
+  };
+}
 
 export default async function ItalianCaseStudyPage({
   params,
