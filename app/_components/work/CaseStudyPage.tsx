@@ -1,10 +1,13 @@
 import type { Dictionary, Lang } from "../../data/i18n";
 import type { CaseStudy } from "../../data/projectsData";
 import CaseStudyNav from "./CaseStudyNav";
+import { LinkButton } from "../atoms";
 
 interface CaseStudyPageProps {
   name: string;
   image?: string;
+  url?: string;
+  github?: string;
   caseStudy: CaseStudy;
   lang: Lang;
   dictionary: Dictionary;
@@ -27,6 +30,8 @@ const TAG_STYLES =
 export default function CaseStudyPage({
   name,
   image,
+  url,
+  github,
   caseStudy,
   lang,
   dictionary,
@@ -56,6 +61,18 @@ export default function CaseStudyPage({
             className="mb-10 w-full h-auto"
           />
         )}
+
+        {/* cta */}
+        <div className="mb-10 flex flex-wrap items-start gap-4">
+          {url && <LinkButton href={url} label={dictionary.live} />}
+          {github && (
+            <LinkButton
+              href={github}
+              label={dictionary.code}
+              variant="secondary"
+            />
+          )}
+        </div>
 
         {/* sections */}
         <div className="flex flex-col gap-10 mb-10">

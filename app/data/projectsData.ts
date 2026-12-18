@@ -30,15 +30,15 @@ interface ProjectBase {
 // /case-studies/[slug] reads the top-level caseStudy, /it/case-studies/[slug] reads it.caseStudy.
 type ProjectTexts =
   | {
-    description: string;
-    caseStudy?: never;
-    it: { description: string; caseStudy?: never };
-  }
+      description: string;
+      caseStudy?: never;
+      it: { description: string; caseStudy?: never };
+    }
   | {
-    description: string;
-    caseStudy: CaseStudy;
-    it: { description: string; caseStudy: CaseStudy };
-  };
+      description: string;
+      caseStudy: CaseStudy;
+      it: { description: string; caseStudy: CaseStudy };
+    };
 
 export type Project = ProjectBase & ProjectTexts;
 
@@ -75,7 +75,6 @@ export const myProjects: Project[] = [
       description:
         "Sito aziendale per un’API B2B di iGaming, realizzato in team con sviluppatori backend. Ho sviluppato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",
       caseStudy: {
-
         problem:
           "JackPot Play aveva bisogno di un sito di marketing per presentare la sua app, spiegare come funziona e permettere alle aziende di contattare il team.",
         role: "Ho sviluppato il frontend con Next.js e Tailwind CSS, lavorando con un team backend tramite un flusso di pull request su Bitbucket. Ho realizzato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",

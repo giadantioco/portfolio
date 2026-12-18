@@ -31,6 +31,8 @@ export default async function ProjectPage({ params }: Props) {
     <CaseStudyPage
       name={project.name}
       image={project.caseStudyImg}
+      url={project.url}
+      github={project.github}
       caseStudy={caseStudy}
       lang="en"
       dictionary={DICTIONARY.en}
