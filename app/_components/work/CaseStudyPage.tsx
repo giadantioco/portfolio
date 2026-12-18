@@ -64,7 +64,7 @@ export default function CaseStudyPage({
               <h2 className={TAG_STYLES}>
                 {dictionary.caseStudyLabels[field]}
               </h2>
-              <p className="font-display max-w-155 text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
+              <p className="font-display text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
                 {caseStudy[field]}
               </p>
             </section>

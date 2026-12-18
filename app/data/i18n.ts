@@ -33,6 +33,7 @@ const EN = {
   abody:
     "I like working between designers and developers: reading a Figma file, asking the right questions, and shipping components that stay true to the design on every screen size.",
   cv: "Download CV",
+  cvUrl: "/documents/CV-Giada-Antioco-en.pdf",
   // Stack + heatmap. Headings are split so the accent <span> stays in the component.
   stackTitle: { accent: "Stack", end: " & activity" },
   build: "Build",
@@ -109,6 +110,7 @@ const IT: Dictionary = {
   abody:
     "Mi piace lavorare tra designer e sviluppatori: leggere un file Figma, fare le domande giuste e consegnare componenti fedeli al design su ogni schermo.",
   cv: "Scarica il CV",
+  cvUrl: "/documents/CV-Giada-Antioco-it.pdf",
   stackTitle: { accent: "Stack", end: " & attività" },
   build: "Sviluppo",
   also: "Anche",
