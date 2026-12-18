@@ -14,7 +14,7 @@ export default function About({ dictionary }: AboutProps) {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="mx-auto max-w-[1360px] px-[clamp(12px,1.4vw,20px)] pt-[clamp(24px,3vw,40px)]"
+      className="mx-auto max-w-340 px-[clamp(12px,1.4vw,20px)] pt-[clamp(24px,3vw,40px)]"
     >
       <Reveal>
         <div className="grid grid-cols-1 items-start gap-[clamp(28px,4vw,56px)] rounded-[clamp(20px,2vw,28px)] bg-paper p-[clamp(24px,5.5vw,80px)] text-off-white min-[901px]:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
@@ -25,7 +25,7 @@ export default function About({ dictionary }: AboutProps) {
               alt="Giada Antioco"
               width={600}
               height={600}
-              className="aspect-4/5 w-full max-w-[360px] rounded-[18px] bg-slot object-cover outline-[1.5px] outline-offset-8 outline-pink min-[901px]:max-w-none"
+              className="mx-auto aspect-4/5 w-full max-w-90 rounded-[18px] bg-slot object-cover outline-[1.5px] outline-offset-8 outline-pink min-[901px]:max-w-none"
             />
           </Reveal>
 
@@ -45,7 +45,7 @@ export default function About({ dictionary }: AboutProps) {
               </p>
             </Reveal>
             <Reveal index={4}>
-              <p className="font-display max-w-[620px] text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
+              <p className="font-display max-w-155 text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
                 {dictionary.abody}
               </p>
             </Reveal>
