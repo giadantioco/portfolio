@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const SITE_TITLE = "Giada Antioco · Frontend Developer";
+const SITE_TITLE = "Giada Antioco · Creative Frontend Developer";
 const SITE_DESCRIPTION =
-  "Frontend developer with a designer’s eye. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.";
+  "Giada Antioco, creative frontend developer near Milan. React, Next.js and TypeScript interfaces, with a graphic design background.";
 
 export const SITE_METADATA: Metadata = {
   metadataBase: new URL("https://giadaantioco.it"),
@@ -21,7 +21,7 @@ export const SITE_METADATA: Metadata = {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Giada Antioco, Frontend Developer",
+        alt: "Giada Antioco · Creative Frontend Developer",
       },
     ],
   },
