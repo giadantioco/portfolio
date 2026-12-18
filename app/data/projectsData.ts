@@ -56,7 +56,7 @@ export const myProjects: Project[] = [
     id: 1,
     name: "Jackpot Play",
     description:
-      "Company website built in a team with backend developers: responsive layouts, contact form API integration, SEO and accessibility.",
+      "Website for JackPot Play, a B2B iGaming platform, built with a remote backend team. I built the pages, the reusable components and the contact form connected to the team’s API.",
     tags: [SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
     image: "/projects/project_jackpot.webp",
     caseStudyImg: "/images/slug_jpp.webp",
@@ -73,7 +73,7 @@ export const myProjects: Project[] = [
     },
     it: {
       description:
-        "Sito aziendale per un’API B2B di iGaming, realizzato in team con sviluppatori backend. Ho sviluppato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",
+        "Sito di JackPot Play, piattaforma B2B per l’iGaming, sviluppato con un team backend da remoto. Ho realizzato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",
       caseStudy: {
         problem:
           "JackPot Play aveva bisogno di un sito di marketing per presentare la sua app, spiegare come funziona e permettere alle aziende di contattare il team.",

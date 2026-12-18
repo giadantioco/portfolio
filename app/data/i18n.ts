@@ -8,10 +8,12 @@ export function isLang(value: string): value is Lang {
 }
 
 const EN = {
+  metaDescription:
+    "Giada Antioco, creative frontend developer near Milan. React, Next.js and TypeScript interfaces, with a graphic design background.",
   nWork: "Work",
   nAbout: "About",
   nContact: "Contact",
-  status: "Available",
+  status: "Available now",
   statusNow: " now",
   menu: "Open menu",
   closeMenu: "Close menu",
@@ -19,19 +21,18 @@ const EN = {
   language: "Language",
   // Hero
   intro: "Intro",
-  tagline:
-    "Frontend developer with a designer’s eye — from the Figma file to production code.",
+  tagline: "From a Figma frame to something you can touch.",
   loc: "Based near Milan — hybrid or remote",
-  langs: "Native Italian · Fluent English",
+  langs: "Native Italian · English C1",
   // About
   statement: {
-    start: "I came to code from design. ",
-    accent: "I build responsive, accessible interfaces in React and Next.js ",
+    start: "I came to code by choice. ",
+    accent: "I studied graphic design, ",
     end: "— and I still notice when the spacing is off by two pixels.",
   },
 
   abody:
-    "I like working between designers and developers: reading a Figma file, asking the right questions, and shipping components that stay true to the design on every screen size.",
+    "Before code, I spent ten years in London, the last two coordinating events, then worked in an office back in Italy. That taught me to plan, keep deadlines and talk to clients. In a team I use the same skills: I read the Figma file, ask the right questions and ship components that stay true to the design on every screen.",
   cv: "Download CV",
   cvUrl: "/documents/CV-Giada-Antioco-en.pdf",
   // Stack + heatmap. Headings are split so the accent <span> stays in the component.
@@ -54,8 +55,8 @@ const EN = {
   previousProject: "Previous project",
   nextProject: "Next project",
   projectKinds: {
-    team: "Team project",
-    solo: "Solo",
+    team: "Freelance · Team project",
+    solo: "Personal project",
     refactor: "Refactor",
   } satisfies Record<Showcase["kind"], string>,
   live: "Live website",
@@ -87,28 +88,28 @@ const EN = {
 export type Dictionary = typeof EN;
 
 const IT: Dictionary = {
+  metaDescription:
+    "Giada Antioco, creative frontend developer vicino a Milano. Interfacce in React, Next.js e TypeScript, con una formazione in grafica.",
   nWork: "Lavori",
   nAbout: "Chi sono",
   nContact: "Contatti",
-  status: "Disponibile",
+  status: "Disponibile ora",
   statusNow: " ora",
   menu: "Apri menu",
   closeMenu: "Chiudi menu",
   navMain: "Principale",
   language: "Lingua",
   intro: "Introduzione",
-  tagline:
-    "Frontend developer con l’occhio da designer — dal file Figma al codice in produzione.",
+  tagline: "Da un frame di Figma a qualcosa che puoi toccare.",
   loc: "Vicino a Milano — ibrido o da remoto",
-  langs: "Italiano madrelingua · Inglese fluente",
+  langs: "Italiano madrelingua · Inglese C1",
   statement: {
-    start: "Sono arrivata al codice dal design. ",
-    accent:
-      "Costruisco interfacce responsive e accessibili in React e Next.js ",
+    start: "Sono arrivata al codice per scelta. ",
+    accent: "Ho studiato grafica, ",
     end: "— e mi accorgo ancora quando una spaziatura è sbagliata di due pixel.",
   },
   abody:
-    "Mi piace lavorare tra designer e sviluppatori: leggere un file Figma, fare le domande giuste e consegnare componenti fedeli al design su ogni schermo.",
+    "Prima del codice ho passato dieci anni a Londra, gli ultimi due a coordinare eventi, e poi ho lavorato in un ufficio in Italia. Ho imparato a pianificare, rispettare le scadenze e parlare con i clienti. In team uso le stesse capacità: leggo il file Figma, faccio le domande giuste e consegno componenti fedeli al design su ogni schermo.",
   cv: "Scarica il CV",
   cvUrl: "/documents/CV-Giada-Antioco-it.pdf",
   stackTitle: { accent: "Stack", end: " & attività" },
@@ -129,8 +130,8 @@ const IT: Dictionary = {
   previousProject: "Progetto precedente",
   nextProject: "Progetto successivo",
   projectKinds: {
-    team: "Progetto in team",
-    solo: "In autonomia",
+    team: "Freelance · Progetto in team",
+    solo: "Progetto personale",
     refactor: "Refactor",
   },
   live: "Vai al sito",
