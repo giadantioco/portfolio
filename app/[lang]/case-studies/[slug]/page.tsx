@@ -29,6 +29,7 @@ export default async function ItalianCaseStudyPage({
   return (
     <CaseStudyPage
       name={project.name}
+      image={project.caseStudyImg}
       caseStudy={caseStudy}
       lang="it"
       dictionary={DICTIONARY.it}

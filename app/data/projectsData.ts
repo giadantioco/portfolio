@@ -19,6 +19,7 @@ interface ProjectBase {
   name: string;
   tags: string[];
   image: string;
+  caseStudyImg?: string;
   showcase?: Showcase;
   github?: string;
   url?: string;
@@ -29,15 +30,15 @@ interface ProjectBase {
 // /case-studies/[slug] reads the top-level caseStudy, /it/case-studies/[slug] reads it.caseStudy.
 type ProjectTexts =
   | {
-      description: string;
-      caseStudy?: never;
-      it: { description: string; caseStudy?: never };
-    }
+    description: string;
+    caseStudy?: never;
+    it: { description: string; caseStudy?: never };
+  }
   | {
-      description: string;
-      caseStudy: CaseStudy;
-      it: { description: string; caseStudy: CaseStudy };
-    };
+    description: string;
+    caseStudy: CaseStudy;
+    it: { description: string; caseStudy: CaseStudy };
+  };
 
 export type Project = ProjectBase & ProjectTexts;
 
@@ -58,6 +59,7 @@ export const myProjects: Project[] = [
       "Company website built in a team with backend developers: responsive layouts, contact form API integration, SEO and accessibility.",
     tags: [SKILLS.next, SKILLS.typescript, SKILLS.tailwind],
     image: "/projects/project_jackpot.webp",
+    caseStudyImg: "/images/slug_jpp.webp",
     caseStudy: {
       problem:
         "JackPot Play needed a marketing website to present its app, explain how it works and let businesses get in touch with the team.",
@@ -73,6 +75,7 @@ export const myProjects: Project[] = [
       description:
         "Sito aziendale per un’API B2B di iGaming, realizzato in team con sviluppatori backend. Ho sviluppato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",
       caseStudy: {
+
         problem:
           "JackPot Play aveva bisogno di un sito di marketing per presentare la sua app, spiegare come funziona e permettere alle aziende di contattare il team.",
         role: "Ho sviluppato il frontend con Next.js e Tailwind CSS, lavorando con un team backend tramite un flusso di pull request su Bitbucket. Ho realizzato le pagine, i componenti riutilizzabili e il form contatti collegato all’API del team.",
@@ -104,6 +107,7 @@ export const myProjects: Project[] = [
       SKILLS.supabase,
     ],
     image: "/projects/project_storyteller.webp",
+    caseStudyImg: "/images/slug_storyteller.webp",
     caseStudy: {
       problem:
         "A story that works for a two-year-old doesn't work for a five-year-old. I wanted an app that writes stories suited to the child's age, in the family's language, and lets parents keep the ones they like.",
@@ -145,6 +149,7 @@ export const myProjects: Project[] = [
       "Live e-commerce for custom-cut metal and plastic. I built the frontend in WordPress with Oxygen from a Figma design, working with a designer and another developer.",
     tags: [SKILLS.figma, SKILLS.wordpress, SKILLS.oxygen, SKILLS.woocommerce],
     image: "/projects/project_hmp.webp",
+    caseStudyImg: "/images/slug_hmp.webp",
     caseStudy: {
       problem:
         "HMP sells metal and plastic to both companies and hobbyists. The catalogue covers nine material families and twelve shapes, plus custom services like laser cutting and welding, so the site had to make it easy to find the right piece.",

@@ -24,9 +24,12 @@ export default async function ProjectPage({ params }: Props) {
   const { caseStudy } = getProjectText(project, "en");
   if (!caseStudy) notFound();
 
+  console.log("IMG:", project.caseStudyImg);
+
   return (
     <CaseStudyPage
       name={project.name}
+      image={project.caseStudyImg}
       caseStudy={caseStudy}
       lang="en"
       dictionary={DICTIONARY.en}

@@ -5,6 +5,7 @@ import { FOCUS_RING } from "../atoms";
 
 interface CaseStudyPageProps {
   name: string;
+  image?: string;
   caseStudy: CaseStudy;
   lang: Lang;
   dictionary: Dictionary;
@@ -25,6 +26,7 @@ const TAG_STYLES =
 // Shared by /case-studies/[slug] (EN) and /it/case-studies/[slug].
 export default function CaseStudyPage({
   name,
+  image,
   caseStudy,
   lang,
   dictionary,
@@ -48,6 +50,17 @@ export default function CaseStudyPage({
         >
           {name}
         </h1>
+
+        {/* image */}
+        {image && (
+          <img
+            src={image}
+            alt={`${name}: desktop, tablet, mobile`}
+            width={1920}
+            height={1080}
+            className="mb-10 w-full h-auto"
+          />
+        )}
 
         {/* sections */}
         <div className="flex flex-col gap-10">
