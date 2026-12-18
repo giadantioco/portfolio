@@ -1,7 +1,6 @@
-import Footer from "@/_components/Footer";
 import MotionProvider from "@/_components/MotionProvider";
 import { FONT_VARIABLES, SITE_METADATA } from "@/fonts";
-import { DICTIONARY, LANGS, isLang } from "@/data/i18n";
+import { LANGS, isLang } from "@/data/i18n";
 import { notFound } from "next/navigation";
 import "../styles.css";
 
@@ -27,7 +26,6 @@ export default async function LangLayout({
       <body className="antialiased">
         <MotionProvider>
           <div className="relative z-10">{children}</div>
-          <Footer dictionary={DICTIONARY[lang]} />
         </MotionProvider>
       </body>
     </html>

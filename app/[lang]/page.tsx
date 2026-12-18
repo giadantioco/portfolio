@@ -6,6 +6,7 @@ import About from "@/_components/About";
 import Stack from "@/_components/Stack";
 import Work from "@/_components/work/Work";
 import Contact from "@/_components/Contact";
+import Footer from "@/_components/Footer";
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -22,6 +23,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         <Work lang={lang} />
         <Contact lang={lang} />
       </main>
+      <Footer dictionary={DICTIONARY.en} />
     </>
   );
 }
