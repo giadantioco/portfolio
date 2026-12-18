@@ -4,10 +4,11 @@ import { getProjectText, myProjects } from "@/data/projectsData";
 import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
-
-  const projects = myProjects.filter(project => project.caseStudy).map((project) => ({
-    slug: project.slug,
-  }));
+  const projects = myProjects
+    .filter((project) => project.caseStudy)
+    .map((project) => ({
+      slug: project.slug,
+    }));
   return projects;
 }
 
@@ -33,6 +34,7 @@ export default async function ProjectPage({ params }: Props) {
       caseStudy={caseStudy}
       lang="en"
       dictionary={DICTIONARY.en}
+      slug={project.slug}
     />
   );
 }

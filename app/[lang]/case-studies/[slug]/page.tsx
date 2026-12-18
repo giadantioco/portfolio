@@ -33,6 +33,7 @@ export default async function ItalianCaseStudyPage({
       caseStudy={caseStudy}
       lang="it"
       dictionary={DICTIONARY.it}
+      slug={project.slug}
     />
   );
 }

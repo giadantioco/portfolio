@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { Dictionary, Lang } from "../../data/i18n";
 import type { CaseStudy } from "../../data/projectsData";
-import { FOCUS_RING } from "../atoms";
+import CaseStudyNav from "./CaseStudyNav";
 
 interface CaseStudyPageProps {
   name: string;
@@ -9,6 +8,7 @@ interface CaseStudyPageProps {
   caseStudy: CaseStudy;
   lang: Lang;
   dictionary: Dictionary;
+  slug: string;
 }
 
 // Order of the sections on the page.
@@ -30,22 +30,17 @@ export default function CaseStudyPage({
   caseStudy,
   lang,
   dictionary,
+  slug,
 }: CaseStudyPageProps) {
   return (
     <main className="min-h-[95vh] flex flex-col border-b border-melon/30">
       <div className="m-auto w-full px-6 md:px-10 max-w-5xl py-16">
-        {/* back */}
-        <Link
-          href={`/${lang}/#work`}
-          className={`inline-flex items-center gap-2 mb-8 text-off-white/70 hover:text-melon transition-colors ${FOCUS_RING}`}
-        >
-          <span aria-hidden="true">←</span>
-          {dictionary.backToProjects}
-        </Link>
+        {/* navbar */}
+        <CaseStudyNav slug={slug} lang={lang} dictionary={dictionary} />
 
         {/* title */}
         <h1
-          className="mb-10 font-display text-[clamp(42px,6.4vw,88px)] leading-[0.95] font-bold tracking-[-0.02em] text-melon"
+          className="my-10 font-display text-[clamp(42px,6.4vw,88px)] leading-[0.95] font-bold tracking-[-0.02em] text-melon"
           translate="no"
         >
           {name}
@@ -63,7 +58,7 @@ export default function CaseStudyPage({
         )}
 
         {/* sections */}
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-10 mb-10">
           {CASE_STUDY_FIELDS.map((field) => (
             <section key={field}>
               <h2 className={TAG_STYLES}>
@@ -75,6 +70,9 @@ export default function CaseStudyPage({
             </section>
           ))}
         </div>
+
+        {/* navbar */}
+        <CaseStudyNav slug={slug} lang={lang} dictionary={dictionary} />
       </div>
     </main>
   );
