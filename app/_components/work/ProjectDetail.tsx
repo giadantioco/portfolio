@@ -14,7 +14,6 @@ interface ProjectDetailProps {
   dictionary: Dictionary;
 }
 
-// Short version (ticket 11, option B): only these fields in the panel, the rest is on /case-studies/[slug].
 const PREVIEW_FIELDS: (keyof CaseStudy)[] = ["problem", "role"];
 
 function formatNumber(value: number) {
@@ -46,8 +45,6 @@ export default function ProjectDetail({
       : `/case-studies/${project.slug}`;
 
   return (
-    // Two columns on desktop: info | case study (ticket 11). One column ≤860px.
-    // aria-live announces the new project; the keyed div remounts so the fade-in replays.
     <article
       id="work-detail"
       aria-live="polite"

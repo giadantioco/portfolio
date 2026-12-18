@@ -11,13 +11,15 @@ export default function Footer({ dictionary }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Container>
-      <Reveal>
-        <footer className="flex flex-wrap justify-between gap-3 border-t border-line pt-7 pb-10 font-mono text-[13px] text-muted">
-          <span>{dictionary.foot}</span>
-          <span>© {currentYear}</span>
-        </footer>
-      </Reveal>
-    </Container>
+    <div className="border-t border-line">
+      <Container>
+        <Reveal>
+          <footer className="flex flex-wrap justify-between gap-3 pt-7 pb-10 font-mono text-[13px] text-muted">
+            <span>{dictionary.foot}</span>
+            <span>© {currentYear}</span>
+          </footer>
+        </Reveal>
+      </Container>
+    </div>
   );
 }

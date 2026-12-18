@@ -1,6 +1,4 @@
-import Footer from "@/_components/Footer";
 import MotionProvider from "@/_components/MotionProvider";
-import { DICTIONARY } from "@/data/i18n";
 import { FONT_VARIABLES, SITE_METADATA } from "@/fonts";
 import "../styles.css";
 
@@ -13,7 +11,6 @@ export default function DefaultLayout({ children }: LayoutProps<"/">) {
       <body className="antialiased">
         <MotionProvider>
           <div className="relative z-10">{children}</div>
-          <Footer dictionary={DICTIONARY.en} />
         </MotionProvider>
       </body>
     </html>

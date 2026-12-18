@@ -29,9 +29,13 @@ export default async function ItalianCaseStudyPage({
   return (
     <CaseStudyPage
       name={project.name}
+      image={project.caseStudyImg}
+      url={project.url}
+      github={project.github}
       caseStudy={caseStudy}
       lang="it"
       dictionary={DICTIONARY.it}
+      slug={project.slug}
     />
   );
 }

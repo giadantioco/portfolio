@@ -29,37 +29,35 @@ export default function Hero({ dictionary }: HeroProps) {
     >
       <SandCanvas fade="bottom" />
       <Container className="pt-16 pb-[clamp(40px,5vw,64px)] min-[601px]:pt-[clamp(56px,8vw,96px)]">
-        <div className="min-[601px]:mx-auto min-[601px]:w-fit">
-          <SelectionFrame label="Frame · h1 · Fill container">
-            <h1 className={NAME_STYLES}>
-              Giada<span className="sr-only"> Antioco</span>
-            </h1>
-          </SelectionFrame>
+        <SelectionFrame label="Frame · h1 · Fill container">
+          <h1 className={NAME_STYLES}>
+            Giada<span className="sr-only"> Antioco</span>
+          </h1>
+        </SelectionFrame>
 
-          {/* The name lines are never hidden: they're the LCP, and the frame is already animated */}
-          <div className="mt-3.5 flex flex-wrap items-end justify-end gap-x-6 gap-y-3 min-[601px]:mt-2 min-[601px]:justify-start min-[601px]:pl-[clamp(0px,8vw,180px)]">
-            {/* Already read inside the h1, so hidden from screen readers */}
-            <p aria-hidden="true" className={`${NAME_STYLES} text-melon`}>
-              Antioco
-            </p>
-            <Reveal
-              delay={0.5}
-              className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]"
-            >
-              <code className="block rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted">
-                &lt;h1 className=&quot;hero&quot;&gt;
-              </code>
-            </Reveal>
-          </div>
+        {/* The name lines are never hidden: they're the LCP, and the frame is already animated */}
+        <div className="mt-3.5 flex flex-wrap items-end justify-end gap-x-6 gap-y-3 min-[601px]:mt-2 min-[601px]:justify-start min-[601px]:pl-[clamp(0px,12vw,180px)]">
+          {/* Already read inside the h1, so hidden from screen readers */}
+          <p aria-hidden="true" className={`${NAME_STYLES} text-melon`}>
+            Antioco
+          </p>
+          <Reveal
+            delay={0.5}
+            className="min-[601px]:mb-[clamp(6px,1.6vw,26px)]"
+          >
+            <code className="block rounded-md border border-dashed border-line-strong bg-violet/70 px-3 py-2 font-mono text-[13px] text-muted">
+              &lt;h1 className=&quot;hero&quot;&gt;
+            </code>
+          </Reveal>
         </div>
 
-        <div className="mt-[clamp(40px,5vw,72px)] flex flex-col gap-y-6 border-t border-line pt-7">
+        <div className="mt-[clamp(40px,5vw,72px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-line pt-7">
           <Reveal index={1} className="max-w-[560px]">
             <p className="font-display text-[clamp(22px,2.2vw,30px)] leading-[1.22] font-medium tracking-[-0.01em] text-balance">
               {dictionary.tagline}
             </p>
           </Reveal>
-          <p className="font-mono text-sm leading-[1.75] text-melon text-right self-end">
+          <p className="font-mono text-sm leading-[1.75] text-melon min-[901px]:text-right">
             {infoLines.map((line, index) => (
               <Reveal key={line} as="span" index={index + 2} className="block">
                 {line}

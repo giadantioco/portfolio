@@ -2,9 +2,6 @@ import { LinkButton } from "./atoms";
 import type { Dictionary } from "../data/i18n";
 import Reveal from "./Reveal";
 
-const CV_URL =
-  "https://drive.google.com/drive/folders/1bsARYeE9WuNqT77eIs0eOAqD20uj3tzI?usp=sharing";
-
 interface AboutProps {
   dictionary: Dictionary;
 }
@@ -25,7 +22,7 @@ export default function About({ dictionary }: AboutProps) {
               alt="Giada Antioco"
               width={600}
               height={600}
-              className="mx-auto aspect-4/5 w-full max-w-90 rounded-[18px] bg-slot object-cover outline-[1.5px] outline-offset-8 outline-pink min-[901px]:max-w-none"
+              className="aspect-4/5 w-full max-w-[360px] rounded-[18px] bg-slot object-cover outline-[1.5px] outline-offset-8 outline-pink min-[901px]:max-w-none"
             />
           </Reveal>
 
@@ -50,7 +47,7 @@ export default function About({ dictionary }: AboutProps) {
               </p>
             </Reveal>
             <Reveal index={5} className={`mt-1.5 flex flex-wrap gap-3`}>
-              <LinkButton href={CV_URL} label={dictionary.cv} />
+              <LinkButton href={dictionary.cvUrl} label={dictionary.cv} />
               <LinkButton
                 href="https://www.linkedin.com/in/giada-antioco/"
                 label="LinkedIn"
