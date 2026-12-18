@@ -43,7 +43,7 @@ export default function CaseStudyPage({
 
         {/* title */}
         <h1
-          className="font-display text-melon font-bold text-5xl lg:text-8xl mb-10"
+          className="mb-10 font-display text-[clamp(42px,6.4vw,88px)] leading-[0.95] font-bold tracking-[-0.02em] text-melon"
           translate="no"
         >
           {name}
@@ -56,7 +56,7 @@ export default function CaseStudyPage({
               <h2 className={TAG_STYLES}>
                 {dictionary.caseStudyLabels[field]}
               </h2>
-              <p className="text-off-white leading-relaxed">
+              <p className="font-display max-w-155 text-[clamp(16px,1.25vw,18px)] leading-[1.6] text-soft">
                 {caseStudy[field]}
               </p>
             </section>
