@@ -19,18 +19,20 @@ const dmMono = DM_Mono({
 
 export const FONT_VARIABLES = `${syne.variable} ${dmMono.variable}`;
 
+const SITE_TITLE = "Giada Antioco · Frontend Developer";
+const SITE_DESCRIPTION =
+  "Frontend developer with a designer’s eye. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.";
+
 export const SITE_METADATA: Metadata = {
   metadataBase: new URL("https://giadaantioco.it"),
   title: {
-    default: "Giada Antioco · Frontend Developer",
+    default: SITE_TITLE,
     template: "%s · Giada Antioco",
   },
-  description:
-    "Frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Giada Antioco · Frontend Developer",
-    description:
-      "Frontend developer with a design background. I build responsive, accessible websites with React, Next.js and TypeScript. Based near Milan.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "/",
     type: "website",
     images: [
