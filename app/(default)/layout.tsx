@@ -1,5 +1,6 @@
 import MotionProvider from "@/_components/MotionProvider";
-import { FONT_VARIABLES, SITE_METADATA } from "@/fonts";
+import { FONT_VARIABLES } from "@/fonts";
+import { SITE_METADATA } from "@/siteMetadata";
 import "../styles.css";
 
 // Root layout for the pages that aren't translated: the / fallback and /case-studies/[slug].

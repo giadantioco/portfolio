@@ -1,5 +1,6 @@
 import MotionProvider from "@/_components/MotionProvider";
-import { FONT_VARIABLES, SITE_METADATA } from "@/fonts";
+import { FONT_VARIABLES } from "@/fonts";
+import { SITE_METADATA } from "@/siteMetadata";
 import { LANGS, isLang } from "@/data/i18n";
 import { notFound } from "next/navigation";
 import "../styles.css";
