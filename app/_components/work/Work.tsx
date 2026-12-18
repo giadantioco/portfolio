@@ -75,6 +75,7 @@ export default function Work({ lang }: WorkProps) {
           activeIndex={activeIndex}
           onSelect={selectProject}
           label={dictionary.projects}
+          lang={lang}
         />
         {/* Grid placement lives on the Reveal wrapper, since it's the grid item now */}
         <Reveal
