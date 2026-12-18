@@ -38,6 +38,7 @@ export default function Stack({ lang, dictionary }: StackProps) {
   const skillColumns = getSkillColumns(dictionary);
 
   return (
+    // Same sand setup as the Hero: canvas behind (isolate), sideways drags move it
     <section
       aria-labelledby="stack-title"
       className="relative isolate touch-pan-y text-off-white"
@@ -45,7 +46,7 @@ export default function Stack({ lang, dictionary }: StackProps) {
       <SandCanvas fade="edges" />
       {/* Text | GitHub card above 1000px, one column below */}
       <Container className="grid grid-cols-[minmax(0,1fr)] items-center min-[1001px]:grid-cols-[minmax(0,1fr)_minmax(0,auto)] gap-[clamp(32px,5vw,72px)] py-[clamp(72px,9vw,128px)]">
-        <div >
+        <div>
           <Reveal>
             <h2
               id="stack-title"
@@ -57,12 +58,12 @@ export default function Stack({ lang, dictionary }: StackProps) {
           </Reveal>
 
           {/* Columns are flex 1 1 200px: side by side when both fit, stacked otherwise */}
-          <div className="mt-[clamp(28px,3vw,44px)] flex flex-wrap min-[601px]:max-[1001px]:justify-center gap-x-12 gap-y-7">
+          <div className="mt-[clamp(28px,3vw,44px)] flex flex-wrap gap-x-12 gap-y-7">
             {skillColumns.map((column, index) => (
               <Reveal
                 key={column.title}
                 index={index + 1}
-                className="flex-[1_1_200px] min-[601px]:max-[1001px]:flex-none"
+                className="flex-[1_1_200px]"
               >
                 <h3 className="mb-3 font-mono text-[13px] leading-none text-muted">
                   {column.title}
@@ -78,9 +79,8 @@ export default function Stack({ lang, dictionary }: StackProps) {
             ))}
           </div>
         </div>
-        <div className="max-w-full max-[1001px]:justify-self-center">
-          <GithubHeatmap lang={lang} dictionary={dictionary} />
-        </div>
+
+        <GithubHeatmap lang={lang} dictionary={dictionary} />
       </Container>
     </section>
   );
