@@ -4,9 +4,6 @@ import { DICTIONARY } from "@/data/i18n";
 import { getProjectText, myProjects } from "@/data/projectsData";
 import { notFound } from "next/navigation";
 
-// Only Italian pages: English stays at /case-studies/[slug].
-// Next calls this once per lang and needs a slug every time (an empty list fails the export),
-// so it always returns lang "it": both calls give the same /it pages, which Next dedupes.
 export async function generateStaticParams() {
   return myProjects
     .filter((project) => project.it.caseStudy)

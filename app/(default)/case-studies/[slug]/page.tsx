@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = myProjects.find((p) => p.slug === slug);
   if (!project) return {};
 
-  const { description } = getProjectText(project, "en");
+  const { description } = getProjectText(project, "it");
 
   return {
     title: project.name,
@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = myProjects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const { caseStudy } = getProjectText(project, "en");
+  const { caseStudy } = getProjectText(project, "it");
   if (!caseStudy) notFound();
 
   return (
@@ -47,8 +47,8 @@ export default async function ProjectPage({ params }: Props) {
       url={project.url}
       github={project.github}
       caseStudy={caseStudy}
-      lang="en"
-      dictionary={DICTIONARY.en}
+      lang="it"
+      dictionary={DICTIONARY.it}
       slug={project.slug}
     />
   );
