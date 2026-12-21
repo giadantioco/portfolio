@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 
 export async function generateStaticParams() {
   const projects = myProjects
-    .filter((project) => project.caseStudy)
+    .filter((project) => project.it.caseStudy)
     .map((project) => ({
       slug: project.slug,
     }));

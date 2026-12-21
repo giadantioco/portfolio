@@ -1,6 +1,7 @@
 import type { CaseStudy, Showcase } from "./projectsData";
 
 export const LANGS = ["en", "it"] as const;
+export const DEFAULT_LANG: Lang = "it";
 export type Lang = (typeof LANGS)[number];
 
 export function isLang(value: string): value is Lang {
