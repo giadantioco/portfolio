@@ -2,6 +2,12 @@ import type { CaseStudy, Showcase } from "./projectsData";
 
 export const LANGS = ["en", "it"] as const;
 export const DEFAULT_LANG: Lang = "it";
+
+export function localePath(lang: Lang, path: string): string {
+  if (lang === DEFAULT_LANG) return path;
+  return `/${lang}${path}`;
+}
+
 export type Lang = (typeof LANGS)[number];
 
 export function isLang(value: string): value is Lang {
