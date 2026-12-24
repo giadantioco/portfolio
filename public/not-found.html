@@ -4,12 +4,16 @@
   Not named 404.html: Next's export writes its own out/404.html and would overwrite it.
   Plain HTML outside React, so the colors are copied from the @theme tokens in app/styles.css.
 -->
-<html lang="en" translate="no">
+<html lang="it" translate="no">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Page not found · Giada Antioco</title>
+    <title>Pagina non trovata · Giada Antioco</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" href="/icon.png" />
     <style>
       :root {
@@ -18,7 +22,8 @@
         --melon: #ffb674;
         --muted: #a99bc9;
         --line-strong: #55397f;
-        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --display: "Syne", system-ui, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -39,9 +44,7 @@
       }
       .code {
         margin: 0 0 8px;
-        font:
-          600 clamp(72px, 22vw, 160px)/1 system-ui,
-          sans-serif;
+        font: 600 clamp(72px, 22vw, 160px)/1 var(--display);
         letter-spacing: -0.04em;
       }
       .code span {
@@ -49,6 +52,7 @@
       }
       h1 {
         margin: 0 0 12px;
+        font-family: var(--display);
         font-size: clamp(22px, 5vw, 28px);
         font-weight: 600;
       }
@@ -86,9 +90,11 @@
   <body>
     <main>
       <p class="code" aria-hidden="true">404<span>.</span></p>
-      <h1>Page not found</h1>
+      <h1>Pagina non trovata</h1>
+      <p class="subtitle" lang="en">Page not found</p>
       <nav aria-label="Home">
-        <a href="/en/">Go back to the home page</a>
+        <a href="/">Torna alla home</a>
+        <a href="/en/" lang="en">Back to home</a>
       </nav>
     </main>
   </body>

@@ -20,7 +20,7 @@ function CaseStudyNav({ slug, lang, dictionary }: CaseStudyNavProps) {
   return (
     <div className="flex items-center justify-between gap-5">
       <Link
-        href={`/${localePath}/#work`}
+        href={localePath(lang, "/#work")}
         className={`inline-flex font-display items-center gap-2 text-off-white/70 hover:text-melon transition-colors ${FOCUS_RING}`}
       >
         <span aria-hidden="true">←</span>

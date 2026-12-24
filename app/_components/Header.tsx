@@ -1,14 +1,14 @@
 import Link from "next/link";
+import { localePath } from "../data/i18n";
 import type { Dictionary, Lang } from "../data/i18n";
 import Container from "./Container";
 import MobileMenu from "./MobileMenu";
 import Reveal from "./Reveal";
 import { FOCUS_RING } from "./atoms";
 
-// Each language is its own static page: the switch is two links, not state.
 const LANGUAGES = [
-  { code: "it", label: "IT", href: "/it/" },
-  { code: "en", label: "EN", href: "/en/" },
+  { code: "it", label: "IT" },
+  { code: "en", label: "EN" },
 ] as const;
 
 interface HeaderProps {
@@ -62,7 +62,7 @@ export default function Header({ lang, dictionary }: HeaderProps) {
                 {LANGUAGES.map((language) => (
                   <Link
                     key={language.code}
-                    href={language.href}
+                    href={localePath(language.code, "/")}
                     hrefLang={language.code}
                     aria-current={language.code === lang ? "page" : undefined}
                     className={`min-w-5 cursor-pointer rounded-full px-3 py-2.25 text-center font-mono text-[13px] leading-none font-medium tracking-[0.04em] text-soft aria-[current=page]:bg-melon aria-[current=page]:text-violet ${FOCUS_RING}`}

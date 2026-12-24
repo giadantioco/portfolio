@@ -1,14 +1,16 @@
 import MotionProvider from "@/_components/MotionProvider";
 import { FONT_VARIABLES } from "@/fonts";
 import { SITE_METADATA } from "@/siteMetadata";
-import { LANGS, isLang } from "@/data/i18n";
+import { DEFAULT_LANG, LANGS, isLang } from "@/data/i18n";
 import { notFound } from "next/navigation";
 import "../styles.css";
 
 export const metadata = SITE_METADATA;
 
 export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang }));
+  return LANGS.filter((lang) => lang !== DEFAULT_LANG).map((lang) => ({
+    lang,
+  }));
 }
 
 export const dynamicParams = false;

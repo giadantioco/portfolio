@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import CaseStudyPage from "@/_components/work/CaseStudyPage";
-import { DICTIONARY } from "@/data/i18n";
+import { DICTIONARY, isLang } from "@/data/i18n";
 import { getProjectText, myProjects } from "@/data/projectsData";
 import { notFound } from "next/navigation";
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   const project = myProjects.find((p) => p.slug === slug);
   if (!project) return {};
-  if (lang !== "en" && lang !== "it") return {};
+  if (!isLang(lang)) return {};
 
   const { description } = getProjectText(project, lang);
 
@@ -30,16 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ItalianCaseStudyPage({
+export default async function LocalizedCaseStudyPage({
   params,
 }: PageProps<"/[lang]/case-studies/[slug]">) {
   const { lang, slug } = await params;
-  if (lang !== "it") notFound();
+  if (!isLang(lang)) notFound();
 
   const project = myProjects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const { caseStudy } = getProjectText(project, "it");
+  const { caseStudy } = getProjectText(project, lang);
   if (!caseStudy) notFound();
 
   return (
@@ -49,8 +49,8 @@ export default async function ItalianCaseStudyPage({
       url={project.url}
       github={project.github}
       caseStudy={caseStudy}
-      lang="it"
-      dictionary={DICTIONARY.it}
+      lang={lang}
+      dictionary={DICTIONARY[lang]}
       slug={project.slug}
     />
   );
