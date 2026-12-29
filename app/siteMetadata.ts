@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { DEFAULT_LANG, DICTIONARY, localePath, type Lang } from "@/data/i18n";
 
+export const SITE_URL = "https://giadaantioco.it";
 const SITE_TITLE = "Giada Antioco · Creative Frontend Developer";
-
 export const OG_IMAGE = {
   url: "/opengraph-image.png",
   width: 1200,
@@ -13,7 +13,7 @@ export const OG_IMAGE = {
 export function getSiteMetadata(lang: Lang): Metadata {
   const description = DICTIONARY[lang].metaDescription;
   return {
-    metadataBase: new URL("https://giadaantioco.it"),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: SITE_TITLE,
       template: "%s · Giada Antioco",
