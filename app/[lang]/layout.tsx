@@ -1,11 +1,19 @@
 import MotionProvider from "@/_components/MotionProvider";
 import { FONT_VARIABLES } from "@/fonts";
-import { SITE_METADATA } from "@/siteMetadata";
+import { getSiteMetadata } from "@/siteMetadata";
 import { DEFAULT_LANG, LANGS, isLang } from "@/data/i18n";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../styles.css";
 
-export const metadata = SITE_METADATA;
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+
+  return getSiteMetadata(lang);
+}
 
 export function generateStaticParams() {
   return LANGS.filter((lang) => lang !== DEFAULT_LANG).map((lang) => ({

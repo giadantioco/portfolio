@@ -1,9 +1,10 @@
 import MotionProvider from "@/_components/MotionProvider";
 import { FONT_VARIABLES } from "@/fonts";
-import { SITE_METADATA } from "@/siteMetadata";
+import { getSiteMetadata } from "@/siteMetadata";
+import { DEFAULT_LANG } from "@/data/i18n";
 import "../styles.css";
 
-export const metadata = SITE_METADATA;
+export const metadata = getSiteMetadata(DEFAULT_LANG);
 
 export default function DefaultLayout({ children }: LayoutProps<"/">) {
   return (
