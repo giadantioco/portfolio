@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DICTIONARY, localePath, type Lang } from "@/data/i18n";
+import { DEFAULT_LANG, DICTIONARY, localePath, type Lang } from "@/data/i18n";
 
 const SITE_TITLE = "Giada Antioco · Creative Frontend Developer";
 
@@ -25,6 +25,17 @@ export function getSiteMetadata(lang: Lang): Metadata {
           alt: SITE_TITLE,
         },
       ],
+    },
+  };
+}
+
+export function getAlternates(lang: Lang, path: string) {
+  return {
+    canonical: localePath(lang, path),
+    languages: {
+      it: localePath("it", path),
+      en: localePath("en", path),
+      "x-default": localePath(DEFAULT_LANG, path),
     },
   };
 }
