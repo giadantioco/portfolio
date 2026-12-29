@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import CaseStudyPage from "@/_components/work/CaseStudyPage";
-import { DICTIONARY, isLang } from "@/data/i18n";
+import { DICTIONARY, isLang, localePath } from "@/data/i18n";
 import { getProjectText, myProjects } from "@/data/projectsData";
 import { notFound } from "next/navigation";
+import { getAlternates, OG_IMAGE } from "@/siteMetadata";
 
 export async function generateStaticParams() {
   return myProjects
@@ -23,10 +24,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLang(lang)) return {};
 
   const { description } = getProjectText(project, lang);
+  const path = `/case-studies/${slug}/`;
 
   return {
     title: project.name,
     description,
+    alternates: getAlternates(lang, path),
+    openGraph: {
+      title: project.name,
+      description,
+      url: localePath(lang, path),
+      images: [OG_IMAGE],
+    },
   };
 }
 
