@@ -1,5 +1,5 @@
 import { LinkButton } from "../atoms";
-import type { Dictionary, Lang } from "../../data/i18n";
+import { type Dictionary, type Lang, localePath } from "../../data/i18n";
 import {
   getProjectText,
   type CaseStudy,
@@ -38,11 +38,8 @@ export default function ProjectDetail({
   const previewSections = caseStudy
     ? getPreviewSections(caseStudy, dictionary)
     : [];
-  // English case studies keep their original URL, without /en.
-  const caseStudyHref =
-    lang === "it"
-      ? `/it/case-studies/${project.slug}`
-      : `/case-studies/${project.slug}`;
+  // Default language (it) has no prefix: / and /case-studies/x. Others: /en/...
+  const caseStudyHref = localePath(lang, `/case-studies/${project.slug}`);
 
   return (
     <article

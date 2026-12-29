@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localePath } from "../../data/i18n";
 import type { Dictionary, Lang } from "../../data/i18n";
 import { myProjects } from "../../data/projectsData";
 import { ARROW_BUTTON_STYLES, ArrowIcon, FOCUS_RING } from "../atoms";
@@ -12,16 +13,14 @@ interface CaseStudyNavProps {
 }
 
 function CaseStudyNav({ slug, lang, dictionary }: CaseStudyNavProps) {
-  // English pages live outside /en/
-  const basePath = lang === "it" ? "/it/case-studies" : "/case-studies";
-
+  const basePath = localePath(lang, "/case-studies");
   const index = projects.findIndex((project) => project.slug === slug);
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   return (
     <div className="flex items-center justify-between gap-5">
       <Link
-        href={`/${lang}/#work`}
+        href={localePath(lang, "/#work")}
         className={`inline-flex font-display items-center gap-2 text-off-white/70 hover:text-melon transition-colors ${FOCUS_RING}`}
       >
         <span aria-hidden="true">←</span>

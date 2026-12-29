@@ -1,17 +1,26 @@
 import MotionProvider from "@/_components/MotionProvider";
-import { FONT_VARIABLES, SITE_METADATA } from "@/fonts";
-import { LANGS, isLang } from "@/data/i18n";
+import { FONT_VARIABLES } from "@/fonts";
+import { getSiteMetadata } from "@/siteMetadata";
+import { DEFAULT_LANG, LANGS, isLang } from "@/data/i18n";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../styles.css";
 
-// Root layout for /en and /it. Title and description stay English for now.
-export const metadata = SITE_METADATA;
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
 
-export function generateStaticParams() {
-  return LANGS.map((lang) => ({ lang }));
+  return getSiteMetadata(lang);
 }
 
-// Only /en and /it exist: any other first segment is a 404.
+export function generateStaticParams() {
+  return LANGS.filter((lang) => lang !== DEFAULT_LANG).map((lang) => ({
+    lang,
+  }));
+}
+
 export const dynamicParams = false;
 
 export default async function LangLayout({

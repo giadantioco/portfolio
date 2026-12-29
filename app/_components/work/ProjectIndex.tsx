@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Lang } from "../../data/i18n";
+import { type Lang, localePath } from "../../data/i18n";
 import type { Project } from "../../data/projectsData";
 import Reveal from "../Reveal";
 
@@ -26,10 +26,7 @@ export default function ProjectIndex({
       className="@container w-full text-left min-[861px]:col-start-2 min-[861px]:row-start-2 min-[861px]:text-right"
     >
       {projects.map((project, index) => {
-        const caseStudyHref =
-          lang === "it"
-            ? `/it/case-studies/${project.slug}`
-            : `/case-studies/${project.slug}`;
+        const caseStudyHref = localePath(lang, `/case-studies/${project.slug}`);
 
         return (
           <li key={project.slug} className="block whitespace-nowrap">
