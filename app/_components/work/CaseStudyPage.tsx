@@ -26,7 +26,7 @@ const CASE_STUDY_FIELDS: (keyof CaseStudy)[] = [
 const TAG_STYLES =
   "inline-block w-fit px-3 py-1 mb-3 rounded-full border border-melon text-melon font-mono text-sm uppercase tracking-wide";
 
-// Shared by /case-studies/[slug] (EN) and /it/case-studies/[slug].
+// Shared by /case-studies/[slug] (IT) and /en/case-studies/[slug].
 export default function CaseStudyPage({
   name,
   image,
