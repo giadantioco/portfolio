@@ -80,7 +80,7 @@ export default function Stack({ lang, dictionary }: StackProps) {
           </div>
         </div>
 
-        <GithubHeatmap lang={lang} dictionary={dictionary} />
+        <GithubHeatmap lang={lang} />
       </Container>
     </section>
   );
