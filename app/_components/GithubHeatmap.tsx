@@ -1,11 +1,14 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import {
-  CONTRIBUTIONS,
-  DATA_AS_OF,
   GITHUB_USERNAME,
-  SNAPSHOT_START,
-  VISIBLE_FROM,
+  ContributionDay,
+  FALLBACK_DAYS,
+  CONTRIBUTIONS_API_URL,
+  type ContributionsResponse,
 } from "../data/githubData";
-import type { Dictionary, Lang } from "../data/i18n";
+import { DICTIONARY, type Lang } from "../data/i18n";
 import Reveal from "./Reveal";
 import { FOCUS_RING } from "./atoms";
 
@@ -19,7 +22,6 @@ const LEVEL_STYLES = [
   "bg-melon",
 ] as const;
 
-const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const MONTH_LABEL_SPAN = 4;
 
 // UTC everywhere, so the build machine's timezone can't shift the days.
@@ -58,18 +60,25 @@ function getLevel(count: number) {
   return 4;
 }
 
-const startTime = Date.parse(SNAPSHOT_START);
-const days = CONTRIBUTIONS.slice(VISIBLE_FROM).map((count, index) => ({
-  count,
-  date: new Date(startTime + (VISIBLE_FROM + index) * DAY_IN_MS),
-}));
-const weeks = Math.ceil(days.length / 7);
-const total = days.reduce((sum, day) => sum + day.count, 0);
+const VISIBLE_WEEKS = 17;
+
+function getVisibleDays(allDays: ContributionDay[]) {
+  const totalWeeks = Math.ceil(allDays.length / 7);
+  const firstDay = (totalWeeks - VISIBLE_WEEKS) * 7;
+  return allDays.slice(firstDay).map((day) => ({
+    count: day.count,
+    date: new Date(day.date),
+  }));
+}
 
 // One label per month, on the first week that starts in it. The first column
 // gets a label only if it's the month's first week (like GitHub).
 // The span is clamped so the last label doesn't create extra grid columns.
-function getMonthLabels(monthFormat: Intl.DateTimeFormat) {
+function getMonthLabels(
+  monthFormat: Intl.DateTimeFormat,
+  days: { count: number; date: Date }[],
+  weeks: number,
+) {
   const labels: { column: number; span: number; text: string }[] = [];
   let lastMonth = days[0].date.getUTCMonth();
   if (days[0].date.getUTCDate() <= 7) {
@@ -92,9 +101,6 @@ function getMonthLabels(monthFormat: Intl.DateTimeFormat) {
   return labels;
 }
 
-// Column count is only known from the data, so it's an inline style.
-const weekColumns = { gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` };
-
 // Pop-in column by column (prototype --c / --r): each week waits 32ms, each day 14ms more.
 function getCellDelay(index: number) {
   const column = Math.floor(index / 7);
@@ -104,15 +110,36 @@ function getCellDelay(index: number) {
 
 interface GithubHeatmapProps {
   lang: Lang;
-  dictionary: Dictionary;
 }
 
-export default function GithubHeatmap({
-  lang,
-  dictionary,
-}: GithubHeatmapProps) {
+export default function GithubHeatmap({ lang }: GithubHeatmapProps) {
+  const dictionary = DICTIONARY[lang];
+  const [allDays, setAllDays] = useState(FALLBACK_DAYS);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch(CONTRIBUTIONS_API_URL, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Contributions API error");
+        return response.json();
+      })
+      .then((data: ContributionsResponse) => setAllDays(data.contributions))
+      .catch(() => {
+        // API down or request cancelled: keep the fallback days
+      });
+
+    return () => controller.abort();
+  }, []);
+  const days = getVisibleDays(allDays);
+  const weeks = Math.ceil(days.length / 7);
+  const total = days.reduce((sum, day) => sum + day.count, 0);
+  const weekColumns = {
+    gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))`,
+  };
+
   const dateFormats = getDateFormats(lang);
-  const monthLabels = getMonthLabels(dateFormats.month);
+  const monthLabels = getMonthLabels(dateFormats.month, days, weeks);
   const totalLabel = dictionary.count(total);
 
   return (
@@ -189,7 +216,7 @@ export default function GithubHeatmap({
           </span>
           <span>
             {dictionary.asof(
-              dateFormats.fullDate.format(Date.parse(DATA_AS_OF)),
+              dateFormats.fullDate.format(days[days.length - 1].date),
             )}
           </span>
         </div>
