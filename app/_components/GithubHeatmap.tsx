@@ -1,18 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+
 import {
   GITHUB_USERNAME,
-  ContributionDay,
-  FALLBACK_DAYS,
-  CONTRIBUTIONS_API_URL,
-  type ContributionsResponse,
+  type ContributionDay
 } from "../data/githubData";
 import { DICTIONARY, type Lang } from "../data/i18n";
 import Reveal from "./Reveal";
 import { FOCUS_RING } from "./atoms";
+import { useGithubContributions } from "@/hooks/useGithubContributions";
 
-// Server component: all the date math below runs once, at build time.
 // Index = level: 0 / 1–2 / 3–5 / 6–9 / 10+
 const LEVEL_STYLES = [
   "bg-off-white/9",
@@ -24,7 +21,7 @@ const LEVEL_STYLES = [
 
 const MONTH_LABEL_SPAN = 4;
 
-// UTC everywhere, so the build machine's timezone can't shift the days.
+// UTC everywhere, so no timezone can't shift the days.
 // English months use en-US because en-GB writes "Sept".
 const DATE_LOCALES: Record<Lang, { day: string; month: string }> = {
   en: { day: "en-GB", month: "en-US" },
@@ -114,23 +111,7 @@ interface GithubHeatmapProps {
 
 export default function GithubHeatmap({ lang }: GithubHeatmapProps) {
   const dictionary = DICTIONARY[lang];
-  const [allDays, setAllDays] = useState(FALLBACK_DAYS);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetch(CONTRIBUTIONS_API_URL, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error("Contributions API error");
-        return response.json();
-      })
-      .then((data: ContributionsResponse) => setAllDays(data.contributions))
-      .catch(() => {
-        // API down or request cancelled: keep the fallback days
-      });
-
-    return () => controller.abort();
-  }, []);
+  const allDays = useGithubContributions();
   const days = getVisibleDays(allDays);
   const weeks = Math.ceil(days.length / 7);
   const total = days.reduce((sum, day) => sum + day.count, 0);
